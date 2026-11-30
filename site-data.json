@@ -3,7 +3,7 @@
     "section": "_divider",
     "_bar": "==================================================================",
     "_section": "GALLERY",
-    "_count": "32 entries",
+    "_count": "33 entries",
     "_note": [
       "Photographs. Shown on gallery.html and index.html, and rotated",
       "through the six thumbnails on card.html.",
@@ -157,6 +157,33 @@
     "specs": {
       "telescope": "Askar 120",
       "filter": "Dual-band"
+    }
+  },
+  {
+    "file": "images/pacman-nebula-ngc281.webp",
+    "title": "The Pacman Nebula (NGC 281)",
+    "desc": "A glowing cloud of gas in Cassiopeia, named after the video game because a dark lane of dust looks like an open mouth. The data comes from The Wizard's Library, Luke's free collection of practice data, and I processed it in AstroWizard.",
+    "alt": "Pacman Nebula NGC 281 in Cassiopeia, gold and blue glowing gas with a dark lane of dust and small dark globules, processed from SHO narrowband data",
+    "type": "nebulae",
+    "slug": "pacman-nebula-ngc281",
+    "date": "30-11-2026",
+    "intro": "The Pacman Nebula is a glowing cloud of gas in Cassiopeia. It gets its name from the video game, because a dark lane of dust cutting into it looks like Pac-Man's open mouth.",
+    "body": "The Pacman lies more than 9,000 light-years away, below the W shape of Cassiopeia. On the sky it is a little bigger than the full Moon. Edward Barnard found it in the early 1880s.\n\nThe glow comes from IC 1590, a young cluster of stars in the middle of the cloud. Its brightest member, HD 5005, is really a tight group of very hot stars, and their light makes the gas around them shine. The cluster is only a few million years old, which is very young for stars.\n\nThe small dark blobs dotted across the bright gas are called Bok globules. They are thick knots of gas and dust, and new stars may one day form inside them. The big dark lane that makes the mouth is more of the same dust, blocking the glow behind it.\n\nThe colours are not what your eye would see. The picture is made from three filters, each letting through the light from one gas: sulphur, hydrogen and oxygen. Each gas is given its own colour, the way many Hubble Space Telescope pictures are made, with sulphur as red, hydrogen as green and oxygen as blue. Where sulphur and hydrogen glow together it comes out gold, and the blue shows the oxygen.\n\nThe data comes from Luke, who makes the AstroWizard processing software. He captures data with his own telescopes and shares it free in The Wizard's Library, so anyone can practise processing. This set is about eight and a half hours, taken with an SQA130 telescope. I downloaded it and processed it in AstroWizard.\n\nFrom the UAE the Pacman is an autumn and early winter target. It climbs to almost 60 degrees above the northern horizon, and at the start of December it is highest at around 8:30pm.",
+    "body_links": [
+      {
+        "text": "AstroWizard",
+        "href": "https://astrowizard.lukomatico.com/"
+      },
+      {
+        "text": "The Wizard's Library",
+        "href": "https://astrowizard.lukomatico.com/library.html"
+      }
+    ],
+    "section": "gallery",
+    "specs": {
+      "telescope": "SQA130",
+      "filter": "Ha, OIII, SII (3 nm)",
+      "integration": "8.4 hours"
     }
   },
   {
