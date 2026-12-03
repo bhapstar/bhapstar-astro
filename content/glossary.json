@@ -31,6 +31,11 @@
   ],
   "terms": [
     {
+      "term": "airglow",
+      "def": "A faint natural glow given off by the upper atmosphere at night, from gas releasing energy it took in from sunlight during the day. It can tint dark-sky photos green or red.",
+      "link": "/share/milky-way-and-stardust.html"
+    },
+    {
       "term": "alt-az",
       "aliases": [
         "altazimuth",
@@ -75,6 +80,11 @@
       "term": "APS-C",
       "def": "A sensor size smaller than full frame and larger than the ones in most astronomy cameras. It sits in the middle of the range for how much sky it covers.",
       "link": "/gear/zwo-asi585mc-air-camera.html"
+    },
+    {
+      "term": "Arca-Swiss",
+      "def": "The most common shape of quick-release plate and clamp. Anything with an Arca-Swiss plate or base slides into any matching clamp and locks in place.",
+      "link": "/gear/teseek-nano-light-adventurer-star-tracker.html"
     },
     {
       "term": "arcsecond",
@@ -169,6 +179,22 @@
       "link": "/articles/asiair-astrophotography-control.html"
     },
     {
+      "term": "ball head",
+      "aliases": [
+        "ball heads"
+      ],
+      "def": "A tripod head built around a ball joint, so the camera can be tilted to any angle and locked there with one knob.",
+      "link": "/gear/teseek-nano-light-adventurer-star-tracker.html"
+    },
+    {
+      "term": "Barnard",
+      "def": "A catalogue of dark nebulae drawn up by the astronomer Edward Barnard in the early 1900s. The Horsehead is Barnard 33.",
+      "avoid": [
+        "Edward Barnard"
+      ],
+      "link": "/share/flame-horsehead-nebulae.html"
+    },
+    {
       "term": "bias frame",
       "aliases": [
         "bias frames"
@@ -244,6 +270,14 @@
       "link": "/gear/rokinon-18mm-samyang-14mm-ultrawides.html"
     },
     {
+      "term": "composite",
+      "aliases": [
+        "composites"
+      ],
+      "def": "One picture built from several, such as meteors from many frames added to a single sky, or a sky and a foreground shot separately.",
+      "link": "/share/geminids-meteor-shower.html"
+    },
+    {
       "term": "continuum",
       "def": "Light spread smoothly across every colour, which is how stars and galaxies shine. Glowing gas clouds do the opposite and emit at a few exact colours.",
       "link": "/gear/optolong-l-quad-enhance-filter.html"
@@ -287,6 +321,22 @@
         "calibration-frames-darks-flats-biases"
       ],
       "link": "/articles/calibration-frames-darks-flats-biases.html"
+    },
+    {
+      "term": "dark nebula",
+      "aliases": [
+        "dark nebulae"
+      ],
+      "def": "A cloud of dust so thick it blocks the light behind it, so it shows as a dark shape against glowing gas or a field of stars. The Horsehead is the best known.",
+      "link": "/share/flame-horsehead-nebulae.html"
+    },
+    {
+      "term": "dark site",
+      "aliases": [
+        "dark sites"
+      ],
+      "def": "A place far from town and city lights where the sky gets properly dark. Far more stars, and the Milky Way itself, show up there.",
+      "link": "/articles/bortle-scale-narrowband-filters.html"
     },
     {
       "term": "declination",
@@ -371,6 +421,14 @@
       ]
     },
     {
+      "term": "dust lane",
+      "aliases": [
+        "dust lanes"
+      ],
+      "def": "A dark band where thick dust blocks the light of the stars behind it. They run through the Milky Way and along the middle of many galaxies.",
+      "link": "/share/the-milky-way.html"
+    },
+    {
       "term": "EAF",
       "aliases": [
         "electronic autofocuser"
@@ -399,6 +457,11 @@
       ],
       "def": "Extra-low dispersion glass, a specific type of glass used in better lenses. It keeps the different colours of light travelling together, which is how a two-element lens gets close to the colour correction of a three-element one.",
       "link": "/gear/skywatcher-evostar-72ed-refractor.html"
+    },
+    {
+      "term": "edge-on",
+      "def": "Seen from the side, like a plate viewed along its rim. An edge-on galaxy looks long and thin, often with a dark line of dust along the middle.",
+      "link": "/share/needle-galaxy-ngc4565.html"
     },
     {
       "term": "emission line",
@@ -451,6 +514,11 @@
       "link": "/gear/celestron-2in-eyepiece-kit.html"
     },
     {
+      "term": "face-on",
+      "def": "Seen from straight above, like looking down at a plate. A face-on galaxy shows its spiral arms laid out in full.",
+      "link": "/share/whirlpool-galaxy-m51.html"
+    },
+    {
       "term": "false colour",
       "aliases": [
         "chromatic aberration"
@@ -501,6 +569,14 @@
       "link": "/articles/calibration-frames-darks-flats-biases.html"
     },
     {
+      "term": "fluid head",
+      "aliases": [
+        "fluid heads"
+      ],
+      "def": "A tripod head with smooth, damped movement, so it pans and tilts without jerking. It is made for video and for sweeping the sky by eye.",
+      "link": "/gear/zwo-tc20-tripod-th10-fluid-head.html"
+    },
+    {
       "term": "focal length",
       "def": "How much a lens or telescope magnifies, measured in millimetres. A small number gives a wide view of the sky, a large number a narrow, closer one.",
       "link": "/gear/askar-v-modular-apo-refractor.html"
@@ -524,6 +600,11 @@
       "link": "/gear/zwo-eaf-electronic-focuser.html"
     },
     {
+      "term": "front element",
+      "def": "The first piece of glass at the front of a lens or telescope, where the light comes in. It is the part dew settles on.",
+      "link": "/gear/samyang-135mm-widefield-astrograph.html"
+    },
+    {
       "term": "full-frame",
       "aliases": [
         "full frame"
@@ -541,6 +622,18 @@
       ]
     },
     {
+      "term": "galaxy",
+      "aliases": [
+        "galaxies"
+      ],
+      "def": "A vast family of stars, gas and dust held together by its own gravity. The Milky Way is ours, and Andromeda is the nearest large one.",
+      "avoid": [
+        "Samsung Galaxy",
+        "Galaxy Store"
+      ],
+      "link": "/share/andromeda-galaxy-m31.html"
+    },
+    {
       "term": "goto",
       "def": "A mount that will drive itself to any object you name, once it knows where it is pointing.",
       "link": "/articles/asiair-astrophotography-control.html"
@@ -556,6 +649,15 @@
     {
       "term": "GraXpert",
       "def": "A free tool that specialises in removing uneven background glow from an image, and in reducing grain."
+    },
+    {
+      "term": "green laser",
+      "aliases": [
+        "green laser pointer",
+        "laser pointer"
+      ],
+      "def": "A bright laser pointer whose beam shows as a green line across the night sky, so you can point straight at a star. Never aim one at aircraft or people.",
+      "link": "/gear/teseek-nano-light-adventurer-star-tracker.html"
     },
     {
       "term": "guide camera",
@@ -632,6 +734,10 @@
       "def": "A way of colouring narrowband pictures made famous by the Hubble Space Telescope. SII from sulphur, Ha from hydrogen and OIII from oxygen are shown as red, green and blue, so a nebula usually comes out gold and blue instead of its natural red."
     },
     {
+      "term": "HyperStar",
+      "def": "An add-on that takes the place of the small mirror at the front of some telescopes, so the camera sits there instead. It turns a slow telescope into a very fast one, at around f/2."
+    },
+    {
       "term": "IC",
       "aliases": [
         "Index Catalogue"
@@ -640,9 +746,32 @@
       "link": "/share/jellyfish-nebula-ic443.html"
     },
     {
+      "term": "image stabilisation",
+      "aliases": [
+        "stabilisation",
+        "image stabilization",
+        "stabilization"
+      ],
+      "def": "A system in a lens or camera body that moves to cancel hand shake. On a tripod there is no shake to cancel and it can blur the stars, so it is switched off.",
+      "link": "/articles/photograph-milky-way-camera.html"
+    },
+    {
       "term": "imaging train",
       "def": "The chain of parts between the telescope and the sensor: flattener, spacers, filter drawer, camera. Every one of them takes up length, which is why the order and the spacing matter.",
       "link": "/gear/svbony-filter-drawer.html"
+    },
+    {
+      "term": "infinity",
+      "aliases": [
+        "infinity mark"
+      ],
+      "def": "The focus setting for things very far away, which includes every star. Many lenses turn slightly past it, so focus on a bright star rather than trusting the mark.",
+      "link": "/articles/photograph-milky-way-camera.html"
+    },
+    {
+      "term": "infrared",
+      "def": "Light with a longer wavelength than red, too long for our eyes to see. We feel it as heat, and it passes through dust that blocks ordinary light.",
+      "link": "/share/flame-horsehead-nebulae.html"
     },
     {
       "term": "integration",
@@ -651,6 +780,11 @@
         "asiair-astrophotography-control"
       ],
       "link": "/articles/siril-post-processing-guide.html"
+    },
+    {
+      "term": "interstellar",
+      "def": "Between the stars. The space there is not quite empty: it holds very thin gas and dust.",
+      "link": "/share/pleiades-m45.html"
     },
     {
       "term": "intervalometer",
@@ -682,6 +816,19 @@
       "link": "/articles/photograph-milky-way-camera.html"
     },
     {
+      "term": "JPEG",
+      "aliases": [
+        "JPEGs",
+        "JPG"
+      ],
+      "def": "The everyday photo file. It is small and ready to share, but the camera throws away much of what the sensor recorded to make it, leaving far less to work with than a RAW file."
+    },
+    {
+      "term": "latitude",
+      "def": "How far north or south of the equator you are, in degrees. The celestial pole sits that many degrees above your horizon, which is why a mount is set to your latitude.",
+      "link": "/articles/navigating-the-night-sky.html"
+    },
+    {
       "term": "LiFePO4",
       "aliases": [
         "lithium iron phosphate",
@@ -696,6 +843,15 @@
       "link": "/articles/bortle-scale-narrowband-filters.html"
     },
     {
+      "term": "light-year",
+      "aliases": [
+        "light-years",
+        "light year",
+        "light years"
+      ],
+      "def": "The distance light travels in one year, about 9.5 trillion kilometres. It measures distance, not time."
+    },
+    {
       "term": "linear",
       "def": "How an image comes out of stacking, with the numbers still in proportion to the light that arrived. It looks almost black on screen until it is stretched.",
       "link": "/articles/siril-post-processing-guide.html"
@@ -704,6 +860,14 @@
       "term": "live view",
       "def": "The camera's rear screen showing what the lens is pointed at right now. You can magnify it to check that a star is properly sharp.",
       "link": "/articles/photograph-milky-way-camera.html"
+    },
+    {
+      "term": "long exposure noise reduction",
+      "aliases": [
+        "long-exposure noise reduction"
+      ],
+      "def": "A camera setting that follows every shot with a second, dark exposure of the same length and subtracts it. It halves the time spent collecting sky, so it is switched off and dark frames are taken instead.",
+      "link": "/articles/calibration-frames-darks-flats-biases.html"
     },
     {
       "term": "lucky imaging",
@@ -727,6 +891,11 @@
       "term": "maria",
       "def": "The large dark patches on the Moon, which are ancient lava flows rather than seas. Early astronomers named them seas before anyone knew better, and the name stuck.",
       "link": "/articles/photograph-the-moon.html"
+    },
+    {
+      "term": "Melotte",
+      "def": "A catalogue of star clusters published by the astronomer Philibert Melotte in 1915. Melotte 15 is the cluster at the centre of the Heart Nebula.",
+      "link": "/share/heart-nebula-ic1805.html"
     },
     {
       "term": "meridian",
@@ -760,6 +929,11 @@
       "link": "/share/the-milky-way.html"
     },
     {
+      "term": "mirrorless",
+      "def": "A camera with no mirror inside, so the light goes straight to the sensor and the screen shows exactly what the sensor sees.",
+      "link": "/gear/sony-a7iii-full-frame-camera.html"
+    },
+    {
       "term": "molecular cloud",
       "aliases": [
         "molecular clouds",
@@ -777,6 +951,10 @@
       "link": "/articles/seestar-s30-pro-tour.html"
     },
     {
+      "term": "naked eye",
+      "def": "Using just your own eyes, with no binoculars or telescope."
+    },
+    {
       "term": "nanometre",
       "aliases": [
         "nanometres",
@@ -792,6 +970,14 @@
       "link": "/gear/optolong-l-extreme-filter.html"
     },
     {
+      "term": "nebula",
+      "aliases": [
+        "nebulae"
+      ],
+      "def": "A cloud of gas and dust in space. Some glow with their own light, some reflect starlight, and some are dark shapes against what lies behind.",
+      "link": "/share/orion-nebula-m42.html"
+    },
+    {
       "term": "nebulosity",
       "def": "The faint glowing gas itself, as opposed to the stars in front of it. Fainter than it looks in a finished picture, which is why it takes hours to record.",
       "link": "/share/pleiades-m45.html"
@@ -800,6 +986,14 @@
       "term": "neutral density",
       "def": "A filter that dims everything evenly without changing the colours. On the Moon it simply makes the view comfortable to look at.",
       "link": "/gear/celestron-2in-eyepiece-kit.html"
+    },
+    {
+      "term": "neutron star",
+      "aliases": [
+        "neutron stars"
+      ],
+      "def": "The crushed core left behind when a massive star explodes as a supernova. It holds more mass than the Sun in a ball only about 20 kilometres across.",
+      "link": "/share/jellyfish-nebula-ic443.html"
     },
     {
       "term": "NGC",
@@ -813,6 +1007,24 @@
       "term": "NINA",
       "def": "A free Windows program that runs an imaging session from a laptop, controlling the mount, camera and focuser through the night.",
       "link": "/articles/asiair-astrophotography-control.html"
+    },
+    {
+      "term": "noise",
+      "def": "The random grain and speckle in a picture, worst in the darkest parts. Stacking many frames averages much of it away.",
+      "link": "/articles/siril-post-processing-guide.html"
+    },
+    {
+      "term": "noise reduction",
+      "aliases": [
+        "denoise",
+        "denoising"
+      ],
+      "def": "Software that smooths away the grain in a picture. A little helps, but too much smears fine detail and wipes out the faintest stars.",
+      "avoid": [
+        "long exposure noise reduction",
+        "long-exposure noise reduction"
+      ],
+      "link": "/articles/siril-post-processing-guide.html"
     },
     {
       "term": "NPF rule",
@@ -839,6 +1051,17 @@
       ],
       "def": "The blue-green light given off by oxygen in a glowing gas cloud, at 501 nanometres, said as 'oxygen three'. With Ha, it is one of the two colours most nebula filters are built around.",
       "link": "/articles/bortle-scale-narrowband-filters.html"
+    },
+    {
+      "term": "one-shot colour",
+      "aliases": [
+        "one-shot-colour",
+        "one-shot color",
+        "one-shot-color",
+        "OSC"
+      ],
+      "def": "A camera that records red, green and blue in one exposure, through a grid of tiny colour filters over its pixels. A mono camera needs a separate filter and exposure for each colour.",
+      "link": "/gear/zwo-asi585mc-air-camera.html"
     },
     {
       "term": "open cluster",
@@ -868,6 +1091,14 @@
       "term": "periodic error",
       "def": "A small tracking error that repeats every turn of the mount's gears, because no gear is perfectly round. Guiding corrects it.",
       "link": "/gear/juwei-14-harmonic-equatorial-mount.html"
+    },
+    {
+      "term": "photon",
+      "aliases": [
+        "photons"
+      ],
+      "def": "A single tiny packet of light. A camera sensor works by counting the photons that land on each pixel.",
+      "link": "/gear/zwo-asi585mc-air-camera.html"
     },
     {
       "term": "planetarium software",
@@ -910,9 +1141,23 @@
       "link": "/articles/navigating-the-night-sky.html"
     },
     {
+      "term": "ProRAW",
+      "def": "Apple's RAW photo setting on some iPhones. It keeps far more of what the sensor recorded, so a dark sky can be brightened afterwards without falling apart.",
+      "link": "/articles/photograph-milky-way-phone.html"
+    },
+    {
       "term": "quantum efficiency",
       "def": "How much of the light landing on a sensor actually gets recorded. Eighty per cent means four photons in five are counted and the rest are lost.",
       "link": "/gear/zwo-asi585mc-air-camera.html"
+    },
+    {
+      "term": "RA axis",
+      "aliases": [
+        "polar axis",
+        "right ascension axis"
+      ],
+      "def": "The axis of an equatorial mount that is pointed at the celestial pole. Turning around it alone keeps the stars still as the Earth rotates.",
+      "link": "/articles/main-rig-tour.html"
     },
     {
       "term": "radiant",
@@ -969,6 +1214,11 @@
       "link": "/articles/navigating-the-night-sky.html"
     },
     {
+      "term": "RMS",
+      "def": "A single number, in arcseconds, for how far the stars wandered while the mount was guiding. The smaller it is, the rounder the stars.",
+      "link": "/articles/asiair-astrophotography-control.html"
+    },
+    {
       "term": "seeing",
       "aliases": [
         "atmospheric seeing"
@@ -1002,6 +1252,11 @@
       ],
       "def": "The speed the sky appears to turn, one full circle in just under twenty four hours. A tracking mount turns at exactly this rate.",
       "link": "/gear/teseek-nano-light-adventurer-star-tracker.html"
+    },
+    {
+      "term": "signal",
+      "def": "What builds up steadily on the sensor during an exposure, as opposed to random noise. Light from the target is the signal you want, and the more of it there is compared with the noise, the smoother the picture.",
+      "link": "/articles/bortle-scale-narrowband-filters.html"
     },
     {
       "term": "SII",
@@ -1064,6 +1319,14 @@
       "link": "/articles/bortle-scale-narrowband-filters.html"
     },
     {
+      "term": "spiral galaxy",
+      "aliases": [
+        "spiral galaxies"
+      ],
+      "def": "A galaxy shaped like a flat, slowly turning disc, with arms of stars and glowing gas curling out from a bright centre. The Milky Way is one.",
+      "link": "/share/whirlpool-galaxy-m51.html"
+    },
+    {
       "term": "SQM",
       "def": "Sky quality meter, a proper measurement of how bright the night sky is. Higher numbers mean a darker sky.",
       "link": "/articles/bortle-scale-narrowband-filters.html"
@@ -1075,6 +1338,14 @@
       ],
       "def": "Combining many frames of the same patch of sky into one. The random grain is different in every frame so it averages away, while the real detail is in the same place every time and stays.",
       "link": "/articles/siril-post-processing-guide.html"
+    },
+    {
+      "term": "star cluster",
+      "aliases": [
+        "star clusters"
+      ],
+      "def": "A group of stars born together from the same cloud and still held close by their gravity.",
+      "link": "/share/pleiades-m45.html"
     },
     {
       "term": "star tracker",
@@ -1094,9 +1365,33 @@
       "link": "/share/star-trails-stills.html"
     },
     {
+      "term": "star-forming region",
+      "aliases": [
+        "star-forming regions",
+        "star-forming",
+        "stellar nursery",
+        "stellar nurseries"
+      ],
+      "def": "A cloud of gas and dust where new stars are being born. Gravity pulls clumps of it together until they are hot and dense enough to shine.",
+      "link": "/share/eagle-nebula-m16.html"
+    },
+    {
       "term": "StarNet",
       "def": "A tool that separates the stars from everything else in the picture, so the nebula and the stars can be worked on separately and put back together.",
       "link": "/articles/siril-post-processing-guide.html"
+    },
+    {
+      "term": "STARVIS",
+      "def": "Sony's name for its line of very sensitive low-light sensors, made for security cameras and now used in many astronomy cameras.",
+      "link": "/gear/zwo-asi585mc-air-camera.html"
+    },
+    {
+      "term": "stellar wind",
+      "aliases": [
+        "stellar winds"
+      ],
+      "def": "A steady stream of gas blowing off a star. Hot, massive stars have winds strong enough to blow huge bubbles in the gas around them.",
+      "link": "/share/bubble-nebula-ngc7635.html"
     },
     {
       "term": "Stellarium",
@@ -1108,6 +1403,14 @@
         "how-i-plan-every-astrophotography-session-using-stellarium"
       ],
       "link": "/articles/how-i-plan-every-astrophotography-session-using-stellarium.html"
+    },
+    {
+      "term": "stepper motor",
+      "aliases": [
+        "stepper motors"
+      ],
+      "def": "A motor that turns in small, exact steps instead of spinning freely, so a computer can move it a precise amount and bring it back to the same place.",
+      "link": "/gear/zwo-eaf-electronic-focuser.html"
     },
     {
       "term": "stop down",
@@ -1166,6 +1469,11 @@
       "link": "/share/eastern-veil-nebula-ngc6992.html"
     },
     {
+      "term": "telephoto",
+      "def": "A lens with a long focal length. It makes distant things look bigger and takes in only a small part of the scene.",
+      "link": "/gear/samyang-135mm-widefield-astrograph.html"
+    },
+    {
       "term": "terminator",
       "def": "The curved line on the Moon between the sunlit half and the dark half. Sunlight arrives almost sideways there, so craters and mountains throw long shadows. It is where all the surface detail is.",
       "link": "/articles/photograph-the-moon.html"
@@ -1222,6 +1530,21 @@
       "link": "/gear/skywatcher-evostar-72ed-refractor.html"
     },
     {
+      "term": "ultra-wide",
+      "aliases": [
+        "ultra-wides",
+        "ultrawide",
+        "ultrawides"
+      ],
+      "def": "A lens with a very short focal length that takes in a huge sweep of sky, enough for the Milky Way and the ground beneath it in one frame.",
+      "link": "/gear/rokinon-18mm-samyang-14mm-ultrawides.html"
+    },
+    {
+      "term": "ultraviolet",
+      "def": "Light with a shorter wavelength than violet, too short for our eyes to see. Hot young stars give off huge amounts of it, and it makes the gas around them glow.",
+      "link": "/share/rosette-nebula-ngc2244.html"
+    },
+    {
       "term": "UV/IR",
       "def": "Ultraviolet and infrared, the light just outside what our eyes can see. Camera sensors pick it up, lenses cannot focus it properly, so a filter blocks it."
     },
@@ -1250,6 +1573,26 @@
       "term": "white balance",
       "def": "The setting that decides whether the picture looks warm and orange or cool and blue. Setting it by hand keeps hundreds of night frames matching each other.",
       "link": "/articles/photograph-milky-way-camera.html"
+    },
+    {
+      "term": "wide-field",
+      "aliases": [
+        "widefield"
+      ],
+      "def": "Covering a big patch of sky at once, rather than a close-up of one small object. Short focal lengths give a wide field.",
+      "link": "/share/the-milky-way.html"
+    },
+    {
+      "term": "Wolf-Rayet star",
+      "aliases": [
+        "Wolf-Rayet stars",
+        "Wolf-Rayet",
+        "Wolf–Rayet star",
+        "Wolf–Rayet stars",
+        "Wolf–Rayet"
+      ],
+      "def": "A rare, very hot and massive star near the end of its life, blowing off its outer layers in a fierce wind. One sits at the heart of Thor's Helmet.",
+      "link": "/share/thors-helmet-ngc2359.html"
     },
     {
       "term": "zenith",

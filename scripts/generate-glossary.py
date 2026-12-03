@@ -45,7 +45,6 @@ OUT = "glossary.html"
 DOMAIN = "https://bhapstar.com"
 
 PAGE_TITLE = "Glossary"
-SUBTITLE = "Every term used across the articles and gear write-ups, in plain English."
 PAGE_DESC = ("Plain-English definitions of the astrophotography terms used "
              "across this site, from aperture and Bortle to meridian flip and "
              "quantum efficiency.")
@@ -243,7 +242,6 @@ def build_page(terms):
         <div class="gallery-topline">
           <h1>{esc(PAGE_TITLE)}</h1>
         </div>
-        <p class="gp-subtitle">{esc(SUBTITLE)}</p>
         <p class="gp-intro">{esc(INTRO)}</p>
       </div>
 

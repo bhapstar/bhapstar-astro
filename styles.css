@@ -10404,9 +10404,6 @@ html[data-theme="light"] .sh-sky-kit-chip.lvl-0{ opacity:.55; }
    PAGE: Glossary (generate-glossary.py)
    Terms in a two-column definition list, grouped by letter.
    =========================================================== */
-.gp-subtitle{
-  font-size:1.02rem; color:var(--text);
-}
 .gp-intro{
   margin:10px 0 0; color:var(--muted); line-height:1.62;
 }
