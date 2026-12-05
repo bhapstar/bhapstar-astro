@@ -787,7 +787,7 @@
               const url = `https://www.instagram.com/p/${id}/`;
               return `<div class="instagram-embed-wrap">
                 <blockquote class="instagram-media" data-instgrm-permalink="${url}" data-instgrm-version="14">
-                  <a href="${url}" target="_blank" rel="noopener noreferrer">View this post on Instagram</a>
+                  <a href="${url}" target="_blank" rel="noopener noreferrer">Loading post from Instagram…</a>
                 </blockquote>
               </div>`;
             }).join('');
@@ -798,6 +798,42 @@
             if (window.instgrm && window.instgrm.Embeds) {
               window.instgrm.Embeds.process();
             }
+
+            /* Fallback: Instagram's script swaps each blockquote for an
+               <iframe>. Any card still without one after a few seconds
+               (script blocked, slow, down, or the site running offline in
+               the field) becomes a tidy tile that opens the post on
+               Instagram, instead of an empty box. Styles: .ig-fallback-tile
+               in styles.css. */
+            const IG_ICON = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">'
+              + '<rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="2"/>'
+              + '<circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2"/>'
+              + '<circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>';
+
+            function showFallbacks() {
+              grid.querySelectorAll('.instagram-embed-wrap').forEach(wrap => {
+                if (wrap.querySelector('iframe')) return;            // post rendered
+                const q = wrap.querySelector('blockquote.instagram-media');
+                if (!q) return;
+                const url = q.getAttribute('data-instgrm-permalink');
+                wrap.classList.add('ig-fallback');
+                wrap.innerHTML = `<a class="ig-fallback-tile" href="${url}" target="_blank" rel="noopener noreferrer">
+                  ${IG_ICON}<span>See this post on Instagram</span>
+                </a>`;
+              });
+            }
+
+            setTimeout(() => {
+              // Script arrived but some cards are still waiting: one more
+              // go, then fall back. Script never arrived: fall back now.
+              if (window.instgrm && window.instgrm.Embeds &&
+                  grid.querySelector('blockquote.instagram-media')) {
+                window.instgrm.Embeds.process();
+                setTimeout(showFallbacks, 3000);
+              } else {
+                showFallbacks();
+              }
+            }, 8000);
           })();
           </script>
 
