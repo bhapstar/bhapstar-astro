@@ -1327,11 +1327,16 @@
     track.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
     window.addEventListener('resize', () => { buildDots(); sync(); });
 
-    // Drag to scroll (desktop); skips links/embeds so taps still open posts.
+    // Drag to scroll with a mouse (desktop); skips links/embeds so a plain
+    // click still opens a post. Touch screens scroll the track natively, so
+    // touch is left alone: a swipe used to leave `moved` stuck on, which then
+    // cancelled every later tap on a post.
     let down = false, sx = 0, ss = 0, moved = false;
     track.addEventListener('pointerdown', e => {
+      moved = false;                        // every new press starts clean
+      if (e.pointerType !== 'mouse') return;
       if (e.target.closest('a') || e.target.closest('iframe')) return;
-      down = true; moved = false; sx = e.clientX; ss = track.scrollLeft;
+      down = true; sx = e.clientX; ss = track.scrollLeft;
       track.classList.add('dragging');
     });
     track.addEventListener('pointermove', e => {
@@ -1344,7 +1349,8 @@
     track.addEventListener('pointerup', end);
     track.addEventListener('pointercancel', end);
     track.addEventListener('pointerleave', end);
-    track.addEventListener('click', e => { if (moved) e.preventDefault(); }, true);
+    // Swallow only the click that ends a drag, then clear the flag.
+    track.addEventListener('click', e => { if (moved) { e.preventDefault(); moved = false; } }, true);
 
     // Embeds render/resize async — rebuild dots on DOM changes, resync while they settle.
     if ('MutationObserver' in window) {
