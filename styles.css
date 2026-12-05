@@ -1406,11 +1406,27 @@ input::placeholder, textarea::placeholder{ color: rgba(200,195,235,0.32); }
   min-width: 0 !important;
   margin: 0 !important;
 }
-/* Fallback link shown only if embed.js fails to load (ad blockers, no JS) */
+/* "Loading post" line shown until Instagram's script swaps in the post */
 .instagram-embed-wrap blockquote.instagram-media a{
   display: block; padding: 32px 20px; text-align: center;
   color: var(--muted); font-size: 13px; text-decoration: none;
 }
+/* Tile that replaces a post Instagram didn't render (script in index.html) */
+.instagram-embed-wrap.ig-fallback{ align-items: stretch; }
+.ig-fallback-tile{
+  flex: 1; aspect-ratio: 4 / 5; min-height: 220px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  padding: 24px 20px; text-align: center;
+  color: var(--text); font-weight: 600; text-decoration: none;
+  background: radial-gradient(circle at 50% 42%, rgba(var(--accent-rgb),0.16), transparent 70%);
+  transition: background .25s ease;
+}
+.ig-fallback-tile svg{ width: 42px; height: 42px; color: var(--accent); }
+.ig-fallback-tile:hover,
+.ig-fallback-tile:focus-visible{
+  background: radial-gradient(circle at 50% 42%, rgba(var(--accent-rgb),0.28), transparent 70%);
+}
+.ig-fallback-tile:focus-visible{ outline: 2px solid var(--accent); outline-offset: -4px; }
 
 /* Prints */
 .prints-layout{ display: grid; grid-template-columns: 1fr; gap: 18px; align-items: start; }
