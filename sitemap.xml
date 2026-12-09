@@ -5,7 +5,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://bhapstar.com/</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -21,7 +21,7 @@
   </url>
   <url>
     <loc>https://bhapstar.com/gallery.html</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -37,7 +37,13 @@
       <image:loc>https://bhapstar.com/images/eastern_veil_nebula_ngc6992.webp</image:loc>
     </image:image>
     <image:image>
+      <image:loc>https://bhapstar.com/images/fish-head-nebula-ic1795.webp</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://bhapstar.com/images/bubble-nebula-ngc7635.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://bhapstar.com/images/pacman-nebula-ngc281.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://bhapstar.com/images/the_sun.webp</image:loc>
@@ -420,11 +426,27 @@
     </image:image>
   </url>
   <url>
+    <loc>https://bhapstar.com/share/fish-head-nebula-ic1795.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://bhapstar.com/images/fish-head-nebula-ic1795.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://bhapstar.com/share/bubble-nebula-ngc7635.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
     <image:image>
       <image:loc>https://bhapstar.com/images/bubble-nebula-ngc7635.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://bhapstar.com/share/pacman-nebula-ngc281.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://bhapstar.com/images/pacman-nebula-ngc281.webp</image:loc>
     </image:image>
   </url>
   <url>
