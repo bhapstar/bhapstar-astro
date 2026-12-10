@@ -693,6 +693,50 @@
           <span>✦ ✦ ✦</span>
         </div>
 
+        <!-- Newsletter: a tile of its own near the top, so signing up does not
+             depend on finding the tick box in the contact form at the bottom.
+             Posts to the same subscribe Worker as the article pages and the
+             contact form. /?goto=newsletter scrolls here (script at the foot
+             of this page). Box styles: HOMEPAGE TILES in styles.css. Field
+             styles are shared with the article signup form (PAGE: Article
+             pages). Script: NEWSLETTER SIGNUP below. -->
+        <div class="panel newsletter-panel" id="newsletter" style="scroll-margin-top:96px">
+          <div class="section-head section-head--inline">
+            <h3>Get new images by email</h3>
+          </div>
+
+          <p class="contact-intro">
+            Sign up and I'll email you when there are new images, gear reviews or articles on the site. There is no fixed schedule, just an email when there is something new to share.
+          </p>
+
+          <form class="article-signup" id="newsletterForm"
+                action="https://bhapstar-subscribe.bhapindersingh.workers.dev/subscribe" method="POST">
+            <div class="article-signup-row">
+              <label class="sr-only" for="newsletterName">Name</label>
+              <input type="text" id="newsletterName" name="name" placeholder="Name"
+                     autocomplete="name" required />
+              <label class="sr-only" for="newsletterEmail">Email address</label>
+              <input type="email" id="newsletterEmail" name="email" placeholder="Email address"
+                     autocomplete="email" required />
+            </div>
+            <div class="article-signup-hp" aria-hidden="true">
+              <label for="newsletterCompany">Leave this field empty</label>
+              <input type="text" id="newsletterCompany" name="_gotcha" tabindex="-1" autocomplete="off" />
+            </div>
+            <div class="article-signup-actions">
+              <button class="btn-cta" type="submit" id="newsletterBtn"><span>Sign me up</span></button>
+              <p class="article-signup-status" id="newsletterStatus" role="status" aria-live="polite"></p>
+            </div>
+            <p class="article-signup-privacy">
+              Your email address is used only to send those updates and will never be shared or sold.
+            </p>
+          </form>
+        </div>
+
+        <div class="astro-divider" aria-hidden="true">
+          <span>✦ ✦ ✦</span>
+        </div>
+
         <!-- About Me -->
         <div class="panel about-me-panel">
         <div class="section-head section-head--inline">
@@ -986,7 +1030,7 @@
           </div>
 
           <p class="contact-intro">
-            Signup below and receive a newsletter whenever new images, gear reviews or articles are added. Or if you want to get in touch about my work, prints or anything astro-related, just drop me a message here.
+            If you want to get in touch about my work, prints or anything astro-related, just drop me a message here.
           </p>
 
           <form class="contact-form" action="https://formspree.io/f/mjgwwblj" method="POST" novalidate>
@@ -1044,6 +1088,59 @@
 
 <!-- Toast notification -->
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ─────────────────────────────────────────
+     NEWSLETTER SIGNUP: AJAX SUBMIT
+     The newsletter tile near the top of the page. Same Worker and the same
+     replies as the article pages, so the visitor stays on the page. If fetch
+     is unavailable the form submits normally.
+───────────────────────────────────────── -->
+<script>
+(function () {
+  var form = document.getElementById('newsletterForm');
+  if (!form || !window.fetch) return;
+  var btn = document.getElementById('newsletterBtn');
+  var status = document.getElementById('newsletterStatus');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    status.textContent = 'Sending...';
+    status.removeAttribute('data-state');
+    btn.disabled = true;
+
+    fetch(form.action, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: (form.querySelector('[name=name]') || {}).value || '',
+        email: (form.querySelector('[name=email]') || {}).value || '',
+        trap: (form.querySelector('[name=_gotcha]') || {}).value || ''
+      })
+    })
+      .then(function (r) {
+        return r.json().then(function (d) {
+          if (!r.ok || !d.ok) throw new Error('rejected');
+          return d;
+        });
+      })
+      .then(function (d) {
+        form.reset();
+        /* Double opt-in means they are not on the list yet, so say so
+           rather than letting them wonder why nothing arrives. */
+        status.textContent = d.pending
+          ? 'Almost there. Check your email and click the confirmation link.'
+          : 'Thank you, you are on the list.';
+        status.setAttribute('data-state', 'ok');
+      })
+      .catch(function () {
+        status.textContent = 'That did not go through. Please try again shortly.';
+        status.setAttribute('data-state', 'error');
+        btn.disabled = false;
+      });
+  });
+})();
+</script>
 
 <!-- ─────────────────────────────────────────
      CONTACT FORM — AJAX SUBMIT

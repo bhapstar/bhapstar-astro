@@ -1673,13 +1673,14 @@ details.faq-item p{
    HOMEPAGE TILES — single source of truth
    --------------------------------------------------------------------------
    Every tile inside the about panel on index.html: About this site (which
-   also holds By the numbers), About Me, Latest from Instagram, Latest articles, Support my work, Contact &
-   Updates. Box geometry, accent hairline, hover glow and heading position
-   are all set here and nowhere else. Change a value once and all six tiles
-   move together. Do not add tile rules to index.html.
+   also holds By the numbers), Get new images by email, About Me, Latest from
+   Instagram, Latest articles, Support my work, Contact & Updates. Box
+   geometry, accent hairline, hover glow and heading position are all set
+   here and nowhere else. Change a value once and all seven tiles move
+   together. Do not add tile rules to index.html.
    ========================================================================== */
 
-/* The six tiles sit straight on the page in a plain column (.about-panel,
+/* The tiles sit straight on the page in a plain column (.about-panel,
    sized under "Index page" above). That column used to be a panel too, with
    its own hairline and hover lift, so moving onto a tile lifted the column
    and the tile together. Only the tiles have a box and a hover now. */
@@ -1688,6 +1689,7 @@ details.faq-item p{
    names carry width caps from older layouts, and without this one tile ends
    up narrower than its neighbours. */
 .index-about-section .about-site-panel,
+.index-about-section .newsletter-panel,
 .index-about-section .latest-articles-panel,
 .index-about-section .instagram-panel,
 .index-about-section .about-me-panel,
@@ -1706,6 +1708,7 @@ details.faq-item p{
 
 /* Accent hairline across the top of every tile. */
 .index-about-section .about-site-panel::before,
+.index-about-section .newsletter-panel::before,
 .index-about-section .latest-articles-panel::before,
 .index-about-section .instagram-panel::before,
 .index-about-section .about-me-panel::before,
@@ -1723,6 +1726,7 @@ details.faq-item p{
 /* Hover lift and glow. */
 @media (hover:hover){
   .index-about-section .about-site-panel,
+  .index-about-section .newsletter-panel,
   .index-about-section .latest-articles-panel,
   .index-about-section .instagram-panel,
   .index-about-section .about-me-panel,
@@ -1731,6 +1735,7 @@ details.faq-item p{
     transition: box-shadow .32s ease, border-color .32s ease, transform .32s ease;
   }
   .index-about-section .about-site-panel:hover,
+  .index-about-section .newsletter-panel:hover,
   .index-about-section .latest-articles-panel:hover,
   .index-about-section .instagram-panel:hover,
   .index-about-section .about-me-panel:hover,
@@ -1847,6 +1852,26 @@ html.cal-promo-live .cal-promo-only{ display: inline; }
 .index-about-section .about-panel .contact-privacy,
 .contact-privacy{
   margin: -0.35rem 0 1.25rem;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted);
+  opacity: 0.72;
+}
+/* ── Tile content: Get new images by email ─────────────────────────────
+   The fields come from the article signup form (PAGE: Article pages). The
+   homepage paragraph rule above outranks that form's status line and small
+   print, so their size, spacing and colours are restated here. */
+.index-about-section .about-panel .article-signup-status{
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.index-about-section .about-panel .article-signup-status[data-state="ok"]{ color: #4ade80; }
+.index-about-section .about-panel .article-signup-status[data-state="error"]{ color: #fb7185; }
+html[data-theme="light"] .index-about-section .about-panel .article-signup-status[data-state="ok"]{ color: #15803d; }
+html[data-theme="light"] .index-about-section .about-panel .article-signup-status[data-state="error"]{ color: #be123c; }
+.index-about-section .about-panel .article-signup-privacy{
+  margin: 14px 0 0;
   font-size: 11px;
   line-height: 1.5;
   color: var(--muted);
@@ -7879,7 +7904,9 @@ html[data-theme="light"] .cell.revealed .n8 { color: #9d174d; }
 
     /* The mailing list is its own panel now, so it needs panel styling of its
        own rather than borrowing the download block's. It renders on every
-       article, which is why these rules are not conditional. */
+       article, which is why these rules are not conditional. The homepage
+       newsletter tile (index.html) reuses the .article-signup field, status,
+       privacy and honeypot rules below, so check it after changing them. */
     .article-signup-block { margin: 40px 0 0; padding: 22px 24px;
                         border-radius: var(--radius); border: 1px solid var(--line);
                         background: var(--soft); }
