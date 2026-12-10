@@ -383,22 +383,11 @@
     .contact-form textarea:focus{
       outline:none; border-color:var(--pri-line); background:var(--field-focus);
     }
-    /* Written as label.contact-check so it outranks .contact-form label above,
-       which would otherwise keep this block and let the wording wrap back
-       under the tick box. */
-    .contact-form label.contact-check{
-      display:flex; align-items:flex-start; gap:9px;
-      margin:2px 0 15px; cursor:pointer;
-    }
-    .contact-check input[type="checkbox"]{
-      margin:2px 0 0; width:16px; height:16px; flex:none;
-      accent-color:var(--accent);
-    }
-    /* Beats .contact-form label > span, which would otherwise stack the tick
-       and its wording rather than sitting them side by side. */
-    .contact-form .contact-check > span{
-      display:inline; font-size:12.5px; color:var(--face-muted);
-      line-height:1.45; letter-spacing:0; margin:0;
+    /* Small print under the button. There is no tick box on the card, so
+       this is where it says that signing up means the newsletter. */
+    .contact-note{
+      color:var(--face-muted); font-size:11.5px; line-height:1.45;
+      margin:10px 0 0; text-align:center;
     }
     /* The send button borrows the tile styling from the Home button */
     .face-back button.btn{ font-family:inherit; cursor:pointer; width:100% }
@@ -496,12 +485,15 @@
       </div>
     </div>
 
-    <!-- ══ Get in touch: the same form the site carries ══ -->
+    <!-- ══ Stay in touch: newsletter signup, with an optional message ══
+         No tick box here: every submission joins the newsletter. The button
+         says "Sign me up" until a message is typed, then "Sign up and send",
+         so it is always clear what pressing it does. -->
     <div class="face face-back face-contact" id="cardContact">
-      <h2 class="grp-label">Get in touch</h2>
+      <h2 class="grp-label">Stay in touch</h2>
 
       <p class="contact-intro">
-        Sign up to hear whenever new images, gear reviews or articles are added. Or send me a message about my work, prints or anything astro related.
+        Join my newsletter to hear about new images, gear reviews and articles. Want to ask about my work, prints or anything astro related? Add a message as well.
       </p>
 
       <form class="contact-form" action="https://formspree.io/f/mjgwwblj" method="POST" novalidate>
@@ -521,17 +513,13 @@
           <input type="email" name="email" required autocomplete="email" />
         </label>
 
-        <label class="contact-check" for="cardUpdates">
-          <input type="checkbox" id="cardUpdates" name="keep_me_updated" value="yes" checked />
-          <span>Keep me up to date when new images, gear reviews or articles are added.</span>
-        </label>
-
         <label>
           <span>Message (optional)</span>
           <textarea name="message" rows="2"></textarea>
         </label>
 
-        <button type="submit" class="btn grad wide">Send message</button>
+        <button type="submit" class="btn grad wide">Sign me up</button>
+        <p class="contact-note">Your email is used only for the newsletter and to reply to you. You can unsubscribe at any time.</p>
       </form>
     </div>
 
@@ -747,7 +735,9 @@
 <!-- ─────────────────────────────────────────
      CONTACT FORM — AJAX SUBMIT
 
-     Lifted from index.html so the card behaves exactly as the site does.
+     Started as a copy of index.html's contact form. The difference is on
+     purpose: the card has no tick box, so every submission joins the
+     newsletter, and a message is sent as well only if one is typed.
      If the Formspree endpoint or the subscribe Worker URL ever changes,
      both files need the new value.
 ───────────────────────────────────────── -->
@@ -767,27 +757,31 @@
     showToast._t = setTimeout(function(){ toast.classList.remove('show'); }, 4200);
   }
 
+  /* The button says what pressing it will do: "Sign me up" with the message
+     box empty, "Sign up and send" once something is typed. .btn-label is the
+     span the gradient script wraps the wording in. */
+  var btn = form.querySelector('button[type="submit"]');
+  var messageField = form.querySelector('[name="message"]');
+  function labelEl() { return btn.querySelector('.btn-label') || btn; }
+  function buttonText() {
+    return (messageField && messageField.value.trim()) ? 'Sign up and send' : 'Sign me up';
+  }
+  function updateLabel() { if (!btn.disabled) labelEl().textContent = buttonText(); }
+  if (messageField) messageField.addEventListener('input', updateLabel);
+
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
     if (!form.checkValidity()) { form.reportValidity(); return; }
 
-    var btn = form.querySelector('button[type="submit"]');
-    // .btn-label is the span the gradient script wraps the wording in
-    var label = btn.querySelector('.btn-label') || btn;
-    var originalText = label.textContent;
-    label.textContent = 'Sending…';
+    labelEl().textContent = 'Sending…';
     btn.disabled = true;
 
     /* Two separate jobs from one form.
 
-       The message goes to Formspree, which relays it to my inbox. The
-       newsletter tick goes to the subscribe Worker, which adds the person
-       to the Brevo list. They are sent independently on purpose: someone
-       who only wants the newsletter leaves the message empty, and a hiccup
-       at one service should not lose the other. */
-    var updatesBox   = form.querySelector('[name="keep_me_updated"]');
-    var messageField = form.querySelector('[name="message"]');
-    var wantsUpdates = updatesBox ? updatesBox.checked : false;
+       The name and email always go to the subscribe Worker, which adds the
+       person to the Brevo list. A message, if there is one, goes to
+       Formspree, which relays it to my inbox. They are sent independently
+       on purpose, so a hiccup at one service does not lose the other. */
     var messageText  = (messageField ? messageField.value : '').trim();
 
     async function sendMessage() {
@@ -802,7 +796,6 @@
     }
 
     async function subscribe() {
-      if (!wantsUpdates) return 'skipped';
       var nameField  = form.querySelector('[name="name"]');
       var emailField = form.querySelector('[name="email"]');
       var trapField  = form.querySelector('[name="_gotcha"]');
@@ -817,43 +810,33 @@
       });
       var data = await res.json().catch(function(){ return {}; });
       if (!res.ok || !data.ok) throw new Error('subscribe failed');
-      return data.pending ? 'pending' : 'subscribed';
+      return 'subscribed';
     }
 
     var results = await Promise.allSettled([sendMessage(), subscribe()]);
     var msg = results[0], sub = results[1];
     var msgOk = msg.status === 'fulfilled';
     var subOk = sub.status === 'fulfilled';
+    var sentMsg = msgOk && msg.value === 'sent';
 
     if (msgOk && subOk) {
       form.reset();
-      var sentMsg = msg.value === 'sent';
-      var pending = sub.value === 'pending';
-
-      if (sentMsg && sub.value !== 'skipped') {
-        showToast(pending
-          ? 'Message sent. Check your email to confirm your newsletter signup.'
-          : 'Thank you, message sent and you are on the list.');
-      } else if (sentMsg) {
-        showToast('Thank you, your message has been sent. I\'ll get back to you as soon as possible.');
-      } else if (pending) {
-        showToast('Almost there, check your email and click the confirmation link.');
-      } else if (sub.value === 'subscribed') {
-        showToast('Thank you, you are on the list.');
-      } else {
-        showToast('Add a message, or tick the box to get updates.');
-      }
-    } else if (msgOk && !subOk) {
+      showToast(sentMsg
+        ? 'Thank you, message sent and you are on the list.'
+        : 'Thank you, you are on the list.');
+    } else if (sentMsg && !subOk) {
       // The message got through, so do not clear what they wrote.
       showToast('Message sent, but the newsletter signup did not go through. Please try that again.');
     } else if (!msgOk && subOk) {
       showToast('You are on the list, but your message did not send. Please try again.');
+    } else if (!subOk && !messageText) {
+      showToast('That did not go through. Please try again shortly.');
     } else {
       showToast('Something went wrong, please try again or contact me directly.');
     }
 
-    label.textContent = originalText;
     btn.disabled = false;
+    updateLabel();
   });
 })();
 </script>
