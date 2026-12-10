@@ -1521,6 +1521,14 @@
       const all = await res.json();
       // site-data.json now holds both gallery and gear entries; keep ours.
       items = all.filter(it => (it.section || 'gallery') === 'gallery');
+      // Entries flagged "shuffle": true lead the page in a new random order
+      // on every visit; the rest follow in site-data.json order.
+      const mixed = items.filter(it => it.shuffle);
+      for (let i = mixed.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [mixed[i], mixed[j]] = [mixed[j], mixed[i]];
+      }
+      items = mixed.concat(items.filter(it => !it.shuffle));
       init();
     } catch (err) {
       console.error('Gallery data load error:', err);
