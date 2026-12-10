@@ -313,13 +313,13 @@
 
     /* ── Scrolling-gradient buttons ──
        Same fixed gradient as .fc-btn on field-cards.html (--fc-grad, not
-       --grad — that one changes with the theme, .fc-btn doesn't), animated
-       straight through rather than reversed, at the same 5s pace. Label is
+       --grad — that one changes with the theme, .fc-btn doesn't), reversed
+       so it flows left to right like the site's buttons, at the same 5s pace. Label is
        plain white here rather than clipped to its own gradient, since that
        would fight with the moving background under it. */
     .btn.grad{
       background:var(--fc-grad); background-size:300% 100%;
-      animation:gradientRoll 5s linear infinite;
+      animation:gradientRoll 5s linear infinite reverse;
       border-color:transparent; color:#fff;
     }
     .btn.grad .btn-label{
@@ -334,7 +334,7 @@
        animates transform. Mostly still; the shake sits in the last ~15% of
        the loop so it reads as a nudge rather than a constant jitter. */
     .btn.grad.rattle{
-      animation:gradientRoll 5s linear infinite, rattle 2.5s ease-in-out infinite;
+      animation:gradientRoll 5s linear infinite reverse, rattle 2.5s ease-in-out infinite;
     }
     @keyframes rattle{
       0%, 84%, 100% { translate:0 0 }

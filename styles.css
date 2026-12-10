@@ -670,7 +670,7 @@ h1:first-of-type{
   color: #fff; text-decoration: none;
   background: linear-gradient(90deg, #a78bfa, #60a5fa, #f472b6, #60a5fa, #a78bfa);
   background-size: 300% 100%;
-  animation: gradientRoll 5s linear infinite;
+  animation: gradientRoll 5s linear infinite reverse;
   box-shadow: 0 8px 26px rgba(167,139,250,0.28);
   transition: transform 200ms ease, box-shadow 200ms ease, opacity 200ms ease;
 }
@@ -7884,7 +7884,7 @@ html[data-theme="light"] .cell.revealed .n8 { color: #9d174d; }
                             background: linear-gradient(90deg, #a78bfa, #60a5fa,
                                         #f472b6, #60a5fa, #a78bfa);
                             background-size: 300% 100%;
-                            animation: gradientRoll 5s linear infinite;
+                            animation: gradientRoll 5s linear infinite reverse;
                             transition: transform 200ms ease, box-shadow 200ms ease; }
     .article-download-btn:hover, .article-download-btn:focus-visible {
                             transform: translateY(-2px);
@@ -9220,7 +9220,7 @@ html[data-theme="light"] .cell.revealed .n8 { color: #9d174d; }
                             background: linear-gradient(90deg, #a78bfa, #60a5fa,
                                         #f472b6, #60a5fa, #a78bfa);
                             background-size: 300% 100%;
-                            animation: gradientRoll 5s linear infinite;
+                            animation: gradientRoll 5s linear infinite reverse;
                             transition: transform 200ms ease, box-shadow 200ms ease; }
 .page-field-cards .fc-btn:hover, .page-field-cards .fc-btn:focus-visible {
                             transform: translateY(-2px);
@@ -11256,7 +11256,7 @@ html[data-theme="light"] .page-gallery .stats-current{ color:#6d4bd8; }
   font-size:14px; font-weight:600; color:#fff;
   background:linear-gradient(90deg, #a78bfa, #60a5fa, #f472b6, #60a5fa, #a78bfa);
   background-size:300% 100%;
-  animation:gradientRoll 5s linear infinite;
+  animation:gradientRoll 5s linear infinite reverse;
 }
 
 /* The arrow stands in for the Play button below 900px, where a
