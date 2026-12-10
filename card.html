@@ -327,24 +327,17 @@
     }
     .btn.grad em{ color:rgba(255,255,255,.82) }
 
-    /* Home only: the whole button shakes every 2.5s, the way the CTA at the
-       bottom of a Linktree page does, not just the label inside it. Plain
-       translate (no rotate), on the standalone translate property rather
-       than transform, so it doesn't fight the hover lift below, which still
-       animates transform. Mostly still; the shake sits in the last ~15% of
-       the loop so it reads as a nudge rather than a constant jitter. */
-    .btn.grad.rattle{
-      animation:gradientRoll 5s linear infinite reverse, rattle 2.5s ease-in-out infinite;
+    /* Home only: the whole button rocks gently like a seesaw, pivoting on
+       its centre so the left end rises as the right falls, then back. 1deg
+       either way moves the ends about 3px on a phone. It uses the standalone
+       rotate property rather than transform, so it doesn't fight the hover
+       lift below, which still animates transform. */
+    .btn.grad.rock{
+      animation:gradientRoll 5s linear infinite reverse, rock 1.5s ease-in-out infinite alternate;
     }
-    @keyframes rattle{
-      0%, 84%, 100% { translate:0 0 }
-      86% { translate:-4px 0 }
-      88% { translate:4px 0 }
-      90% { translate:-4px 0 }
-      92% { translate:4px 0 }
-      94% { translate:-3px 0 }
-      96% { translate:3px 0 }
-      98% { translate:-1px 0 }
+    @keyframes rock{
+      from { rotate:-1deg }
+      to   { rotate:1deg }
     }
 
     /* Dark theme: the tiles sit on a dark face, so they need to lift off it.
@@ -481,7 +474,7 @@
       <p class="role">Astrophotographer</p>
 
       <div class="row row-last">
-        <a class="btn grad rattle wide" href="index.html">Home <em>bhapstar.com</em></a>
+        <a class="btn grad rock wide" href="index.html">Home <em>bhapstar.com</em></a>
       </div>
     </div>
 
