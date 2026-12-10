@@ -31,13 +31,21 @@
   <!-- Theme is chosen here, before first paint, so nothing flashes.
        ?t=light or ?t=dark forces one, useful for showing someone.
 
+       From 5pm to 7am (by the visitor's own clock) it always opens dark.
+       The card is handed out at night sessions, and a bright white screen
+       in the dark is hard on the eyes. During the day it is a coin toss.
+       The toggle button still switches it either way.
+
        Deliberately does not read or write localStorage. The site remembers a
        visitor's choice under that key, and this page must not overwrite it
        just because a coin toss came up light. -->
   <script>
   (function(){
     var m = location.search.match(/[?&]t=(light|dark)(?![a-z])/i);
-    var t = m ? m[1].toLowerCase() : (Math.random() < 0.5 ? 'light' : 'dark');
+    var hour = new Date().getHours();
+    var night = hour >= 17 || hour < 7;
+    var t = m ? m[1].toLowerCase()
+              : (night ? 'dark' : (Math.random() < 0.5 ? 'light' : 'dark'));
     document.documentElement.setAttribute('data-theme', t);
   })();
   </script>
