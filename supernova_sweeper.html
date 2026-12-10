@@ -168,8 +168,8 @@
 
   /* ─── GALLERY DATA ─────────────────────────────────── */
   const BLOCK = 5; // each NxN block of cells gets its own thumbnail image
-  let thumbFiles = [];   // list of thumb filenames from images/thumbs/
-  let blockImages = [];  // flat array indexed by block number → thumb URL
+  let thumbFiles = [];   // pool of { file, title } from gallery entries only
+  let blockImages = [];  // flat array indexed by block number → { file, title }
   let currentImage = null; // kept for win overlay (picks one of the block images)
 
   async function loadGallery() {
@@ -185,30 +185,32 @@
     // Fallback: try a few numbered thumbs from images/thumbs/
     if (!thumbFiles.length) {
       thumbFiles = Array.from({ length: 20 }, (_, i) =>
-        `images/thumbs/thumb-${String(i+1).padStart(2,'0')}.jpg`);
+        ({ file: `images/thumbs/thumb-${String(i+1).padStart(2,'0')}.jpg`, title: '' }));
     }
   }
 
+  // Astro photographs only: gear and article entries are skipped
   function flattenThumbs(items) {
     const out = [];
     for (const item of items) {
-      if (!item) continue;
+      if (!item || item.section !== 'gallery') continue;
+      const title = item.title || '';
       // Prefer explicit thumb field, then fall back to file
       if (Array.isArray(item.images) && item.images.length) {
         for (const im of item.images) {
-          if (im && im.thumb) out.push(im.thumb);
-          else if (im && im.file) out.push(im.file);
+          if (im && im.thumb) out.push({ file: im.thumb, title });
+          else if (im && im.file) out.push({ file: im.file, title });
         }
         continue;
       }
-      if (item.thumb) { out.push(item.thumb); continue; }
-      if (item.file)  { out.push(item.file); }
+      if (item.thumb) { out.push({ file: item.thumb, title }); continue; }
+      if (item.file)  { out.push({ file: item.file, title }); }
     }
     return out;
   }
 
   function pickRandomThumb() {
-    if (!thumbFiles.length) return 'images/thumbs/thumb-01.jpg';
+    if (!thumbFiles.length) return { file: 'images/thumbs/thumb-01.jpg', title: '' };
     return thumbFiles[Math.floor(Math.random() * thumbFiles.length)];
   }
 
@@ -219,7 +221,7 @@
     const count        = blocksAcross * blocksDown;
     blockImages = Array.from({ length: count }, () => pickRandomThumb());
     // Pick one for the win overlay
-    currentImage = { file: blockImages[Math.floor(Math.random() * count)], title: '' };
+    currentImage = blockImages[Math.floor(Math.random() * count)];
   }
 
   // Return the thumb URL for the block that contains cell (r, c)
@@ -227,7 +229,7 @@
     const blocksAcross = Math.ceil(cols / BLOCK);
     const bx = Math.floor(c / BLOCK);
     const by = Math.floor(r / BLOCK);
-    return blockImages[by * blocksAcross + bx] || pickRandomThumb();
+    return (blockImages[by * blocksAcross + bx] || pickRandomThumb()).file;
   }
 
   /* ─── DIFFICULTY CONFIG ────────────────────────────────
@@ -999,10 +1001,10 @@
     assignBlockImages();
 
     // Preload block images
-    for (const src of blockImages) {
+    for (const img of blockImages) {
       const im = new Image();
       im.crossOrigin = 'anonymous';
-      im.src = src;
+      im.src = img.file;
     }
 
     mineCount.textContent = totalMines;
