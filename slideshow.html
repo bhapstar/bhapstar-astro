@@ -167,7 +167,7 @@
          shows every image (the Geminids, plain and labelled)
        - video-only entries (no `file`, no `images`) are skipped,
          as Vimeo cannot play offline
-     Order follows site-data.json, the same as the gallery page.
+     Order matches the gallery page (see Entry order below).
   ═══════════════════════════════════════════════════════════════ */
 
   const SPEEDS     = [3, 5, 7, 10];
@@ -219,6 +219,35 @@
   // by someone else on the tablet never carries over to the next showing.
   // Only Random is remembered.
   cinema = true;
+
+  /* ── Entry order ──
+     Matches the gallery page. The gallery shows its "shuffle": true
+     entries first in a new random order on each visit and saves that
+     order for this tab, so the Slideshow button plays the same order.
+     With no saved order (slideshow opened another way), the same rule
+     is applied here: flagged entries first in a random order, then the
+     rest in site-data.json order. */
+  const KEY_ORDER = 'bhapstar:galleryOrder';
+  function orderEntries(all) {
+    const gallery = all.filter(e => (e.section || 'gallery') === 'gallery');
+    let saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem(KEY_ORDER) || 'null'); } catch (e) {}
+    if (Array.isArray(saved) && saved.length) {
+      const rank = new Map();
+      saved.forEach((slug, i) => { if (slug && !rank.has(slug)) rank.set(slug, i); });
+      // Entries added since the order was saved keep their place, at the end
+      return gallery
+        .map((e, i) => ({ e, i, r: rank.has(e.slug) ? rank.get(e.slug) : saved.length + i }))
+        .sort((a, b) => a.r - b.r || a.i - b.i)
+        .map(x => x.e);
+    }
+    const mixed = gallery.filter(e => e.shuffle);
+    for (let i = mixed.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [mixed[i], mixed[j]] = [mixed[j], mixed[i]];
+    }
+    return mixed.concat(gallery.filter(e => !e.shuffle));
+  }
 
   /* ── Build the slide list ── */
   function buildSlides(all) {
@@ -845,7 +874,7 @@
     try {
       const res = await fetch('site-data.json', { cache: 'default' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
-      slides = buildSlides(await res.json());
+      slides = buildSlides(orderEntries(await res.json()));
     } catch (err) {
       console.error('Slideshow data load error:', err);
       msg.textContent = 'The slideshow could not load. Please refresh the page.';

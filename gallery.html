@@ -1529,6 +1529,10 @@
         [mixed[i], mixed[j]] = [mixed[j], mixed[i]];
       }
       items = mixed.concat(items.filter(it => !it.shuffle));
+      // The Slideshow button plays in this same order (read by slideshow.html)
+      try {
+        sessionStorage.setItem('bhapstar:galleryOrder', JSON.stringify(items.map(it => it.slug || '')));
+      } catch (e) {}
       init();
     } catch (err) {
       console.error('Gallery data load error:', err);
