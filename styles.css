@@ -1673,7 +1673,7 @@ details.faq-item p{
    HOMEPAGE TILES — single source of truth
    --------------------------------------------------------------------------
    Every tile inside the about panel on index.html: About this site (which
-   also holds By the numbers), Get new images by email, About Me, Latest from
+   also holds By the numbers), Newsletter, About Me, Latest from
    Instagram, Latest articles, Support my work, Contact & Updates. Box
    geometry, accent hairline, hover glow and heading position are all set
    here and nowhere else. Change a value once and all seven tiles move
@@ -1857,18 +1857,17 @@ html.cal-promo-live .cal-promo-only{ display: inline; }
   color: var(--muted);
   opacity: 0.72;
 }
-/* ── Tile content: Get new images by email ─────────────────────────────
+/* ── Tile content: Newsletter ──────────────────────────────────────────
    The fields come from the article signup form (PAGE: Article pages). The
    homepage paragraph rule above outranks that form's status line and small
-   print, so their size, spacing and colours are restated here. */
+   print, so their size, spacing and colours are restated here. The status
+   line only carries the error message; success shows on the button. */
 .index-about-section .about-panel .article-signup-status{
   margin: 0;
   font-size: 13px;
   line-height: 1.5;
 }
-.index-about-section .about-panel .article-signup-status[data-state="ok"]{ color: #4ade80; }
 .index-about-section .about-panel .article-signup-status[data-state="error"]{ color: #fb7185; }
-html[data-theme="light"] .index-about-section .about-panel .article-signup-status[data-state="ok"]{ color: #15803d; }
 html[data-theme="light"] .index-about-section .about-panel .article-signup-status[data-state="error"]{ color: #be123c; }
 .index-about-section .about-panel .article-signup-privacy{
   margin: 14px 0 0;

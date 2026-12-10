@@ -702,11 +702,11 @@
              pages). Script: NEWSLETTER SIGNUP below. -->
         <div class="panel newsletter-panel" id="newsletter" style="scroll-margin-top:96px">
           <div class="section-head section-head--inline">
-            <h3>Get new images by email</h3>
+            <h3>Newsletter</h3>
           </div>
 
           <p class="contact-intro">
-            Sign up and I'll email you when there are new images, gear reviews or articles on the site. There is no fixed schedule, just an email when there is something new to share.
+            Sign up to my newsletter to hear about new images, gear reviews and articles on the site. There is no fixed schedule, just an email when there is something new to share.
           </p>
 
           <form class="article-signup" id="newsletterForm"
@@ -1091,21 +1091,28 @@
 
 <!-- ─────────────────────────────────────────
      NEWSLETTER SIGNUP: AJAX SUBMIT
-     The newsletter tile near the top of the page. Same Worker and the same
-     replies as the article pages, so the visitor stays on the page. If fetch
+     The newsletter tile near the top of the page. Posts to the same subscribe
+     Worker as the article pages, so the visitor stays on the page. If fetch
      is unavailable the form submits normally.
+
+     Progress and success show on the button itself. The line under it is
+     only used if the signup fails. Signups are added straight to the list
+     (there is no confirmation email to click), so there is no "check your
+     email" step to tell anyone about.
 ───────────────────────────────────────── -->
 <script>
 (function () {
   var form = document.getElementById('newsletterForm');
   if (!form || !window.fetch) return;
   var btn = document.getElementById('newsletterBtn');
+  var label = btn.querySelector('span') || btn;
   var status = document.getElementById('newsletterStatus');
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (!form.checkValidity()) { form.reportValidity(); return; }
-    status.textContent = 'Sending...';
+    label.textContent = 'Sending...';
+    status.textContent = '';
     status.removeAttribute('data-state');
     btn.disabled = true;
 
@@ -1124,16 +1131,14 @@
           return d;
         });
       })
-      .then(function (d) {
+      .then(function () {
         form.reset();
-        /* Double opt-in means they are not on the list yet, so say so
-           rather than letting them wonder why nothing arrives. */
-        status.textContent = d.pending
-          ? 'Almost there. Check your email and click the confirmation link.'
-          : 'Thank you, you are on the list.';
-        status.setAttribute('data-state', 'ok');
+        // Stays disabled so the same address is not sent twice
+        label.textContent = "You're signed up";
+        btn.style.cursor = 'default';
       })
       .catch(function () {
+        label.textContent = 'Sign me up';
         status.textContent = 'That did not go through. Please try again shortly.';
         status.setAttribute('data-state', 'error');
         btn.disabled = false;
