@@ -9,13 +9,22 @@
     <language>en-gb</language>
     <copyright>Bhapinder Singh</copyright>
     <managingEditor>Bhapinder Singh</managingEditor>
-    <lastBuildDate>Sun, 30 Aug 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://bhapstar.com/feed.xml" rel="self" type="application/rss+xml" />
     <image>
       <url>https://bhapstar.com/images/icons/apple-touch-icon.png</url>
       <title>Fragments of the Universe - Bhapstar Astrophotography</title>
       <link>https://bhapstar.com/</link>
     </image>
+    <item>
+      <title>Autoguiding: How It Works, and the Guide Sensor Built Into the ASI585MC Air</title>
+      <link>https://bhapstar.com/articles/autoguiding-astrophotography.html</link>
+      <guid isPermaLink="true">https://bhapstar.com/articles/autoguiding-astrophotography.html</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Why a mount that follows the sky still drifts, how a guide camera spots a slip smaller than a pixel and corrects it, and how the ASI585MC Air does the whole job with a second sensor sitting right beside the first.</description>
+      <category>Capture</category>
+      <enclosure url="https://bhapstar.com/images/gear/ZWO%20ASI585MC%20Air%203.webp" length="100046" type="image/webp" />
+    </item>
     <item>
       <title>Photograph the Moon: The One Target That Works From Anywhere</title>
       <link>https://bhapstar.com/articles/photograph-the-moon.html</link>
