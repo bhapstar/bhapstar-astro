@@ -307,8 +307,44 @@ telescope onto a second sensor in the same camera.</figcaption>
 
 <h2>The guide sensor in the ASI585MC Air</h2>
 
+<figure class="article-fig fig-float">
+<svg viewBox="180 900 730 580" xmlns="http://www.w3.org/2000/svg" role="img" style="border-radius:9px"
+     aria-label="The front of the ASI585MC Air with the cap off. The larger window on the left is labelled main sensor, which takes the picture. The smaller window just to its right is labelled guide sensor. A dashed circle centred on the main sensor reaches out past the guide sensor, showing how far the telescope's light has to reach to cover both.">
+  <image href="/images/gear/ZWO%20ASI585MC%20Air%203.webp" x="0" y="0" width="1121" height="2400"/>
+
+  <!-- how far the telescope's light has to reach -->
+  <circle cx="537" cy="1170" r="238" fill="none" stroke="#e8b84b" stroke-width="4" stroke-dasharray="14 10"/>
+
+  <!-- sensor outlines, over a dark underlay so they read against the glass -->
+  <g fill="none" stroke="#050414" stroke-width="12" opacity="0.55">
+    <rect x="440" y="1100" width="196" height="136" rx="10"/>
+    <rect x="650" y="1112" width="110" height="125" rx="10"/>
+  </g>
+  <rect x="440" y="1100" width="196" height="136" rx="10" fill="none" stroke="#a78bfa" stroke-width="6"/>
+  <rect x="650" y="1112" width="110" height="125" rx="10" fill="none" stroke="#60a5fa" stroke-width="6"/>
+
+  <g stroke-width="3" stroke-linecap="round">
+    <line x1="296" y1="990" x2="452" y2="1100" stroke="#a78bfa"/>
+    <line x1="826" y1="990" x2="725" y2="1112" stroke="#60a5fa"/>
+  </g>
+
+  <!-- labels, with a dark halo so they read over the bright edges of the photo -->
+  <g style="paint-order:stroke;stroke:#050414;stroke-width:7px;stroke-linejoin:round">
+    <text x="204" y="948" font-size="36" font-weight="600" fill="#a78bfa">Main sensor</text>
+    <text x="204" y="978" font-size="26" fill="#e5e7eb">takes the picture</text>
+    <text x="872" y="948" font-size="36" font-weight="600" fill="#60a5fa" text-anchor="end">Guide sensor</text>
+    <text x="872" y="978" font-size="26" fill="#e5e7eb" text-anchor="end">for guiding</text>
+    <text x="537" y="1446" font-size="27" fill="#e8b84b" text-anchor="middle">the light has to reach both</text>
+  </g>
+</svg>
+<figcaption>The front of my ASI585MC Air with the cap off. The larger window
+covers the IMX585, which takes the picture. The smaller one beside it covers the
+guide sensor. Both sit behind the same telescope, so its light has to reach out
+as far as the dashed circle to cover them.</figcaption>
+</figure>
+
 <p>With the cap off, both sensors are visible on the front of the camera, each
-behind its own window, as in the photo at the top of this page. The larger one is
+behind its own window. The larger one is
 the IMX585 that takes the pictures. The smaller one beside it is the guide
 sensor: a 2.1 megapixel monochrome chip, 1920 by 1080 pixels of 4 <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-12" data-gl-term="micron" data-gl-href="/gear/zwo-eaf-electronic-focuser.html">microns</span><span class="gl-def" id="gl-autoguiding-astrophotography-12" hidden>A thousandth of a millimetre. Sensor pixels and focus tolerances are both measured in them, and both are small enough that a few tens of microns matter.</span> each.
 It is the same sensor ZWO use in their ASI220MM Mini guide camera, so it does
@@ -345,57 +381,12 @@ guide star stays put, the picture stays put with it.</p>
 <p>Putting the guide sensor beside the main one brings a few conditions with
 it.</p>
 
-<figure class="article-fig">
-<svg viewBox="0 0 700 360" xmlns="http://www.w3.org/2000/svg" role="img"
-     aria-label="The face of the camera seen from the front, with three circles drawn around it. The main sensor is a wide rectangle in the centre and the guide sensor is a smaller upright rectangle just to its right. A small dashed circle would cover the main sensor alone but misses the guide sensor. A larger circle marked APS-C, the minimum, covers both, with the guide sensor near its edge. The largest circle, marked full frame and recommended, covers both with room to spare.">
-  <text x="10" y="20" font-size="12.5" fill="var(--text)" font-weight="600">The telescope's light has to reach the guide sensor too</text>
-
-  <!-- image circles, to scale with each other and with the main sensor -->
-  <circle cx="200" cy="192" r="152" fill="#f472b6" opacity="0.05"/>
-  <circle cx="200" cy="192" r="152" fill="none" stroke="#f472b6" stroke-width="1.5"/>
-  <circle cx="200" cy="192" r="99" fill="none" stroke="#e8b84b" stroke-width="1.5" stroke-dasharray="6 4"/>
-  <circle cx="200" cy="192" r="46" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="3 4"/>
-
-  <!-- sensors -->
-  <rect x="161" y="170" width="78" height="44" rx="2" fill="#a78bfa" fill-opacity="0.35" stroke="#a78bfa" stroke-width="1.6"/>
-  <rect x="257" y="165" width="30" height="54" rx="2" fill="#60a5fa" fill-opacity="0.35" stroke="#60a5fa" stroke-width="1.6"/>
-  <circle cx="200" cy="192" r="2" fill="var(--text)"/>
-
-  <!-- legend -->
-  <g font-size="11.5" fill="var(--text)" font-weight="600">
-    <text x="430" y="72">Main sensor</text>
-    <text x="430" y="122">Guide sensor</text>
-    <text x="430" y="172">Main sensor on its own</text>
-    <text x="430" y="222">APS-C circle</text>
-    <text x="430" y="272">Full-frame circle</text>
-  </g>
-  <g font-size="10.5" fill="var(--muted)">
-    <text x="430" y="88">the IMX585, which takes the picture</text>
-    <text x="430" y="138">beside it, catching the edge of the light</text>
-    <text x="430" y="188">would need only this much, but misses</text>
-    <text x="430" y="202">the guide sensor completely</text>
-    <text x="430" y="238">the minimum ZWO list for the Air</text>
-    <text x="430" y="288">recommended for the steadiest guiding,</text>
-    <text x="430" y="302">and what the Askar V is built to cover</text>
-  </g>
-  <rect x="404" y="62" width="16" height="10" rx="1.5" fill="#a78bfa" fill-opacity="0.35" stroke="#a78bfa" stroke-width="1.4"/>
-  <rect x="408" y="110" width="8" height="14" rx="1.5" fill="#60a5fa" fill-opacity="0.35" stroke="#60a5fa" stroke-width="1.4"/>
-  <circle cx="412" cy="168" r="7" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="3 3"/>
-  <circle cx="412" cy="218" r="7" fill="none" stroke="#e8b84b" stroke-width="1.5" stroke-dasharray="4 3"/>
-  <circle cx="412" cy="268" r="7" fill="none" stroke="#f472b6" stroke-width="1.5"/>
-
-  <text x="430" y="332" font-size="10" fill="var(--muted)">Circles and sensors drawn to the same scale.</text>
-  <text x="430" y="346" font-size="10" fill="var(--muted)">The guide sensor's exact position is approximate.</text>
-</svg>
-<figcaption>Seen from the front, looking into the camera. The guide sensor sits
-outside the main frame, so the telescope has to light a wider circle than the
-small IMX585 would need on its own. At the edge of an <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-14" data-gl-term="APS-C" data-gl-href="/gear/zwo-asi585mc-air-camera.html">APS-C</span><span class="gl-def" id="gl-autoguiding-astrophotography-14" hidden>A sensor size smaller than full frame and larger than the ones in most astronomy cameras. It sits in the middle of the range for how much sky it covers.</span> circle stars start to
-distort, which is why ZWO recommend <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-15" data-gl-term="full-frame" data-gl-href="/gear/sony-a7iii-full-frame-camera.html">full frame</span><span class="gl-def" id="gl-autoguiding-astrophotography-15" hidden>A camera whose sensor is the size of an old 35mm film frame. Bigger sensors gather more light, which is why they cope better in the dark.</span> for the steadiest guiding.</figcaption>
-</figure>
-
 <ul>
-  <li><strong>The telescope needs a big enough image circle.</strong> ZWO list an
-  APS-C image circle as the minimum for the Air cameras and recommend full frame
+  <li><strong>The telescope needs a big enough image circle.</strong> The guide
+  sensor sits outside the main frame, so the telescope's light has to reach
+  further out than the small main sensor would need on its own. That is the
+  dashed circle in the camera photo. ZWO list an <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-14" data-gl-term="APS-C" data-gl-href="/gear/zwo-asi585mc-air-camera.html">APS-C</span><span class="gl-def" id="gl-autoguiding-astrophotography-14" hidden>A sensor size smaller than full frame and larger than the ones in most astronomy cameras. It sits in the middle of the range for how much sky it covers.</span> image circle as the
+  minimum for the Air cameras and recommend <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-15" data-gl-term="full-frame" data-gl-href="/gear/sony-a7iii-full-frame-camera.html">full frame</span><span class="gl-def" id="gl-autoguiding-astrophotography-15" hidden>A camera whose sensor is the size of an old 35mm film frame. Bigger sensors gather more light, which is why they cope better in the dark.</span>
   or larger for the most accurate guiding, because guide stars near the edge of a
   smaller circle come out slightly distorted. The
   <a href="/gear/askar-v-modular-apo-refractor.html">Askar V</a> is designed to
@@ -426,11 +417,11 @@ sums it up in a single number: the total RMS error in arcseconds. That is a
 measure of how far, on average, the star wandered from where it should be.</p>
 
 <figure class="article-fig">
-  <img src="/images/articles/asiair-annotated-guiding.webp"
-       alt="The ASIAIR app mid-session on the Veil Nebula, with the guiding graph in the top corner reporting 0.89 arcseconds in right ascension, 0.76 in declination and 1.17 total"
+  <img src="/images/articles/autoguiding-guiding-graph.webp"
+       alt="The ASIAIR app mid-session on the Veil Nebula, with the guiding graph in the top corner outlined and labelled, reporting 0.89 arcseconds in right ascension, 0.76 in declination and 1.17 total"
        loading="lazy" decoding="async" />
-  <figcaption>The guiding graph in the top corner, mid-session on the Veil <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-20" data-gl-term="nebula" data-gl-href="/share/orion-nebula-m42.html">Nebula</span><span class="gl-def" id="gl-autoguiding-astrophotography-20" hidden>A cloud of gas and dust in space. Some glow with their own light, some reflect starlight, and some are dark shapes against what lies behind.</span>.
-  <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-21" data-gl-term="right ascension" data-gl-href="/articles/navigating-the-night-sky.html">Right ascension</span><span class="gl-def" id="gl-autoguiding-astrophotography-21" hidden>The sky&#x27;s version of longitude. It is measured in hours rather than degrees, going all the way round from 0h to 24h.</span> (blue) reads 0.89&#8243; and declination (red) 0.76&#8243;,
+  <figcaption>The guiding graph is the outlined panel in the top corner, here
+  mid-session on the Veil <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-20" data-gl-term="nebula" data-gl-href="/share/orion-nebula-m42.html">Nebula</span><span class="gl-def" id="gl-autoguiding-astrophotography-20" hidden>A cloud of gas and dust in space. Some glow with their own light, some reflect starlight, and some are dark shapes against what lies behind.</span>. <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-21" data-gl-term="right ascension" data-gl-href="/articles/navigating-the-night-sky.html">Right ascension</span><span class="gl-def" id="gl-autoguiding-astrophotography-21" hidden>The sky&#x27;s version of longitude. It is measured in hours rather than degrees, going all the way round from 0h to 24h.</span> (blue) reads 0.89&#8243; and declination (red) 0.76&#8243;,
   for 1.17&#8243; in total. The total combines the two axes, so it is always
   larger than either one on its own. The rest of the screen is explained in the
   <a href="/articles/asiair-astrophotography-control.html">ASIAIR
