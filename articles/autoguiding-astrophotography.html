@@ -69,8 +69,8 @@
 <div class="event-callout">
   <p class="ec-kicker">The short version</p>
   <p class="ec-title">A guide sensor watches one star, and every time it slips by a fraction of a pixel the mount gets nudged back.</p>
-  <p class="ec-body">No mount follows the sky perfectly. Guiding closes the gap by
-  measuring a star every second or two and correcting the mount before the drift
+  <p class="ec-body">No mount follows the sky perfectly. Autoguiding, usually just
+  called guiding, closes the gap by measuring a star every second or two and correcting the mount before the drift
   shows in the picture. The ASI585MC Air has no separate guide camera. Its guide
   sensor sits right beside the main sensor, inside the same camera, looking
   through the same telescope. There is no guide scope to carry, focus or line up, and the guide sensor sees the sky
@@ -109,6 +109,11 @@ running.</p>
 
 <h2>How guiding works</h2>
 
+<p>Astronomers once did this by eye, watching a star through an <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-9" data-gl-term="eyepiece" data-gl-href="/gear/celestron-2in-eyepiece-kit.html">eyepiece</span><span class="gl-def" id="gl-autoguiding-astrophotography-9" hidden>The small lens you put your eye to at the back of a telescope. Swapping it for another one changes how much bigger everything looks.</span> with
+crosshairs and pressing buttons to correct the mount. Autoguiding hands that job
+to a camera and software, which is the only kind of guiding most people do
+now.</p>
+
 <p>The guider picks one star and takes short exposures of it, one after
 another, for the whole session. After each one the software works out where the
 centre of the star has landed. It does this by weighing the brightness of every
@@ -116,8 +121,8 @@ pixel the star covers, which lets it measure a shift much smaller than a single
 pixel.</p>
 
 <p>If the star has moved, the software works out how far and in which direction,
-and sends the mount a short correction. On the <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-9" data-gl-term="RA axis" data-gl-href="/articles/main-rig-tour.html">right ascension axis</span><span class="gl-def" id="gl-autoguiding-astrophotography-9" hidden>The axis of an equatorial mount that is pointed at the celestial pole. Turning around it alone keeps the stars still as the Earth rotates.</span> that means
-tracking a touch faster or slower for a moment. On <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-10" data-gl-term="declination" data-gl-href="/articles/navigating-the-night-sky.html">declination</span><span class="gl-def" id="gl-autoguiding-astrophotography-10" hidden>The sky&#x27;s version of latitude, measured in degrees north or south of the celestial equator. Straight above the North Pole is +90 degrees.</span> it means a small
+and sends the mount a short correction. On the <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-10" data-gl-term="RA axis" data-gl-href="/articles/main-rig-tour.html">right ascension axis</span><span class="gl-def" id="gl-autoguiding-astrophotography-10" hidden>The axis of an equatorial mount that is pointed at the celestial pole. Turning around it alone keeps the stars still as the Earth rotates.</span> that means
+tracking a touch faster or slower for a moment. On <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-11" data-gl-term="declination" data-gl-href="/articles/navigating-the-night-sky.html">declination</span><span class="gl-def" id="gl-autoguiding-astrophotography-11" hidden>The sky&#x27;s version of latitude, measured in degrees north or south of the celestial equator. Straight above the North Pole is +90 degrees.</span> it means a small
 push north or south. Then the next exposure starts and the loop runs again, all
 night.</p>
 
@@ -305,7 +310,7 @@ telescope onto a second sensor in the same camera.</figcaption>
 <p>With the cap off, both sensors are visible on the front of the camera, each
 behind its own window, as in the photo at the top of this page. The larger one is
 the IMX585 that takes the pictures. The smaller one beside it is the guide
-sensor: a 2.1 megapixel monochrome chip, 1920 by 1080 pixels of 4 <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-11" data-gl-term="micron" data-gl-href="/gear/zwo-eaf-electronic-focuser.html">microns</span><span class="gl-def" id="gl-autoguiding-astrophotography-11" hidden>A thousandth of a millimetre. Sensor pixels and focus tolerances are both measured in them, and both are small enough that a few tens of microns matter.</span> each.
+sensor: a 2.1 megapixel monochrome chip, 1920 by 1080 pixels of 4 <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-12" data-gl-term="micron" data-gl-href="/gear/zwo-eaf-electronic-focuser.html">microns</span><span class="gl-def" id="gl-autoguiding-astrophotography-12" hidden>A thousandth of a millimetre. Sensor pixels and focus tolerances are both measured in them, and both are small enough that a few tens of microns matter.</span> each.
 It is the same sensor ZWO use in their ASI220MM Mini guide camera, so it does
 everything a separate guide camera would.</p>
 
@@ -314,7 +319,7 @@ brings the guide sensor into focus too. A knurled knob on the camera body
 fine-tunes the guide sensor's focus on its own, if it ever needs it. In the
 <a href="/articles/asiair-astrophotography-control.html">ASIAIR</a> app it is
 listed as the guide camera, just as a separate one would be. The one setting
-that needs care is the guide <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-12" data-gl-term="focal length" data-gl-href="/gear/askar-v-modular-apo-refractor.html">focal length</span><span class="gl-def" id="gl-autoguiding-astrophotography-12" hidden>How much a lens or telescope magnifies, measured in millimetres. A small number gives a wide view of the sky, a large number a narrow, closer one.</span>. It is simply the telescope's focal
+that needs care is the guide <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-13" data-gl-term="focal length" data-gl-href="/gear/askar-v-modular-apo-refractor.html">focal length</span><span class="gl-def" id="gl-autoguiding-astrophotography-13" hidden>How much a lens or telescope magnifies, measured in millimetres. A small number gives a wide view of the sky, a large number a narrow, closer one.</span>. It is simply the telescope's focal
 length, so it changes every time the telescope changes configuration.</p>
 
 <p>Sharing the telescope has a second benefit that is easy to miss. A guider
@@ -384,8 +389,8 @@ it.</p>
 </svg>
 <figcaption>Seen from the front, looking into the camera. The guide sensor sits
 outside the main frame, so the telescope has to light a wider circle than the
-small IMX585 would need on its own. At the edge of an <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-13" data-gl-term="APS-C" data-gl-href="/gear/zwo-asi585mc-air-camera.html">APS-C</span><span class="gl-def" id="gl-autoguiding-astrophotography-13" hidden>A sensor size smaller than full frame and larger than the ones in most astronomy cameras. It sits in the middle of the range for how much sky it covers.</span> circle stars start to
-distort, which is why ZWO recommend <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-14" data-gl-term="full-frame" data-gl-href="/gear/sony-a7iii-full-frame-camera.html">full frame</span><span class="gl-def" id="gl-autoguiding-astrophotography-14" hidden>A camera whose sensor is the size of an old 35mm film frame. Bigger sensors gather more light, which is why they cope better in the dark.</span> for the steadiest guiding.</figcaption>
+small IMX585 would need on its own. At the edge of an <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-14" data-gl-term="APS-C" data-gl-href="/gear/zwo-asi585mc-air-camera.html">APS-C</span><span class="gl-def" id="gl-autoguiding-astrophotography-14" hidden>A sensor size smaller than full frame and larger than the ones in most astronomy cameras. It sits in the middle of the range for how much sky it covers.</span> circle stars start to
+distort, which is why ZWO recommend <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-15" data-gl-term="full-frame" data-gl-href="/gear/sony-a7iii-full-frame-camera.html">full frame</span><span class="gl-def" id="gl-autoguiding-astrophotography-15" hidden>A camera whose sensor is the size of an old 35mm film frame. Bigger sensors gather more light, which is why they cope better in the dark.</span> for the steadiest guiding.</figcaption>
 </figure>
 
 <ul>
@@ -394,15 +399,15 @@ distort, which is why ZWO recommend <span class="gl" role="button" tabindex="0" 
   or larger for the most accurate guiding, because guide stars near the edge of a
   smaller circle come out slightly distorted. The
   <a href="/gear/askar-v-modular-apo-refractor.html">Askar V</a> is designed to
-  cover a full-frame sensor, so it has room to spare. Some small <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-15" data-gl-term="refractor" data-gl-href="/gear/skywatcher-evostar-72ed-refractor.html">refractors</span><span class="gl-def" id="gl-autoguiding-astrophotography-15" hidden>A telescope that uses lenses to gather light, like a very good spotting scope. The other main type uses mirrors instead.</span> and
+  cover a full-frame sensor, so it has room to spare. Some small <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-16" data-gl-term="refractor" data-gl-href="/gear/skywatcher-evostar-72ed-refractor.html">refractors</span><span class="gl-def" id="gl-autoguiding-astrophotography-16" hidden>A telescope that uses lenses to gather light, like a very good spotting scope. The other main type uses mirrors instead.</span> and
   lenses built for small sensors do not, so it is worth checking before
   buying.</li>
   <li><strong>Filters need to cover both sensors.</strong> In practice that means
   2 inch filters, which is what the
   <a href="/gear/svbony-filter-drawer.html">filter drawer</a> on my rig takes.</li>
   <li><strong>The guide sensor looks through the same filter.</strong> A
-  <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-16" data-gl-term="narrowband" data-gl-href="/gear/optolong-l-extreme-filter.html">narrowband</span><span class="gl-def" id="gl-autoguiding-astrophotography-16" hidden>A filter that only lets through the few exact colours that glowing gas clouds give off, such as Ha, OIII and SII, and blocks nearly everything else. Streetlight is mostly blocked, the nebula is not.</span> filter lets through only thin slices of each star's light, so the
-  guide stars get much fainter. A longer guide exposure or a higher guide <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-17" data-gl-term="gain">gain</span><span class="gl-def" id="gl-autoguiding-astrophotography-17" hidden>The same idea as ISO, but on an astronomy camera. More gain gives a brighter frame with more grain in it.</span>
+  <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-17" data-gl-term="narrowband" data-gl-href="/gear/optolong-l-extreme-filter.html">narrowband</span><span class="gl-def" id="gl-autoguiding-astrophotography-17" hidden>A filter that only lets through the few exact colours that glowing gas clouds give off, such as Ha, OIII and SII, and blocks nearly everything else. Streetlight is mostly blocked, the nebula is not.</span> filter lets through only thin slices of each star's light, so the
+  guide stars get much fainter. A longer guide exposure or a higher guide <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-18" data-gl-term="gain">gain</span><span class="gl-def" id="gl-autoguiding-astrophotography-18" hidden>The same idea as ISO, but on an astronomy camera. More gain gives a brighter frame with more grain in it.</span>
   brings them back. The <a href="/share/eastern-veil-nebula-ngc6992.html">Eastern
   Veil</a> in the gallery was shot through the 3nm
   <a href="/gear/svbony-sv220-3nm-filter.html">SV220</a>, the tightest filter I
@@ -416,7 +421,7 @@ distort, which is why ZWO recommend <span class="gl" role="button" tabindex="0" 
 
 <h2>Reading the guiding graph</h2>
 
-<p>The <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-18" data-gl-term="ASIAir" data-gl-href="/articles/asiair-astrophotography-control.html">ASIAIR</span><span class="gl-def" id="gl-autoguiding-astrophotography-18" hidden>A small controller from ZWO that runs the mount, camera and focuser from a phone or tablet. It replaces the laptop at the telescope.</span> shows guiding as a live graph with one line for each axis, and
+<p>The <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-19" data-gl-term="ASIAir" data-gl-href="/articles/asiair-astrophotography-control.html">ASIAIR</span><span class="gl-def" id="gl-autoguiding-astrophotography-19" hidden>A small controller from ZWO that runs the mount, camera and focuser from a phone or tablet. It replaces the laptop at the telescope.</span> shows guiding as a live graph with one line for each axis, and
 sums it up in a single number: the total RMS error in arcseconds. That is a
 measure of how far, on average, the star wandered from where it should be.</p>
 
@@ -424,8 +429,8 @@ measure of how far, on average, the star wandered from where it should be.</p>
   <img src="/images/articles/asiair-annotated-guiding.webp"
        alt="The ASIAIR app mid-session on the Veil Nebula, with the guiding graph in the top corner reporting 0.89 arcseconds in right ascension, 0.76 in declination and 1.17 total"
        loading="lazy" decoding="async" />
-  <figcaption>The guiding graph in the top corner, mid-session on the Veil <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-19" data-gl-term="nebula" data-gl-href="/share/orion-nebula-m42.html">Nebula</span><span class="gl-def" id="gl-autoguiding-astrophotography-19" hidden>A cloud of gas and dust in space. Some glow with their own light, some reflect starlight, and some are dark shapes against what lies behind.</span>.
-  <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-20" data-gl-term="right ascension" data-gl-href="/articles/navigating-the-night-sky.html">Right ascension</span><span class="gl-def" id="gl-autoguiding-astrophotography-20" hidden>The sky&#x27;s version of longitude. It is measured in hours rather than degrees, going all the way round from 0h to 24h.</span> (blue) reads 0.89&#8243; and declination (red) 0.76&#8243;,
+  <figcaption>The guiding graph in the top corner, mid-session on the Veil <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-20" data-gl-term="nebula" data-gl-href="/share/orion-nebula-m42.html">Nebula</span><span class="gl-def" id="gl-autoguiding-astrophotography-20" hidden>A cloud of gas and dust in space. Some glow with their own light, some reflect starlight, and some are dark shapes against what lies behind.</span>.
+  <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-21" data-gl-term="right ascension" data-gl-href="/articles/navigating-the-night-sky.html">Right ascension</span><span class="gl-def" id="gl-autoguiding-astrophotography-21" hidden>The sky&#x27;s version of longitude. It is measured in hours rather than degrees, going all the way round from 0h to 24h.</span> (blue) reads 0.89&#8243; and declination (red) 0.76&#8243;,
   for 1.17&#8243; in total. The total combines the two axes, so it is always
   larger than either one on its own. The rest of the screen is explained in the
   <a href="/articles/asiair-astrophotography-control.html">ASIAIR
@@ -446,10 +451,10 @@ approaches a full pixel they start to stretch.</p>
     <tr><th>Askar V setup</th><th>Focal length</th><th>Main camera, per pixel</th><th>Guide sensor, per pixel</th><th>Target RMS (half a pixel)</th></tr>
   </thead>
   <tbody>
-    <tr><td>60mm + <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-21" data-gl-term="reducer" data-gl-href="/gear/skywatcher-evostar-72ed-refractor.html">reducer</span><span class="gl-def" id="gl-autoguiding-astrophotography-21" hidden>An extra lens that shortens the focal length, giving a wider view and gathering light faster. The picture covers more sky and needs less time.</span></td><td>270mm</td><td>2.22&#8243;</td><td>3.06&#8243;</td><td>1.11&#8243;</td></tr>
-    <tr><td>60mm + <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-22" data-gl-term="field flattener" data-gl-href="/gear/skywatcher-evostar-72ed-refractor.html">flattener</span><span class="gl-def" id="gl-autoguiding-astrophotography-22" hidden>A small lens that corrects the naturally curved focus of a telescope, so the stars in the corners are as round as the ones in the middle.</span></td><td>360mm</td><td>1.66&#8243;</td><td>2.29&#8243;</td><td>0.83&#8243;</td></tr>
+    <tr><td>60mm + <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-22" data-gl-term="reducer" data-gl-href="/gear/skywatcher-evostar-72ed-refractor.html">reducer</span><span class="gl-def" id="gl-autoguiding-astrophotography-22" hidden>An extra lens that shortens the focal length, giving a wider view and gathering light faster. The picture covers more sky and needs less time.</span></td><td>270mm</td><td>2.22&#8243;</td><td>3.06&#8243;</td><td>1.11&#8243;</td></tr>
+    <tr><td>60mm + <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-23" data-gl-term="field flattener" data-gl-href="/gear/skywatcher-evostar-72ed-refractor.html">flattener</span><span class="gl-def" id="gl-autoguiding-astrophotography-23" hidden>A small lens that corrects the naturally curved focus of a telescope, so the stars in the corners are as round as the ones in the middle.</span></td><td>360mm</td><td>1.66&#8243;</td><td>2.29&#8243;</td><td>0.83&#8243;</td></tr>
     <tr><td>80mm + reducer</td><td>384mm</td><td>1.56&#8243;</td><td>2.15&#8243;</td><td>0.78&#8243;</td></tr>
-    <tr><td>60mm + <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-23" data-gl-term="extender" data-gl-href="/gear/askar-v-modular-apo-refractor.html">extender</span><span class="gl-def" id="gl-autoguiding-astrophotography-23" hidden>The opposite of a reducer: an extra lens that lengthens the focal length, so you get a closer view of a smaller patch of sky.</span></td><td>446mm</td><td>1.34&#8243;</td><td>1.85&#8243;</td><td>0.67&#8243;</td></tr>
+    <tr><td>60mm + <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-24" data-gl-term="extender" data-gl-href="/gear/askar-v-modular-apo-refractor.html">extender</span><span class="gl-def" id="gl-autoguiding-astrophotography-24" hidden>The opposite of a reducer: an extra lens that lengthens the focal length, so you get a closer view of a smaller patch of sky.</span></td><td>446mm</td><td>1.34&#8243;</td><td>1.85&#8243;</td><td>0.67&#8243;</td></tr>
     <tr><td>80mm + flattener</td><td>495mm</td><td>1.21&#8243;</td><td>1.67&#8243;</td><td>0.60&#8243;</td></tr>
     <tr><td>80mm + extender</td><td>600mm</td><td>1.00&#8243;</td><td>1.38&#8243;</td><td>0.50&#8243;</td></tr>
   </tbody>
@@ -460,7 +465,7 @@ the long end. The longer the focal length, the harder the mount has to work for
 round stars.</p>
 
 <p>Two things move the number more than any setting. The first is the air. On a
-night of unsteady <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-24" data-gl-term="seeing" data-gl-href="/articles/photograph-the-moon.html">seeing</span><span class="gl-def" id="gl-autoguiding-astrophotography-24" hidden>How steady the air is. Moving air makes stars twinkle and blurs fine detail on the Moon, the Sun and the planets. Good seeing means steady air and sharper pictures.</span> the guide star itself dances about, and the RMS rises
+night of unsteady <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-25" data-gl-term="seeing" data-gl-href="/articles/photograph-the-moon.html">seeing</span><span class="gl-def" id="gl-autoguiding-astrophotography-25" hidden>How steady the air is. Moving air makes stars twinkle and blurs fine detail on the Moon, the Sun and the planets. Good seeing means steady air and sharper pictures.</span> the guide star itself dances about, and the RMS rises
 however the guider is set. That is the night, not the equipment.</p>
 
 <p>The second is polar alignment. Guiding cleans up small errors, but it works
@@ -473,10 +478,10 @@ easier.</p>
 
 <h2>What guiding makes possible</h2>
 
-<p>Guiding is what lets this rig take five-minute <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-25" data-gl-term="subframe" data-gl-href="/articles/siril-post-processing-guide.html">subframes</span><span class="gl-def" id="gl-autoguiding-astrophotography-25" hidden>One single exposure out of the many that get stacked together. Sixty subs of one minute each make one hour of data.</span> at the focal lengths
+<p>Guiding is what lets this rig take five-minute <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-26" data-gl-term="subframe" data-gl-href="/articles/siril-post-processing-guide.html">subframes</span><span class="gl-def" id="gl-autoguiding-astrophotography-26" hidden>One single exposure out of the many that get stacked together. Sixty subs of one minute each make one hour of data.</span> at the focal lengths
 I use. Without it, the same picture would need much shorter exposures and many
-more of them. It also makes <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-26" data-gl-term="dithering" data-gl-href="/articles/asiair-astrophotography-control.html">dithering</span><span class="gl-def" id="gl-autoguiding-astrophotography-26" hidden>Shifting the aim by a few pixels between frames on purpose. Faults in the sensor then land somewhere different each time and average away in the stack.</span> possible: between frames the guider shifts
-the aim by a few pixels and locks on again, so fixed <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-27" data-gl-term="noise" data-gl-href="/articles/siril-post-processing-guide.html">noise</span><span class="gl-def" id="gl-autoguiding-astrophotography-27" hidden>The random grain and speckle in a picture, worst in the darkest parts. Stacking many frames averages much of it away.</span> from the sensor lands
+more of them. It also makes <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-27" data-gl-term="dithering" data-gl-href="/articles/asiair-astrophotography-control.html">dithering</span><span class="gl-def" id="gl-autoguiding-astrophotography-27" hidden>Shifting the aim by a few pixels between frames on purpose. Faults in the sensor then land somewhere different each time and average away in the stack.</span> possible: between frames the guider shifts
+the aim by a few pixels and locks on again, so fixed <span class="gl" role="button" tabindex="0" aria-describedby="gl-autoguiding-astrophotography-28" data-gl-term="noise" data-gl-href="/articles/siril-post-processing-guide.html">noise</span><span class="gl-def" id="gl-autoguiding-astrophotography-28" hidden>The random grain and speckle in a picture, worst in the darkest parts. Stacking many frames averages much of it away.</span> from the sensor lands
 somewhere different each time and averages out in the stack.</p>
 
 <p>On the ASI585MC Air all of it happens inside the camera, with nothing extra on
