@@ -301,7 +301,7 @@ ROUTES = [
         "lede": "A mount, a telescope, a dedicated camera and something to run "
                 "it all. It is the most capable setup and the least "
                 "forgiving, because every part has to work with every other "
-                "part. Read all three before you order anything.",
+                "part. Read all four before you order anything.",
         "cards": [
             ("main-rig-tour",
              "The Rig",
@@ -311,6 +311,11 @@ ROUTES = [
              "The ASIAir",
              "The box that ties the rest together. Plate solving, autofocus, "
              "guiding, and where the closed ecosystem bites."),
+            ("autoguiding-astrophotography",
+             "Autoguiding",
+             "Why a mount that tracks the sky still needs correcting, and "
+             "how a sensor built into the camera does it without a guide "
+             "scope."),
             (STELLARIUM,
              "Planning with Stellarium",
              "Your own telescope and camera drawn onto the sky, so you know "
