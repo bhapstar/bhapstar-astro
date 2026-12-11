@@ -226,7 +226,7 @@
      order for this tab, so the Slideshow button plays the same order.
      With no saved order (slideshow opened another way), the same rule
      is applied here: flagged entries first in a random order, then the
-     rest in site-data.json order. */
+     rest in site-data.json order, and saved for the tab the same way. */
   const KEY_ORDER = 'bhapstar:galleryOrder';
   function orderEntries(all) {
     const gallery = all.filter(e => (e.section || 'gallery') === 'gallery');
@@ -246,7 +246,10 @@
       const j = Math.floor(Math.random() * (i + 1));
       [mixed[i], mixed[j]] = [mixed[j], mixed[i]];
     }
-    return mixed.concat(gallery.filter(e => !e.shuffle));
+    const dealt = mixed.concat(gallery.filter(e => !e.shuffle));
+    // Saved so a picture page opened from here (tap the title) agrees
+    try { sessionStorage.setItem(KEY_ORDER, JSON.stringify(dealt.map(e => e.slug || ''))); } catch (e) {}
+    return dealt;
   }
 
   /* ── Build the slide list ── */

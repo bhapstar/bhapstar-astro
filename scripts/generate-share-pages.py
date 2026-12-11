@@ -448,7 +448,7 @@ ENQUIRY_DIALOG = """<dialog class="enquiry-dialog" id="enquiryDialog" aria-label
 """
 
 def build_page(entry, prev_link, next_link, all_photos=None,
-               global_start=None, glossary=None):
+               global_start=None, glossary=None, nav_list=None):
     slug = entry["slug"]
     title = entry.get("title") or SITE_NAME
     cover = cover_file(entry)
@@ -617,6 +617,82 @@ def build_page(entry, prev_link, next_link, all_photos=None,
 
     peeks = peek_card(prev_link, "prev") + peek_card(next_link, "next")
 
+    # Previous / next follow the gallery page's order for this visit. The
+    # links above are baked in site-data.json order and stay as the no-script
+    # fallback; this rebuilds the bar above the title and the peek cards from
+    # the order the gallery saved for the tab ("shuffle": true entries first,
+    # dealt fresh on each gallery visit). Landing here without the gallery
+    # deals the same kind of order and saves it, so every page agrees.
+    # window.bhapGalleryRank passes the order on to the lightbox arrows.
+    order_script = ""
+    if nav_list and len(nav_list) > 1:
+        nav_json = json.dumps(nav_list, ensure_ascii=False).replace("<", "\\u003c")
+        order_script = (
+            "\n      <script>\n"
+            "        (function(){\n"
+            f"          var list = {nav_json};\n"
+            f"          var here = {json.dumps(slug)}, dir = '/{OUT_DIR}/';\n"
+            "          var KEY = 'bhapstar:galleryOrder', saved = null;\n"
+            "          try { saved = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) {}\n"
+            "          if (!Array.isArray(saved) || !saved.length) {\n"
+            "            var mixed = [], rest = [];\n"
+            "            list.forEach(function(e){ (e.x ? mixed : rest).push(e.s); });\n"
+            "            for (var i = mixed.length - 1; i > 0; i--) {\n"
+            "              var j = Math.floor(Math.random() * (i + 1));\n"
+            "              var tmp = mixed[i]; mixed[i] = mixed[j]; mixed[j] = tmp;\n"
+            "            }\n"
+            "            saved = mixed.concat(rest);\n"
+            "            try { sessionStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}\n"
+            "          }\n"
+            "          var rank = Object.create(null);\n"
+            "          saved.forEach(function(s, i){ if (s && !(s in rank)) rank[s] = i; });\n"
+            "          var order = list.map(function(e, k){\n"
+            "            return { e: e, k: k, r: (e.s in rank) ? rank[e.s] : saved.length + k };\n"
+            "          }).sort(function(p, q){ return p.r - q.r || p.k - q.k; })\n"
+            "            .map(function(x){ return x.e; });\n"
+            "          window.bhapGalleryRank = Object.create(null);\n"
+            "          var at = -1;\n"
+            "          order.forEach(function(e, n){\n"
+            "            window.bhapGalleryRank[e.s] = n;\n"
+            "            if (e.s === here) at = n;\n"
+            "          });\n"
+            "          if (at < 0) return;\n"
+            "          var prev = order[at - 1] || null, next = order[at + 1] || null;\n"
+            "          function esc(s){\n"
+            "            return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')\n"
+            "              .replace(/>/g, '&gt;').replace(/\"/g, '&quot;');\n"
+            "          }\n"
+            "          function label(d){ return d === 'prev' ? 'Previous' : 'Next'; }\n"
+            "          function navLink(e, d){\n"
+            "            if (!e) return '';\n"
+            "            var mark = '<span class=\"gn-arrow\" aria-hidden=\"true\">'\n"
+            "                     + (d === 'prev' ? '&#8592;' : '&#8594;') + '</span>';\n"
+            "            var text = '<span class=\"gn-text\"><span class=\"gn-label\">' + label(d)\n"
+            "                     + '</span><span class=\"gn-title\">' + esc(e.t) + '</span></span>';\n"
+            "            return '<a class=\"gear-nav-link gn-' + d + '\" href=\"' + dir + esc(e.s) + '.html\"'\n"
+            "              + ' rel=\"' + d + '\" aria-label=\"' + label(d) + ' item: ' + esc(e.t) + '\">'\n"
+            "              + (d === 'prev' ? mark + text : text + mark) + '</a>';\n"
+            "          }\n"
+            "          function peek(e, d){\n"
+            "            if (!e || !e.i) return '';\n"
+            "            return '<a class=\"share-peek share-peek-' + d + '\" href=\"' + dir + esc(e.s) + '.html\"'\n"
+            "              + ' aria-label=\"' + label(d) + ' item: ' + esc(e.t) + '\" title=\"' + esc(e.t) + '\">'\n"
+            "              + '<img src=\"/' + esc(e.i) + '\" alt=\"\" loading=\"lazy\" decoding=\"async\" draggable=\"false\">'\n"
+            "              + '<span class=\"share-peek-arrow\" aria-hidden=\"true\">'\n"
+            "              + (d === 'prev' ? '&#8249;' : '&#8250;') + '</span></a>';\n"
+            "          }\n"
+            "          var nav = document.querySelector('.gear-nav');\n"
+            "          if (nav) nav.innerHTML = navLink(prev, 'prev') + navLink(next, 'next');\n"
+            "          var box = document.querySelector('.share-slides');\n"
+            "          if (box) {\n"
+            "            var old = box.querySelectorAll('.share-peek');\n"
+            "            for (var m = 0; m < old.length; m++) old[m].parentNode.removeChild(old[m]);\n"
+            "            box.insertAdjacentHTML('beforeend', peek(prev, 'prev') + peek(next, 'next'));\n"
+            "          }\n"
+            "        })();\n"
+            "      </script>"
+        )
+
     figures_html = (
         '      <figure class="share-figure">\n'
         f'        <div class="share-slides{" share-compare" if compare else ""}">\n'
@@ -632,6 +708,7 @@ def build_page(entry, prev_link, next_link, all_photos=None,
             '\n      <p class="share-date">Stills from the time-lapse videos - '
             'watch them in the gallery viewer below.</p>'
         )
+    figures_html += order_script
 
     # ── write-up ──
     body_parts = []
@@ -912,20 +989,20 @@ def build_page(entry, prev_link, next_link, all_photos=None,
                        '      </nav>\n')
 
     # Keyboard shortcuts for the nav bar above: left / right move between items.
+    # They read the bar's links when pressed, so they follow the gallery order
+    # the script after the figures puts there.
     nav_html = ""
     if prev_link or next_link:
-        prev_js = f'"{a(prev_link[0])}"' if prev_link else "null"
-        next_js = f'"{a(next_link[0])}"' if next_link else "null"
         nav_html = (
             "      <script>\n"
             "        (function(){\n"
-            f"          var prev = {prev_js}, next = {next_js};\n"
             "          document.addEventListener('keydown', function(e){\n"
             "            if (e.metaKey || e.ctrlKey || e.altKey) return;\n"
             "            var tag = (e.target.tagName || '').toLowerCase();\n"
             "            if (tag === 'input' || tag === 'textarea' || e.target.isContentEditable) return;\n"
-            "            if (e.key === 'ArrowLeft'  && prev) location.href = prev;\n"
-            "            if (e.key === 'ArrowRight' && next) location.href = next;\n"
+            "            var d = e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '';\n"
+            "            var link = d && document.querySelector('.gear-nav .gn-' + d);\n"
+            "            if (link) location.href = link.href;\n"
             "          });\n"
             "        })();\n"
             "      </script>\n"
@@ -966,6 +1043,20 @@ def build_page(entry, prev_link, next_link, all_photos=None,
             "  <script>\n"
             "    (function(){\n"
             f"      var media = {lb_json};\n"
+            "      /* Cycle in the gallery order for this visit (see the script after\n"
+            "         the figures). data-idx still counts in site-data.json order, so\n"
+            "         moved[] maps it to the photo's place in the new order. */\n"
+            "      var moved = [];\n"
+            "      (function(){\n"
+            "        var rank = window.bhapGalleryRank;\n"
+            "        var tagged = media.map(function(m, k){\n"
+            "          var s = String(m.page || '').replace(/^.*\\/|\\.html$/g, '');\n"
+            "          return { m: m, k: k, r: (rank && s in rank) ? rank[s] : 1e6 };\n"
+            "        });\n"
+            "        tagged.sort(function(p, q){ return p.r - q.r || p.k - q.k; });\n"
+            "        media = tagged.map(function(x){ return x.m; });\n"
+            "        tagged.forEach(function(x, n){ moved[x.k] = n; });\n"
+            "      })();\n"
             "      var box = document.getElementById('shareLightbox');\n"
             "      if (!box || !media.length) return;\n"
             "      var img   = box.querySelector('.slb-img');\n"
@@ -1018,7 +1109,8 @@ def build_page(entry, prev_link, next_link, all_photos=None,
             "        opens[k].addEventListener('click', function(e){\n"
             "          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;\n"
             "          e.preventDefault();\n"
-            "          open(parseInt(this.getAttribute('data-idx'), 10) || 0);\n"
+            "          var n = parseInt(this.getAttribute('data-idx'), 10) || 0;\n"
+            "          open(moved[n] != null ? moved[n] : n);\n"
             "        });\n"
             "      }\n"
             "      function goToCurrent(){\n"
@@ -1380,6 +1472,17 @@ def main():
                 return candidate
         return None
 
+    # Every gallery item in site-data.json order, for the script that puts
+    # previous / next in the gallery's order for the visit. s: slug, t: title,
+    # i: peek card image (blank draws no card), x: shown first and shuffled.
+    nav_list = []
+    for e in pageable:
+        item = {"s": e["slug"], "t": e.get("title") or e["slug"],
+                "i": peek_image(e) or ""}
+        if e.get("shuffle"):
+            item["x"] = 1
+        nav_list.append(item)
+
     for i, entry in enumerate(pageable):
         prev_link = next_link = None
         if i > 0:
@@ -1393,7 +1496,7 @@ def main():
 
         page = build_page(entry, prev_link, next_link,
                           all_photos, entry_photo_start.get(entry["slug"]),
-                          glossary)
+                          glossary, nav_list)
         if page is None:
             continue
         gloss_total += getattr(build_page, 'last_gloss_count', 0)
