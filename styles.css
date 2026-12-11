@@ -1110,23 +1110,23 @@ input::placeholder, textarea::placeholder{ color: rgba(200,195,235,0.32); }
   .view-btn[data-view="list"] { display: inline-flex; }
 }
 
-#galleryGrid.list-view, #gearGrid.list-view, #articleGrid.list-view{ display: grid; grid-template-columns: 1fr; gap: 12px; }
-#galleryGrid.list-view .card, #gearGrid.list-view .card, #articleGrid.list-view .card{
+#galleryGrid.list-view, #gearGrid.list-view{ display: grid; grid-template-columns: 1fr; gap: 12px; }
+#galleryGrid.list-view .card, #gearGrid.list-view .card{
   display: grid; grid-template-columns: 230px 1fr;
   gap: 0; align-items: stretch; aspect-ratio: unset;
 }
-#galleryGrid.list-view .card img, #gearGrid.list-view .card img, #articleGrid.list-view .card img{
+#galleryGrid.list-view .card img, #gearGrid.list-view .card img{
   width: 100%; height: 150px; object-fit: cover;
   border-radius: 18px 0 0 18px; aspect-ratio: unset;
 }
-#galleryGrid.list-view .cap, #gearGrid.list-view .cap, #articleGrid.list-view .cap{
+#galleryGrid.list-view .cap, #gearGrid.list-view .cap{
   position: static; display: flex; flex-direction: column; justify-content: center;
   padding: 18px 20px; background: transparent; border: none;
   -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 0;
 }
-#galleryGrid.list-view .cap .t, #gearGrid.list-view .cap .t, #articleGrid.list-view .cap .t{ font-size: 13px; letter-spacing: 0.12em; }
-#galleryGrid.list-view .cap .d, #gearGrid.list-view .cap .d, #articleGrid.list-view .cap .d{ font-size: 13px; margin-top: 6px; }
-#galleryGrid.list-view .like-btn, #gearGrid.list-view .like-btn, #articleGrid.list-view .like-btn{ align-self: flex-start; width: fit-content; }
+#galleryGrid.list-view .cap .t, #gearGrid.list-view .cap .t{ font-size: 13px; letter-spacing: 0.12em; }
+#galleryGrid.list-view .cap .d, #gearGrid.list-view .cap .d{ font-size: 13px; margin-top: 6px; }
+#galleryGrid.list-view .like-btn, #gearGrid.list-view .like-btn{ align-self: flex-start; width: fit-content; }
 
 .multi-badge{
   position: absolute; top: 10px; right: 10px; z-index: 3;
@@ -1148,33 +1148,33 @@ input::placeholder, textarea::placeholder{ color: rgba(200,195,235,0.32); }
   .view-toggle{ display: inline-flex !important; font-size: 11px; padding: 6px 12px; }
 
   /* ── Compact row list on mobile ── */
-  #galleryGrid.list-view, #gearGrid.list-view, #articleGrid.list-view{ gap: 6px; }
-  #galleryGrid.list-view .card, #gearGrid.list-view .card, #articleGrid.list-view .card{
+  #galleryGrid.list-view, #gearGrid.list-view{ gap: 6px; }
+  #galleryGrid.list-view .card, #gearGrid.list-view .card{
     grid-template-columns: 72px 1fr;
     gap: 0; align-items: center; min-height: 60px;
     border-radius: 12px; overflow: hidden;
   }
-  #galleryGrid.list-view .card img, #gearGrid.list-view .card img, #articleGrid.list-view .card img{
+  #galleryGrid.list-view .card img, #gearGrid.list-view .card img{
     width: 72px; height: 60px; object-fit: cover;
     border-radius: 12px 0 0 12px; aspect-ratio: unset; flex-shrink: 0;
   }
-  #galleryGrid.list-view .cap, #gearGrid.list-view .cap, #articleGrid.list-view .cap{
+  #galleryGrid.list-view .cap, #gearGrid.list-view .cap{
     padding: 8px 12px; display: flex; flex-direction: column;
     justify-content: center; gap: 0;
     min-width: 0; overflow: hidden;
   }
-  #galleryGrid.list-view .cap .t, #gearGrid.list-view .cap .t, #articleGrid.list-view .cap .t{
+  #galleryGrid.list-view .cap .t, #gearGrid.list-view .cap .t{
     font-size: 11px; letter-spacing: 0.1em; line-height: 1.3;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   /* Hide description in mobile list view — title + heart only */
-  #galleryGrid.list-view .cap .d, #gearGrid.list-view .cap .d, #articleGrid.list-view .cap .d{
+  #galleryGrid.list-view .cap .d, #gearGrid.list-view .cap .d{
     display: none;
   }
   /* Like button sits inline, smaller */
   #galleryGrid.list-view .like-btn{ margin-top: 4px; font-size: 11px; align-self: flex-start; width: fit-content; }
   /* Multi-badge: smaller and repositioned for the narrow thumb */
-  #galleryGrid.list-view .multi-badge, #gearGrid.list-view .multi-badge, #articleGrid.list-view .multi-badge{
+  #galleryGrid.list-view .multi-badge, #gearGrid.list-view .multi-badge{
     top: 4px; right: auto; left: 4px;
     padding: 2px 5px; font-size: 9px;
   }
@@ -2598,9 +2598,6 @@ a[href="prints.html"], a[href*="prints"] {
 @media (max-width:825px){  .page-gear .stats-grid:empty{ min-height:131px; } }
 @media (max-width:501px){  .page-gear .stats-grid:empty{ min-height:182px; } }
 @media (max-width:359px){  .page-gear .stats-grid:empty{ min-height:247px; } }
-.page-articles .stats-grid:empty{ min-height:67px; }
-@media (max-width:609px){ .page-articles .stats-grid:empty{ min-height:135px; } }
-@media (max-width:385px){ .page-articles .stats-grid:empty{ min-height:170px; } }
 
 .stat{
   appearance:none; -webkit-appearance:none; margin:0; font:inherit; color:inherit;
@@ -2639,11 +2636,9 @@ a[href="prints.html"], a[href*="prints"] {
   .stat:hover .label{ color:rgba(235,232,252,.9); }
 
   .page-gallery .stats-panel,
-  .page-gear .stats-panel,
-  .page-articles .stats-panel{ transition:box-shadow .32s ease, border-color .32s ease, transform .32s ease; }
+  .page-gear .stats-panel{ transition:box-shadow .32s ease, border-color .32s ease, transform .32s ease; }
   .page-gallery .stats-panel:hover,
-  .page-gear .stats-panel:hover,
-  .page-articles .stats-panel:hover{
+  .page-gear .stats-panel:hover{
     border-color:rgba(167,139,250,0.30);
     box-shadow:0 0 0 1px rgba(167,139,250,0.08), 0 14px 44px rgba(0,0,0,0.48);
     transform:translateY(-2px);
@@ -2651,8 +2646,7 @@ a[href="prints.html"], a[href*="prints"] {
 }
 @media (hover:hover) and (prefers-reduced-motion: reduce){
   .page-gallery .stats-panel:hover,
-  .page-gear .stats-panel:hover,
-  .page-articles .stats-panel:hover{ transform:none; }
+  .page-gear .stats-panel:hover{ transform:none; }
 }
 .stat:focus-visible{ outline:2px solid rgba(167,139,250,.7); outline-offset:2px; }
 /* the one being shown */
@@ -4882,253 +4876,211 @@ body.detail-open #siteHeader { opacity: 0.4; pointer-events: none; }
 /* ============================================================
    PAGE: Articles index (articles.html)
    Body carries .page-articles
+
+   The page is "A Night Out": the articles laid out as one night, from
+   planning in the afternoon to processing the next day. The timeline
+   markup is written by build_index_tiles() in
+   scripts/generate-article-pages.py, one .night-slot per part of the
+   night. On wide screens the night runs across the page, dusk on the
+   left and dawn on the right; under 1100px it runs down the page.
+
+   The night is the same dark scene in both themes, so everything inside
+   .night uses fixed colours rather than theme tokens.
    ============================================================ */
 
-    /* ── Order buttons (Newest / Reading order) ──
-       The same square buttons as Grid and List, widened to hold a word.
-       margin-right:auto keeps them on the left with the view controls
-       pushed to the right, as the filter dropdown does on the gallery. */
-    .sort-buttons { margin-right: auto; }
-    .view-btn.view-btn-text {
-      width: auto;
-      padding: 0 12px;
-      font: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      white-space: nowrap;
+    .page-articles .night-intro { padding-bottom: 30px; }
+
+    /* Field cards and Glossary, under the intro */
+    .night-links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 12px 0 0; font-size: 14px; }
+    .night-links a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px;
+                     color: var(--accent); text-decoration: none; }
+    .night-links a:hover { color: var(--text); }
+    html[data-theme="light"] .night-links a { color: rgba(124,92,246,0.95); }
+
+    /* Shown when the page is opened with ?type= */
+    .night-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
+                    margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+    .night-filter[hidden] { display: none; }
+    .night-filter strong { color: var(--text); font-weight: 600; }
+    .night-filter button { font: inherit; font-size: 13px; padding: 8px 15px; border-radius: 999px;
+                           cursor: pointer; color: var(--text);
+                           border: 1px solid rgba(var(--accent-rgb),0.40);
+                           background: rgba(var(--accent-rgb),0.12); }
+
+    /* ── The night ── */
+    .night {
+      position: relative;
+      overflow: hidden;
+      padding: 34px 0 150px;
+      color: #f4f1ff;
+      background:
+        radial-gradient(560px 280px at 0% 100%,   rgba(251,146,60,0.34), transparent 70%),
+        radial-gradient(560px 280px at 100% 100%, rgba(94,234,212,0.20), transparent 70%),
+        linear-gradient(90deg, #4b2442 0%, #2c1a46 16%, #110d2e 34%, #050414 52%,
+                               #070d27 74%, #10304a 92%, #1a4b58 100%);
     }
-    /* On a phone the order buttons, the view buttons and the captions
-       toggle do not fit one row. The order buttons take the first row to
-       themselves and the rest sit on the right underneath, which keeps the
-       captions divider next to the buttons it separates. */
-    @media (max-width: 720px) {
-      .view-btn.view-btn-text { padding: 0 10px; font-size: 12px; }
-      .sort-buttons { flex: 1 0 100%; margin-right: 0; }
-      .sort-buttons ~ .view-buttons { margin-left: auto; }
+    /* Stars: two tiles of dots at different sizes so the repeat does not
+       show, thinner at dusk and dawn than in the middle of the night */
+    .night::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 17px 31px,   rgba(255,255,255,0.85) 0 1px, transparent 1.6px),
+        radial-gradient(circle at 151px 64px,  rgba(255,255,255,0.65) 0 1px, transparent 1.6px),
+        radial-gradient(circle at 89px 142px,  rgba(255,255,255,0.75) 0 1.2px, transparent 1.8px),
+        radial-gradient(circle at 207px 177px, rgba(255,255,255,0.55) 0 1px, transparent 1.6px),
+        radial-gradient(circle at 52px 196px,  rgba(255,255,255,0.60) 0 1px, transparent 1.6px),
+        radial-gradient(circle at 40px 80px,   rgba(255,255,255,0.45) 0 1.4px, transparent 2px),
+        radial-gradient(circle at 210px 30px,  rgba(255,255,255,0.70) 0 1px, transparent 1.6px),
+        radial-gradient(circle at 330px 200px, rgba(255,255,255,0.50) 0 1.4px, transparent 2px),
+        radial-gradient(circle at 120px 280px, rgba(255,255,255,0.65) 0 1px, transparent 1.6px),
+        radial-gradient(circle at 280px 120px, rgba(255,255,255,0.40) 0 1px, transparent 1.6px);
+      background-size: 263px 211px, 263px 211px, 263px 211px, 263px 211px, 263px 211px,
+                       397px 331px, 397px 331px, 397px 331px, 397px 331px, 397px 331px;
+      -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0.3), #000 38%, #000 68%, rgba(0,0,0,0.3));
+              mask-image: linear-gradient(90deg, rgba(0,0,0,0.3), #000 38%, #000 68%, rgba(0,0,0,0.3));
+    }
+    .night-inner { position: relative; z-index: 1; max-width: 1380px; margin: 0 auto; padding: 0 var(--pad); }
+
+    .night-slots {
+      position: relative;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      gap: 22px;
+    }
+    /* The line the times of day sit on, coloured from sun to dawn */
+    .night-slots::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      right: 0;
+      top: 36px;
+      height: 2px;
+      opacity: 0.6;
+      background: linear-gradient(90deg, #fbbf24, #fb923c, #a78bfa, #60a5fa, #5eead4);
     }
 
-    /* In reading order the lead tile is the first step, not the newest
-       article, so its flag says so. The class is set by the order buttons
-       in articles.html. */
-    #articleGrid.is-reading:not(.list-view) .card:first-child::before {
-      content: "Read first";
-    }
+    .night-slot { --slot: #a78bfa; position: relative; display: flex; flex-direction: column; min-width: 0; }
+    .night-slot[data-slot="before"]     { --slot: #fbbf24; }
+    .night-slot[data-slot="setup"]      { --slot: #fb923c; }
+    .night-slot[data-slot="first-dark"] { --slot: #e9e3ff; }
+    .night-slot[data-slot="deep"]       { --slot: #c4b5fd; }
+    .night-slot[data-slot="next-day"]   { --slot: #5eead4; }
 
-    /* Tiles are plain links to a real page, so the images themselves are
-       inert — same treatment as the gear grid. */
-    #articleGrid img {
+    .night-time { position: relative; margin: 0 0 36px; font-size: 11.5px; line-height: 16px;
+                  letter-spacing: 0.2em; text-transform: uppercase; color: rgba(225,220,250,0.62); }
+    .night-time::after { content: ""; position: absolute; left: 0; top: 30px; width: 14px; height: 14px;
+                         box-sizing: border-box; border-radius: 50%;
+                         background: #050414; border: 2px solid var(--slot); }
+
+    .night-title { display: flex; align-items: center; gap: 10px; margin: 0;
+                   font-size: 13px; font-weight: 600; line-height: 1.3;
+                   letter-spacing: 0.22em; text-transform: uppercase; color: #fff; }
+    .night-icon { flex-shrink: 0; color: var(--slot); }
+    /* Two lines tall on wide screens, so the first cards line up across the slots */
+    .night-line { margin: 6px 0 14px; min-height: 3em; font-size: 13.5px; line-height: 1.5;
+                  color: rgba(215,210,245,0.74); }
+
+    .night-cards { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+    .night-card {
+      position: relative;
+      display: block;
+      overflow: hidden;
+      border-radius: 14px;
+      text-decoration: none;
+      color: inherit;
+      border: 1px solid rgba(167,139,250,0.22);
+      background: rgba(9,7,28,0.62);
+      -webkit-backdrop-filter: blur(6px);
+              backdrop-filter: blur(6px);
+      transition: transform 250ms var(--ease-out-expo), border-color 250ms ease,
+                  background 250ms ease, opacity 300ms ease, filter 300ms ease;
+    }
+    /* The cards are plain links to a real page, so the images are inert */
+    .night-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
       -webkit-touch-callout: none;
       -webkit-user-select: none;
-      user-select: none;
+              user-select: none;
       -webkit-user-drag: none;
       pointer-events: none;
     }
-
-    /* ── Meta line on each tile (read time) ──
-       Sits at the end of the caption, after the summary, pushed to the right
-       so it reads as a footnote to the blurb rather than a second heading.
-       It is tied to the Captions toggle below: with captions off a tile is
-       the title and nothing else.
-
-       max-height and opacity rather than display, because display cannot be
-       transitioned and the toggle is meant to slide. Padding and border widths
-       collapse too, or the pill would leave an 8px sliver behind at zero
-       height. Left and right padding and border are untouched: they do not
-       affect height. */
-    #articleGrid .card .cap .m {
-      font-size: 10px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-top: 6px;
-      margin-bottom: 0;
-      text-align: right;
-      overflow: hidden;
-      max-height: 3em;
-      opacity: 0.95;
-      transition: max-height    320ms cubic-bezier(0.16,1,0.3,1),
-                  opacity       240ms ease,
-                  margin-top    280ms ease,
-                  padding-top   280ms ease,
-                  padding-bottom 280ms ease;
+    .night-card-text { display: flex; flex-direction: column; gap: 6px; padding: 11px 14px 13px; }
+    .night-card-title { font-size: 15px; font-weight: 600; line-height: 1.32; color: #fff;
+                        display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .night-card-meta { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: rgba(215,210,245,0.66); }
+    .night-dot { flex-shrink: 0; width: 6px; height: 6px; border-radius: 50%; background: var(--c, var(--accent)); }
+    .night-latest { position: absolute; top: 9px; left: 9px; padding: 4px 9px; border-radius: 999px;
+                    font-size: 9.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+                    color: #050414; background: linear-gradient(90deg, #a78bfa, #60a5fa); }
+    @media (hover: hover) {
+      .night-card:hover { transform: translateY(-3px); border-color: rgba(167,139,250,0.55);
+                          background: rgba(14,11,38,0.8); }
     }
-    /* In grid view the meta line becomes a small chip. A chip cannot be
-       right-aligned by text-align because it is its own box, so it is a block
-       shrunk to its contents with the left margin taking up the slack.
-       List view is left as plain text: chips in a dense row look busy. */
-    #articleGrid:not(.list-view) .card .cap .m {
-      display: block;
-      width: -moz-fit-content;
-      width: fit-content;
-      margin-left: auto;
-      padding: 3px 9px;
-      border-radius: 999px;
-      border: 1px solid rgba(167,139,250,0.30);
-      background: rgba(167,139,250,0.10);
-      margin-top: 7px;
-      margin-bottom: 0;
-      opacity: 1;
-      transition: max-height    320ms cubic-bezier(0.16,1,0.3,1),
-                  opacity       240ms ease,
-                  margin-top    280ms ease,
-                  padding-top   280ms ease,
-                  padding-bottom 280ms ease,
-                  border-top-width    280ms ease,
-                  border-bottom-width 280ms ease;
+    .night-card:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) {
+      .night-card { transition: none; }
+      .night-card:hover { transform: none; }
     }
 
-    /* The summary collapses the same way. 8em clears the longest standfirst
-       at every breakpoint, including the one-column layout under 560px. */
-    #articleGrid .card .cap .d {
-      overflow: hidden;
-      max-height: 8em;
-      opacity: 1;
-      transition: max-height 320ms cubic-bezier(0.16,1,0.3,1),
-                  opacity    240ms ease,
-                  margin-top 280ms ease;
-    }
-    /* ── Lead tile ──
-       The newest article runs full width with a cinematic crop, so the page
-       opens with something to look at and there is an obvious place to start.
-       Everything after it keeps the standard three-up grid. The markup is
-       identical for every tile, so this is pure CSS: the tile generator and
-       the runtime render in this page both stay untouched. */
-    #articleGrid:not(.list-view) .card:first-child { grid-column: span 12; }
-    #articleGrid:not(.list-view) .card:first-child img { aspect-ratio: 16 / 7; }
+    /* ?type= links: the chosen stage stays lit, the rest dim */
+    .night.is-filtered .night-card:not(.is-match) { opacity: 0.28; filter: saturate(0.3); }
 
-    /* Scrim under the caption. The tile is one photograph rather than a
-       stack of them, so the text needs its own contrast rather than relying
-       on whatever happens to be in the bottom-left of the crop. */
-    #articleGrid:not(.list-view) .card:first-child::after {
-      content: "";
-      position: absolute;
-      inset: auto 0 0 0;
-      height: 66%;
-      background: linear-gradient(to top,
-                  rgba(5,4,20,0.78) 0%,
-                  rgba(5,4,20,0.34) 46%,
-                  rgba(5,4,20,0) 100%);
-      pointer-events: none;
-    }
-    /* Decorative flag. Tiles are ordered newest first by default, so the
-       first one is the latest. Reading order swaps the label, see the
-       .is-reading rule under "Order buttons" above. */
-    #articleGrid:not(.list-view) .card:first-child::before {
-      content: "Latest";
-      position: absolute;
-      top: 14px;
-      left: 14px;
-      z-index: 2;
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 9.5px;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: #050414;
-      background: linear-gradient(90deg, #a78bfa, #60a5fa);
-    }
-    /* The scrim is a generated box and paints after the caption, so the
-       caption needs lifting above it. */
-    #articleGrid:not(.list-view) .card:first-child .cap {
-      z-index: 1;
-      left: 18px;
-      right: 18px;
-      bottom: 16px;
-      max-width: 640px;
-      padding: 14px 18px;
-      background: rgba(5,4,20,0.42);
-    }
-    #articleGrid:not(.list-view) .card:first-child:hover .cap {
-      background: rgba(5,4,20,0.58);
-    }
-    #articleGrid:not(.list-view) .card:first-child .cap .t {
-      font-size: 14.5px;
-      letter-spacing: 0.13em;
-      line-height: 1.45;
-    }
-    #articleGrid:not(.list-view) .card:first-child .cap .d {
-      font-size: 13px;
-      margin-top: 8px;
-      line-height: 1.5;
-    }
+    /* Desert along the bottom. The front dune takes the page colour so the
+       night runs into the section below it in either theme. */
+    .night-dunes { position: absolute; left: 0; bottom: -1px; width: 100%; height: 150px; display: block; }
+    .night-dune-back  { fill: #0b0919; }
+    .night-dune-front { fill: var(--bg); }
 
-    /* Captions toggle: with captions off a tile shows the title alone, so the
-       read time goes with the summary rather than surviving on its own.
-       gear.html and gallery.html slide the whole caption pill out of the tile;
-       here the title stays put in both states, so only these two collapse.
+    .page-articles .night-after { padding-top: 10px; }
 
-       Grid and list are spelled out separately at five classes each so these
-       always outrank the pill rule above and the list-view rules in
-       styles.css. The one remaining tie is the lead tile's own margin-top on
-       .d, which weighs the same and is resolved by these rules coming later
-       in the file. Keep them below it. */
-    #articleGrid.hide-desc:not(.list-view) .card .cap .d,
-    #articleGrid.list-view.hide-desc .card .cap .d {
-      max-height: 0;
-      opacity: 0;
-      margin-top: 0;
-    }
-    #articleGrid.hide-desc:not(.list-view) .card .cap .m,
-    #articleGrid.list-view.hide-desc .card .cap .m {
-      max-height: 0;
-      opacity: 0;
-      margin-top: 0;
-      padding-top: 0;
-      padding-bottom: 0;
-      border-top-width: 0;
-      border-bottom-width: 0;
-    }
-
-    /* No filter control on this page, so the remaining controls sit at the
-       right-hand end of the row rather than being pushed apart. */
-    .page-articles .gallery-controls { justify-content: flex-end; }
-
-    @media (max-width: 720px) {
-      /* The base stylesheet hides .d on small screens for photo grids; for
-         articles the standfirst is the point, so bring it back in grid view.
-         This is unconditional now: hiding is done by collapsing max-height,
-         so .d has to stay displayed for the toggle to have anything to
-         animate. */
-      #articleGrid:not(.list-view) .card .cap .d { display: block; }
-      #articleGrid.list-view .card .cap .m { font-size: 9px; letter-spacing: 0.12em; }
-
-      /* A 16:7 crop on a phone leaves a letterbox strip with a caption
-         covering most of it, so the lead goes back to the standard shape and
-         only keeps the larger type. */
-      #articleGrid:not(.list-view) .card:first-child img { aspect-ratio: 4 / 3; }
-      #articleGrid:not(.list-view) .card:first-child .cap {
-        left: 12px; right: 12px; bottom: 11px; padding: 11px 14px;
+    /* ── Under 1100px the night runs down the page ──
+       The times of day sit on a line down the left, each with its icon in
+       a circle on the line, and the cards become rows: one column on a
+       phone, two or more on a tablet. */
+    @media (max-width: 1099px) {
+      .night {
+        padding: 30px 0 100px;
+        background:
+          radial-gradient(420px 260px at 100% 100%, rgba(94,234,212,0.18), transparent 70%),
+          linear-gradient(180deg, #4b2442 0%, #2c1a46 16%, #110d2e 36%, #050414 56%,
+                                  #071029 80%, #14405a 100%);
       }
-      #articleGrid:not(.list-view) .card:first-child .cap .t { font-size: 13px; }
-      #articleGrid:not(.list-view) .card:first-child .cap .d { font-size: 12px; }
-
-      /* styles.css also force-hides .d in mobile list view, which left the
-         Captions button with nothing to switch. Bring the summary back here,
-         clamped to two lines so rows stay compact, so the button does the same
-         thing on every screen size. Unconditional for the same reason as the
-         grid rule above, with max-height brought down to the clamped height so
-         the collapse has no dead travel to cross. */
-      #articleGrid.list-view .card .cap .d {
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-        font-size: 11px;
-        line-height: 1.35;
-        margin-top: 3px;
-        max-height: 3.2em;
+      .night::before {
+        -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.3), #000 30%, #000 75%, rgba(0,0,0,0.3));
+                mask-image: linear-gradient(180deg, rgba(0,0,0,0.3), #000 30%, #000 75%, rgba(0,0,0,0.3));
       }
-      /* Fixed row and thumbnail height so every row matches, whether the
-         summary is showing or not. height:100% on the image resolved against
-         an indefinite grid row and fell back to the intrinsic aspect ratio,
-         which made rows different heights depending on the crop. */
-      #articleGrid.list-view .card { min-height: 78px; }
-      #articleGrid.list-view .card img { height: 78px; }
+      .night-slots { grid-auto-flow: row; grid-auto-columns: auto; gap: 0; }
+      .night-slots::before { left: 15px; right: auto; top: 20px; bottom: 34px; width: 2px; height: auto;
+                             background: linear-gradient(180deg, #fbbf24, #fb923c, #a78bfa, #60a5fa, #5eead4); }
+      .night-slot { padding: 0 0 30px 48px; }
+      .night-time { margin: 0 0 3px; font-size: 11px; }
+      .night-time::after { content: none; }
+      .night-icon { position: absolute; left: 0; top: 0; width: 32px; height: 32px; padding: 6px;
+                    box-sizing: border-box; border-radius: 50%;
+                    background: #0a0820; border: 1px solid rgba(167,139,250,0.38); }
+      .night-title { font-size: 12.5px; }
+      .night-line { min-height: 0; margin: 5px 0 12px; }
+      .night-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 10px; }
+      .night-card { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 12px;
+                    align-items: center; padding: 10px; }
+      .night-card img { width: 84px; height: 84px; aspect-ratio: auto; border-radius: 10px; }
+      .night-card-text { padding: 0; gap: 5px; }
+      .night-card-title { -webkit-line-clamp: 4; }
+      .night-latest { top: 14px; left: 14px; padding: 2px 6px; font-size: 8.5px; letter-spacing: 0.12em; }
+      .night-dunes { height: 80px; }
     }
 
-    /* Retailer block below the article grid.
+    /* Retailer block below the night.
        KEEP IN STEP with gear.html and the SUPPORT_* constants in
        scripts/generate-article-pages.py. Theme tokens only, so light mode works. */
     .page-articles .gear-support { margin: 46px auto 0; max-width: 720px; padding: 22px 24px;
@@ -9472,8 +9424,7 @@ html[data-theme="light"] .stat .label{ color: rgba(60,54,96,0.82); }
 html[data-theme="light"] .stat{ background: rgba(124,92,246,0.04); border-color: rgba(124,92,246,0.18); }
 html[data-theme="light"] .stat:hover{ border-color: rgba(124,92,246,0.50); background: rgba(124,92,246,0.12); }
 html[data-theme="light"] .page-gallery .stats-panel:hover,
-html[data-theme="light"] .page-gear .stats-panel:hover,
-html[data-theme="light"] .page-articles .stats-panel:hover{ border-color: rgba(124,92,246,0.42); }
+html[data-theme="light"] .page-gear .stats-panel:hover{ border-color: rgba(124,92,246,0.42); }
 html[data-theme="light"] .stat[aria-pressed="true"]{
   background: rgba(124,92,246,0.14); border-color: rgba(124,92,246,0.62);
   box-shadow: 0 0 0 1px rgba(124,92,246,0.30), 0 0 18px rgba(124,92,246,0.18);
@@ -9533,8 +9484,7 @@ html[data-theme="light"] .card .cap .d{ color: rgba(224,221,242,0.82); }
    transparent), so the description sits straight on the page and needs the
    same dark text as the rest of the light theme. */
 html[data-theme="light"] #galleryGrid.list-view .cap .d,
-html[data-theme="light"] #gearGrid.list-view .cap .d,
-html[data-theme="light"] #articleGrid.list-view .cap .d{ color: rgba(60,54,96,0.82); }
+html[data-theme="light"] #gearGrid.list-view .cap .d{ color: rgba(60,54,96,0.82); }
 
 /* 5 — Image (share) page: enquiry box and pop-up, capture-spec values. */
 html[data-theme="light"] .share-body a.share-enquiry-link{ color: #6d4bd8; }
@@ -10139,13 +10089,12 @@ html[data-theme="light"] .tn-more a{ color:#6d4bd8; }
 /* ============================================================
    PAGE: Print simulator (print-simulator.html)
    Body carries .page-print-simulator
-   The .sim-callout rule is shared. It is the card that links a page
-   to its sub page now the nav has no dropdowns: prints.html to the
-   simulator, and articles.html to field cards and the glossary.
+   The .sim-callout rule is the card that links a page to its sub
+   page now the nav has no dropdowns: prints.html to the simulator.
    (gallery.html reaches the slideshow from a button in its controls
-   row, and start-here.html reaches tonight.html from its closing
-   "What is up from where you are" block.)
-   Two side by side sit in a .callout-row (end of this file).
+   row, start-here.html reaches tonight.html from its closing
+   "What is up from where you are" block, and articles.html reaches
+   field cards and the glossary from the .night-links under its intro.)
    ============================================================ */
 
 /* ── Callout on the prints page ── */
@@ -11105,19 +11054,6 @@ html[data-theme="light"] .request-title-icon{
   .sim-callout:hover,
   .sim-callout:focus-visible{ transform: none; }
 }
-
-/* ============================================================
-   CALLOUT ROW
-   Two .sim-callout cards side by side, used on articles.html for
-   Field Cards and Glossary. One column on phones.
-   ============================================================ */
-.callout-row{ display:grid; gap:12px; margin:0 0 1.25rem; }
-.callout-row .sim-callout{ margin:0; }
-@media (min-width:700px){
-  .callout-row{ grid-template-columns:1fr 1fr; }
-}
-/* The intro paragraphs above these carry no bottom margin */
-.page-articles .gallery-head > .callout-row{ margin-top:18px; }
 
 /* ============================================================
    GALLERY: SLIDESHOW BUTTON

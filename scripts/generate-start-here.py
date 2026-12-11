@@ -9,8 +9,9 @@ hobby is within reach, and then give them one small thing to do.
 
 Why this page exists, and why it is not articles.html:
 
-  articles.html is the shelf. Everything, newest first or in reading
-  order, which is what a returning reader wants. This page is for someone
+  articles.html is the shelf. Everything, laid out as one night out
+  (planning, setting up, shooting, processing), which is what a returning
+  reader wants. This page is for someone
   who has just found the site, probably owns a phone and nothing else, and
   has not yet decided whether any of this is for them.
 
@@ -42,8 +43,8 @@ What used to be here and where it went:
 
   The meteor shower block is now a link inside the phone and camera route
   endings, and the upcoming peaks are listed on tonight.html. The full
-  eighty-minute path is the "Reading order" view on articles.html, which
-  still reads "stage" and "stageOrder" from site-data.json.
+  eighty-minute path is now the A Night Out timeline on articles.html,
+  which reads "night" and "stageOrder" from site-data.json.
 
 Where the routes come from:
 
@@ -354,9 +355,9 @@ PLAN_LINK = "Open the tonight page"
 VETERAN = ('Already shooting? You probably want '
            '<a href="/gallery.html">the gallery</a> or '
            '<a href="/gear.html">the gear list</a> instead. Every article '
-           'lives on <a href="/articles.html">the articles page</a>, newest '
-           'first, or <a href="/articles.html?order=reading">in reading '
-           'order</a> from planning the night to finishing the image.')
+           'lives on <a href="/articles.html">A Night Out</a>, laid out as '
+           'one night from planning in the afternoon to processing the '
+           'next day.')
 
 
 # ------------------------------------------------------------------ build

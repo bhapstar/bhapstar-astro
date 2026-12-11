@@ -32,12 +32,10 @@ with a <div class="event-callout"> block for a dated, real-world event.
 
 It also rewrites two marked blocks inside articles.html:
 
-  - The tile grid, as real <a href> links rather than an empty container the
-    browser has to fill in. articles.html builds its tiles from site-data.json
-    at runtime, which means a crawler that does not execute JavaScript sees a
-    hub page with no outbound links at all. The static block is identical to
-    what the script renders, so the JS simply replaces it with the same thing
-    once site-data.json arrives.
+  - The A Night Out timeline: every article as a real <a href> link, placed
+    in its slot of the night by its "night" field (see NIGHT_SLOTS). This is
+    the whole listing; articles.html does not rebuild it at runtime, so a
+    crawler and a reader with JavaScript off both see every article.
   - A JSON-LD block: BreadcrumbList plus an ItemList naming every article, so
     the section reads as a structured list rather than a loose page.
 
@@ -597,8 +595,8 @@ def build_page(entry, slug, prev_entry=None, next_entry=None, glossary=None,
     # order, so a word used in both is marked once, in the standfirst, rather
     # than twice. It is escaped first and inserted raw below, because the
     # marks are HTML. site-data.json itself is never touched: the same desc
-    # string also feeds the meta description, og:description, the JSON-LD and
-    # the index tiles, and all of those must stay plain text.
+    # string also feeds the meta description, og:description and the JSON-LD,
+    # and all of those must stay plain text.
     (standfirst_html, body_html), gloss_count = annotate_glossary(
         [esc(desc), body_html], slug, glossary or [])
 
@@ -774,50 +772,118 @@ def build_page(entry, slug, prev_entry=None, next_entry=None, glossary=None,
     return html_content
 
 
-def meta_line(entry):
-    """Read time for a tile on articles.html.
+# ── A Night Out (articles.html) ──────────────────────────────────────────
+# The index lays the articles out as one night, from planning in the
+# afternoon to processing the next day. Each article's "night" field in
+# site-data.json says which slot it sits in. This script writes the whole
+# timeline between the ARTICLE-TILES markers, so the slots, their wording and
+# their icons live here. articles.html only holds the markers and a small
+# script for ?type= links; the styles are under "PAGE: Articles index" in
+# styles.css.
+#
+# Within a slot, articles follow stageOrder, then newest first.
+NIGHT_SLOTS = [
+    # key,         time of day,   heading,         line under the heading,                          icon
+    ("before",     "Afternoon",   "Before you go", "Work out what is up and where it will be.",     "sun"),
+    ("setup",      "Sunset",      "Setting up",    "Get the kit level, aligned and running.",       "sunset"),
+    ("first-dark", "Nightfall",   "First dark",    "The easy wins, with a phone or a camera.",      "moon"),
+    ("deep",       "Small hours", "Deep night",    "Long exposures, guiding and the faint stuff.",  "stars"),
+    ("next-day",   "Next day",    "The next day",  "Turn a folder of frames into a picture.",       "screen"),
+]
 
-    Category is deliberately not included. It is still written to the article
-    page itself and to articleSection in the JSON-LD, it just does not appear
-    on the tiles. Must stay in step with metaLine() in articles.html, which
-    replaces these tiles once site-data.json arrives.
-    """
-    return esc(entry.get('readTime') or '')
+# An article with no valid "night" falls back on its stage, with a build
+# warning, so a new article still appears somewhere sensible.
+NIGHT_FALLBACK = {"plan": "before", "gear": "setup",
+                  "capture": "first-dark", "process": "next-day"}
+
+# The dot beside each read time. Same keys and colours as STAGES in
+# articles.html and the homepage "By the numbers" tiles.
+STAGE_COLOURS = {"plan": "var(--accent2)", "capture": "var(--accent4)",
+                 "process": "var(--accent3)", "gear": "var(--accent5)"}
+
+# Slot icons. Stroke and fill are currentColor; each slot sets its own
+# colour in styles.css.
+_SVG = ('<svg class="night-icon" viewBox="0 0 24 24" width="22" height="22" '
+        'fill="none" stroke="currentColor" stroke-width="1.6" '
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">')
+NIGHT_ICONS = {
+    "sun": _SVG + '<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>',
+    "sunset": _SVG + '<path d="M6 16a6 6 0 0 1 12 0M2 16h20M5 20h14M12 4v4M4.2 8.2 6 10M19.8 8.2 18 10"/></svg>',
+    "moon": _SVG + '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>',
+    "stars": _SVG.replace('fill="none" stroke="currentColor"', 'fill="currentColor" stroke="none"') + '<path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6zM18.5 14l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8zM5 15l.6 1.6 1.6.6-1.6.6L5 19.4l-.6-1.6-1.6-.6 1.6-.6z"/></svg>',
+    "screen": _SVG + '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>',
+}
+
+
+def night_slot(entry):
+    """Which slot of the night an article sits in."""
+    keys = [s[0] for s in NIGHT_SLOTS]
+    if entry.get('night') in keys:
+        return entry['night']
+    fallback = NIGHT_FALLBACK.get(entry.get('stage'), 'first-dark')
+    print(f"  ! {entry.get('slug')}: no valid \"night\" in site-data.json, "
+          f"placed under {fallback}")
+    return fallback
 
 
 def build_index_tiles(articles):
-    """Static copy of the tile grid articles.html builds at runtime.
+    """The A Night Out timeline on articles.html.
 
-    Markup is kept byte-for-byte equivalent to the JS in articles.html so the
-    swap is invisible: same classes, same order, same thumbnail paths. The one
-    difference is loading="lazy" on every image except the first, which is
-    above the fold on most screens."""
-    tiles = []
-    for i, entry in enumerate(articles):
-        cover = entry.get('file', '')
-        alt = entry.get('alt') or entry.get('title', '')
-        thumb = thumb_for(cover)
-        loading = 'eager' if i == 0 else 'lazy'
-        media = ''
-        if thumb:
-            media = (f'          <img src="{esc(thumb)}" alt="{esc(alt)}" '
-                     f'loading="{loading}" decoding="async">\n')
-        meta = meta_line(entry)
-        meta_div = f'            <div class="m">{meta}</div>\n' if meta else ''
-        tiles.append(
-            f'        <a class="card" href="/{OUT_DIR}/{esc(entry.get("slug", ""))}.html" '
-            f'aria-label="{esc(entry.get("title", ""))}">\n'
-            f'{media}'
-            f'          <div class="cap">\n'
-            f'            <div class="t">{esc(entry.get("title", ""))}</div>\n'
-            f'            <div class="d">{esc(entry.get("desc", ""))}</div>\n'
-            f'{meta_div}'
-            f'          </div>\n'
-            f'        </a>\n'
-        )
-    if not tiles:
-        return '        <p class="gallery-hint grid-span-all">Nothing here yet.</p>\n'
-    return ''.join(tiles)
+    articles arrives newest first, so the newest gets the Latest flag and a
+    stable sort on stageOrder leaves ties newest first. A slot with nothing
+    in it is left out. The first card in each slot loads eagerly, since on a
+    wide screen every slot's first card is near the top of the page."""
+    if not articles:
+        return '        <p class="night-empty">Nothing here yet.</p>\n'
+    latest = articles[0].get('slug')
+    groups = {s[0]: [] for s in NIGHT_SLOTS}
+    for entry in articles:
+        groups[night_slot(entry)].append(entry)
+
+    def order(e):
+        so = e.get('stageOrder')
+        return so if isinstance(so, int) else 999
+
+    out = ['        <ol class="night-slots">\n']
+    for key, when, heading, line, icon in NIGHT_SLOTS:
+        entries = sorted(groups[key], key=order)
+        if not entries:
+            continue
+        cards = []
+        for i, entry in enumerate(entries):
+            slug = entry.get('slug', '')
+            stage = entry.get('stage', '')
+            thumb = thumb_for(entry.get('file', ''))
+            alt = entry.get('alt') or entry.get('title', '')
+            img = ''
+            if thumb:
+                img = (f'                <img src="{esc(thumb)}" alt="{esc(alt)}" '
+                       f'loading="{"eager" if i == 0 else "lazy"}" decoding="async">\n')
+            colour = STAGE_COLOURS.get(stage, 'var(--accent)')
+            flag = ('                <span class="night-latest">Latest</span>\n'
+                    if slug == latest else '')
+            cards.append(
+                f'              <li><a class="night-card" href="/{OUT_DIR}/{esc(slug)}.html" '
+                f'data-stage="{esc(stage)}">\n'
+                f'{img}'
+                f'                <span class="night-card-text">\n'
+                f'                  <span class="night-card-title">{esc(entry.get("title", ""))}</span>\n'
+                f'                  <span class="night-card-meta"><span class="night-dot" '
+                f'style="--c:{colour}"></span>{esc(entry.get("readTime", ""))}</span>\n'
+                f'                </span>\n'
+                f'{flag}'
+                f'              </a></li>\n')
+        out.append(
+            f'          <li class="night-slot" data-slot="{key}">\n'
+            f'            <p class="night-time">{esc(when)}</p>\n'
+            f'            <h2 class="night-title">{NIGHT_ICONS[icon]}{esc(heading)}</h2>\n'
+            f'            <p class="night-line">{esc(line)}</p>\n'
+            f'            <ul class="night-cards">\n'
+            + ''.join(cards)
+            + f'            </ul>\n'
+            f'          </li>\n')
+    out.append('        </ol>\n')
+    return ''.join(out)
 
 
 def build_index_json_ld(articles):
@@ -896,13 +962,13 @@ def main():
         items = json.load(f)
 
     # A hidden entry is staged in site-data.json but not ready to publish. It
-    # gets no tile and no page.
+    # gets no card and no page.
     articles = [e for e in items
                 if e.get('section') == 'article' and e.get('slug')
                 and not e.get('hidden')]
 
-    # Newest first, matching the order articles.html renders tiles in, so the
-    # previous/next chain agrees with what the reader just clicked through.
+    # Newest first. The previous/next chain follows date, and
+    # build_index_tiles() relies on this order to find the latest article.
     def sort_key(e):
         try:
             return datetime.strptime(e.get('date', ''), "%d-%m-%Y")

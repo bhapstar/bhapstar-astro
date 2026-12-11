@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Articles - Bhapstar Astrophotography</title>
+  <title>A Night Out: Articles - Bhapstar Astrophotography</title>
   <link rel="icon" href="images/icons/favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="images/icons/apple-touch-icon.png" />
   <meta name="theme-color" content="#050414" />
@@ -12,12 +12,12 @@
   <meta name="description" content="Practical astrophotography guides from Bhapstar, covering the gear, capturing a night of data, and processing it into a finished image." />
   <meta name="author" content="Bhapinder Singh" />
   <meta property="og:type"        content="website" />
-  <meta property="og:title"       content="Articles - Bhapstar Astrophotography" />
+  <meta property="og:title"       content="A Night Out: Articles - Bhapstar Astrophotography" />
   <meta property="og:description" content="Practical guides to how the images on this site get made, covering the gear, the capture, and the processing that turns a night of data into a picture." />
   <meta property="og:image"       content="https://bhapstar.com/images/icons/og-preview.jpg" />
   <meta property="og:url"         content="https://bhapstar.com/articles.html" />
   <meta name="twitter:card"        content="summary_large_image" />
-  <meta name="twitter:title"       content="Articles - Bhapstar Astrophotography" />
+  <meta name="twitter:title"       content="A Night Out: Articles - Bhapstar Astrophotography" />
   <meta name="twitter:description" content="Practical astrophotography guides covering gear, capture, and processing." />
   <meta name="twitter:image"       content="https://bhapstar.com/images/icons/og-preview.jpg" />
   <link rel="preconnect" href="https://static.cloudflareinsights.com" crossorigin />
@@ -156,230 +156,205 @@
 <div id="siteHeader"></div>
 
 <main>
-  <section class="section">
+  <section class="section night-intro">
     <div class="wrap">
 
       <div class="section-head gallery-head">
         <div class="gallery-topline">
-          <h1>Articles</h1>
+          <h1>A Night Out</h1>
         </div>
 
         <p class="gallery-intro">
-          Write-ups on how the images on this site get made: the gear, the capture, and the processing that turns a night of data into a picture. Each one sets out the steps and the settings I use, in the order I use them.
+          One night out, from planning in the afternoon to processing the next day. Each article sits at the point in the night where you would need it, and sets out the steps and the settings I use.
         </p>
 
         <!-- Links to Field Cards and the Glossary. The nav has no Articles
              dropdown, so this is how they are reached from here.
-             Styles: .sim-callout and .callout-row in styles.css -->
-        <div class="callout-row">
-          <a class="sim-callout" href="field-cards.html">
-            <span class="sim-callout-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <rect x="4" y="2.4" width="12" height="15.2" rx="1.6" stroke="currentColor" stroke-width="1.5"/>
-                <path d="M7 6.5h6M7 9.5h6M7 12.5h3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              </svg>
-            </span>
-            <span class="sim-callout-text">
-              <strong>Field cards</strong>
-              Free printable cards with the settings from the articles, to take outside.
-            </span>
-            <span class="sim-callout-arrow" aria-hidden="true">&rsaquo;</span>
-          </a>
-          <a class="sim-callout" href="glossary.html">
-            <span class="sim-callout-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <path d="M10 5.2c-1.6-1.2-3.8-1.7-6.6-1.5v11.6c2.8-.2 5 .3 6.6 1.5 1.6-1.2 3.8-1.7 6.6-1.5V3.7c-2.8-.2-5 .3-6.6 1.5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-                <path d="M10 5.2v11.6" stroke="currentColor" stroke-width="1.5"/>
-              </svg>
-            </span>
-            <span class="sim-callout-text">
-              <strong>Glossary</strong>
-              Plain explanations of the terms used across the site.
-            </span>
-            <span class="sim-callout-arrow" aria-hidden="true">&rsaquo;</span>
-          </a>
-        </div>
-
-        <!-- By the numbers: one tile per stage (Planning, Capturing,
-             Processing, Gear and set-up), counted live from the "stage" of
-             each article in site-data.json by the script below. The tiles
-             are also the filter. Styles: the "BY THE NUMBERS" block in
-             styles.css -->
-        <div class="panel stats-panel" id="statsSection">
-          <div class="stats-head">
-            <h2 class="stats-title">By the numbers</h2>
-            <p class="stats-sub">Every article, grouped by what it covers. Select a tile to show just those.</p>
-          </div>
-          <div class="stats-grid" id="statsGrid" role="group" aria-label="Show articles by what they cover"></div>
-        </div>
-
-        <div class="gallery-controls" role="group" aria-label="Article controls">
-          <!-- Order. Newest first is the shelf a returning reader wants.
-               Reading order follows "stage" and "stageOrder" in
-               site-data.json, from planning the night to the gear behind
-               it, and replaces the full path that used to sit on Start
-               Here. /articles.html?order=reading opens in that order. -->
-          <div class="view-buttons sort-buttons" role="group" aria-label="Article order">
-            <button class="view-btn view-btn-text active" type="button" data-order="newest" aria-pressed="true">Newest</button>
-            <button class="view-btn view-btn-text" type="button" data-order="reading" aria-pressed="false">Reading order</button>
-          </div>
-
-          <div class="view-buttons" role="group" aria-label="View mode selection">
-            <button id="viewBtnGrid" class="view-btn active" type="button" data-view="grid" aria-pressed="true" aria-label="Grid view" title="Grid view">
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                <rect x="0" y="0" width="6" height="6" rx="1" fill="currentColor"/>
-                <rect x="8" y="0" width="6" height="6" rx="1" fill="currentColor"/>
-                <rect x="0" y="8" width="6" height="6" rx="1" fill="currentColor"/>
-                <rect x="8" y="8" width="6" height="6" rx="1" fill="currentColor"/>
-              </svg>
-            </button>
-            <button id="viewBtnList" class="view-btn" type="button" data-view="list" aria-pressed="false" aria-label="List view" title="List view">
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                <rect x="0" y="1" width="14" height="2.5" rx="1" fill="currentColor"/>
-                <rect x="0" y="5.75" width="14" height="2.5" rx="1" fill="currentColor"/>
-                <rect x="0" y="10.5" width="14" height="2.5" rx="1" fill="currentColor"/>
-              </svg>
-            </button>
-          </div>
-
-          <button id="viewBtnDesc" class="caption-toggle" type="button" aria-pressed="true" aria-label="Hide summaries" title="Toggle article summaries">
-            <svg class="cap-icon-on"  width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M1 8s2.5-4.5 7-4.5S15 8 15 8s-2.5 4.5-7 4.5S1 8 1 8Z" stroke="currentColor" stroke-width="1.4"/>
-              <circle cx="8" cy="8" r="2" fill="currentColor"/>
+             Styles: .night-links under "PAGE: Articles index" in styles.css -->
+        <p class="night-links">
+          <a href="field-cards.html">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <rect x="4" y="2.4" width="12" height="15.2" rx="1.6" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M7 6.5h6M7 9.5h6M7 12.5h3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
             </svg>
-            <svg class="cap-icon-off" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M1 8s2.5-4.5 7-4.5S15 8 15 8s-2.5 4.5-7 4.5S1 8 1 8Z" stroke="currentColor" stroke-width="1.4"/>
-              <circle cx="8" cy="8" r="2" stroke="currentColor" stroke-width="1.2" fill="none"/>
-              <line x1="2" y1="14" x2="14" y2="2" stroke="currentColor" stroke-width="1.4"/>
+            Field cards to print and take outside
+          </a>
+          <a href="glossary.html">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M10 5.2c-1.6-1.2-3.8-1.7-6.6-1.5v11.6c2.8-.2 5 .3 6.6 1.5 1.6-1.2 3.8-1.7 6.6-1.5V3.7c-2.8-.2-5 .3-6.6 1.5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M10 5.2v11.6" stroke="currentColor" stroke-width="1.5"/>
             </svg>
-            <span class="caption-toggle-label">Captions</span>
-          </button>
-        </div>
+            Glossary of terms
+          </a>
+        </p>
+
+        <!-- Shown by the script at the foot of the page when it is opened
+             with ?type=... (the homepage "By the numbers" tiles link here
+             like that). -->
+        <p class="night-filter" id="nightFilter" hidden>
+          <span>Showing the <strong id="nightFilterName"></strong> articles.</span>
+          <button type="button" id="nightFilterClear">Show all</button>
+        </p>
       </div>
 
-      <!-- The tiles below are real links, written at build time by
-           scripts/generate-article-pages.py from site-data.json. They serve
-           two purposes: a crawler that does not run JavaScript still sees the
-           whole section, and a reader gets content instead of skeletons while
-           site-data.json loads. The script below re-renders the identical
-           markup once the JSON arrives, so the swap is invisible.
-           Do not hand-edit between the markers, and do not remove them. -->
-      <div id="articleGrid" class="grid" aria-live="polite" aria-label="Articles">
-        <!-- ARTICLE-TILES:START -->
-        <a class="card" href="/articles/autoguiding-astrophotography.html" aria-label="Autoguiding: How It Works, and the Guide Sensor Built Into the ASI585MC Air">
-          <img src="images/gear/thumbs/ZWO ASI585MC Air 3.webp" alt="The front of the ZWO ASI585MC Air with the cap off, showing the larger imaging sensor window with the smaller guide sensor window beside it" loading="eager" decoding="async">
-          <div class="cap">
-            <div class="t">Autoguiding: How It Works, and the Guide Sensor Built Into the ASI585MC Air</div>
-            <div class="d">Why a mount that follows the sky still drifts, how a guide camera spots a slip smaller than a pixel and corrects it, and how the ASI585MC Air does the whole job with a second sensor sitting right beside the first.</div>
-            <div class="m">10 min read</div>
-          </div>
-        </a>
-        <a class="card" href="/articles/photograph-the-moon.html" aria-label="Photograph the Moon: The One Target That Works From Anywhere">
-          <img src="images/thumbs/the-moon-1.webp" alt="The Moon photographed close up, its craters and dark lava plains clearly visible across the face" loading="lazy" decoding="async">
-          <div class="cap">
-            <div class="t">Photograph the Moon: The One Target That Works From Anywhere</div>
-            <div class="d">It is bright enough to cut through a city sky, and it needs no tracking and no dark-site drive. How to tell whether it is up tonight, why the full moon is the worst night to shoot it, what the terminator gives you, and the settings to start from on a phone or a camera.</div>
-            <div class="m">10 min read</div>
-          </div>
-        </a>
-        <a class="card" href="/articles/imaging-from-a-city-balcony.html" aria-label="Imaging Deep Sky from a Bortle 8 Balcony">
-          <img src="images/articles/thumbs/Full rig 2.webp" alt="The imaging rig set up and running, as used from a city balcony" loading="lazy" decoding="async">
-          <div class="cap">
-            <div class="t">Imaging Deep Sky from a Bortle 8 Balcony</div>
-            <div class="d">Most city astrophotography advice assumes a garden. A balcony takes away your view of Polaris, most of the sky, and half the night. Here is how to work with all three, and why it is still worth doing.</div>
-            <div class="m">7 min read</div>
-          </div>
-        </a>
-        <a class="card" href="/articles/how-i-plan-every-astrophotography-session-using-stellarium.html" aria-label="How I Plan Every Astrophotography Session Using Stellarium">
-          <img src="images/articles/thumbs/stellarium-app-fov-single.webp" alt="The Stellarium phone app with a red camera frame drawn over the Flame and Horsehead Nebulae in Orion, showing how the pair sit together inside a single exposure at 80mm f/4.8" loading="lazy" decoding="async">
-          <div class="cap">
-            <div class="t">How I Plan Every Astrophotography Session Using Stellarium</div>
-            <div class="d">The software I open before every session. What is up tonight, how high it gets, when it is highest, and whether it will actually fit inside the frame.</div>
-            <div class="m">9 min read</div>
-          </div>
-        </a>
-        <a class="card" href="/articles/bortle-scale-narrowband-filters.html" aria-label="The Bortle Scale of Night-Sky Brightness and Light Pollution">
-          <img src="images/articles/thumbs/bortle-scale-eso.webp" alt="The Bortle scale illustrated: the same night sky rendered from an inner-city view through to a pristine dark site" loading="lazy" decoding="async">
-          <div class="cap">
-            <div class="t">The Bortle Scale of Night-Sky Brightness and Light Pollution</div>
-            <div class="d">Why a city sky buries a nebula instead of dimming it, how to score your own sky from one to nine tonight, and what 7nm and 3nm narrowband filters really do about it.</div>
-            <div class="m">9 min read</div>
-          </div>
-        </a>
-        <a class="card" href="/articles/seestar-s30-pro-tour.html" aria-label="The Seestar S30 Pro: A Whole Observatory in a Shoulder Bag">
-          <img src="images/gear/thumbs/Seestar-S30-Pro-TC20-TH10-1.webp" alt="The ZWO Seestar S30 Pro smart telescope set up on its carbon fibre tripod" loading="lazy" decoding="async">
-          <div class="cap">
-            <div class="t">The Seestar S30 Pro: A Whole Observatory in a Shoulder Bag</div>
-            <div class="d">Deep sky and the Milky Way from the same 1.65kg box. Why the dual-lens Pro changed which rig I actually carry, and where a 30mm aperture stops.</div>
-            <div class="m">8 min read</div>
-          </div>
-        </a>
-        <a class="card" href="/articles/main-rig-tour.html" aria-label="The Rig: A Mount, a Refractor, and a Camera That Runs Itself">
-          <img src="images/articles/thumbs/Full rig 3.webp" alt="The Askar V refractor and Juwei 14 mount assembled as the main imaging rig" loading="lazy" decoding="async">
-          <div class="cap">
-            <div class="t">The Rig: A Mount, a Refractor, and a Camera That Runs Itself</div>
-            <div class="d">A tour of the setup that takes every deep-sky image on this site. Why the mount has no counterweight, why the camera replaced a laptop, and how the whole thing runs all night on eleven watts.</div>
-            <div class="m">8 min read</div>
-          </div>
-        </a>
-        <a class="card" href="/articles/navigating-the-night-sky.html" aria-label="Navigating the Night Sky: Polaris, the Poles and the Lines Between Them">
-          <img src="images/thumbs/star-trails-2.webp" alt="Star trails circling the north celestial pole in deep blue above a dark desert ridge" loading="lazy" decoding="async">
-          <div class="cap">
-            <div class="t">Navigating the Night Sky: Polaris, the Poles and the Lines Between Them</div>
-            <div class="d">The sky is a giant ball and you are standing in the middle of it. How to find Polaris, why the south has no north star, and what the celestial equator and the meridian actually are.</div>
-            <div class="m">6 min read</div>
-          </div>
-        </a>
-        <a class="card" href="/articles/photograph-milky-way-phone.html" aria-label="How to Photograph the Milky Way with Your Phone">
-          <img src="images/articles/thumbs/milky-way-phone-mockup.webp" alt="A phone held up to the Milky Way over the desert, its screen showing the same view it is capturing" loading="lazy" decoding="async">
-          <div class="cap">
-            <div class="t">How to Photograph the Milky Way with Your Phone</div>
-            <div class="d">No camera and no experience needed, just a phone, a small tripod and a dark sky. Where to look, which mode to use on an iPhone, Pixel or Samsung, and how to turn an hour of frames into a timelapse.</div>
-            <div class="m">7 min read</div>
-          </div>
-        </a>
-        <a class="card" href="/articles/photograph-milky-way-camera.html" aria-label="How to Photograph the Milky Way with a Camera">
-          <img src="images/articles/thumbs/milky-way-camera-mockup.webp" alt="A camera back against the Milky Way over the desert, its rear screen showing the same view it is capturing" loading="lazy" decoding="async">
-          <div class="cap">
-            <div class="t">How to Photograph the Milky Way with a Camera</div>
-            <div class="d">One wide lens on a tripod, set to manual, pointed at a dark sky. The settings to use, how long the shutter can stay open before stars trail, and how the same frames play back as a timelapse.</div>
-            <div class="m">6 min read</div>
-          </div>
-        </a>
-        <a class="card" href="/articles/photograph-a-meteor-shower.html" aria-label="How to Photograph a Meteor Shower">
-          <img src="images/thumbs/geminids-meteor-shower.webp" alt="Dozens of Geminid meteor trails recorded across a starfield over one night and combined into a single frame" loading="lazy" decoding="async">
-          <div class="cap">
-            <div class="t">How to Photograph a Meteor Shower</div>
-            <div class="d">Which showers are worth staying up for, why you should point away from the radiant rather than at it, and why the trick is taking far more frames than feels sensible. Works with a phone or a camera.</div>
-            <div class="m">6 min read</div>
-          </div>
-        </a>
-        <a class="card" href="/articles/calibration-frames-darks-flats-biases.html" aria-label="Calibration Frames (Darks, Flats and Biases): The Images That Are Not Photographs">
-          <img src="images/articles/thumbs/calibration-frames-tile.webp" alt="The four kinds of frame a night produces: light, bias, dark and flat" loading="lazy" decoding="async">
-          <div class="cap">
-            <div class="t">Calibration Frames (Darks, Flats and Biases): The Images That Are Not Photographs</div>
-            <div class="d">What calibration frames actually are and what they remove, how to take each one, and how to get the flats right. Twenty minutes that decide the picture.</div>
-            <div class="m">7 min read</div>
-          </div>
-        </a>
-        <a class="card" href="/articles/siril-post-processing-guide.html" aria-label="Siril: From a Folder of Subframes to a Finished Image">
-          <img src="images/articles/thumbs/siril-interface-eagle-nebula.webp" alt="The Siril interface with the Eagle Nebula M16 open in the preview pane after calibration and stacking" loading="lazy" decoding="async">
-          <div class="cap">
-            <div class="t">Siril: From a Folder of Subframes to a Finished Image</div>
-            <div class="d">The free, open-source route from raw data to a finished picture. Calibration, stacking, and the one rule about stretching that quietly ruins images when it is broken.</div>
-            <div class="m">9 min read</div>
-          </div>
-        </a>
-        <a class="card" href="/articles/asiair-astrophotography-control.html" aria-label="The ASIAir: Running a Whole Rig From Your Phone">
-          <img src="images/articles/thumbs/asiair-app-tile.webp" alt="The ASIAir app running on a tablet, showing a live preview of the Orion Nebula with the target search, mount slew pad and exposure controls around the frame" loading="lazy" decoding="async">
-          <div class="cap">
-            <div class="t">The ASIAir: Running a Whole Rig From Your Phone</div>
-            <div class="d">Plate solving, autofocus, guiding and an unattended imaging plan, all driven from a handset. What the box does, the order a night actually runs in, and where the closed ecosystem bites.</div>
-            <div class="m">7 min read</div>
-          </div>
-        </a>
+    </div>
+  </section>
+
+  <!-- A Night Out: the articles laid out as one night, from planning in
+       the afternoon to processing the next day. Everything between the
+       markers is written at build time by scripts/generate-article-pages.py
+       from site-data.json (each article's "night" field picks its slot).
+       Do not hand-edit between the markers, and do not remove them.
+       Styles: "PAGE: Articles index" in styles.css -->
+  <section class="night" id="night" aria-label="The articles, laid out as one night out">
+    <div class="night-inner">
+<!-- ARTICLE-TILES:START -->
+        <ol class="night-slots">
+          <li class="night-slot" data-slot="before">
+            <p class="night-time">Afternoon</p>
+            <h2 class="night-title"><svg class="night-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>Before you go</h2>
+            <p class="night-line">Work out what is up and where it will be.</p>
+            <ul class="night-cards">
+              <li><a class="night-card" href="/articles/navigating-the-night-sky.html" data-stage="plan">
+                <img src="images/thumbs/star-trails-2.webp" alt="Star trails circling the north celestial pole in deep blue above a dark desert ridge" loading="eager" decoding="async">
+                <span class="night-card-text">
+                  <span class="night-card-title">Navigating the Night Sky: Polaris, the Poles and the Lines Between Them</span>
+                  <span class="night-card-meta"><span class="night-dot" style="--c:var(--accent2)"></span>6 min read</span>
+                </span>
+              </a></li>
+              <li><a class="night-card" href="/articles/bortle-scale-narrowband-filters.html" data-stage="plan">
+                <img src="images/articles/thumbs/bortle-scale-eso.webp" alt="The Bortle scale illustrated: the same night sky rendered from an inner-city view through to a pristine dark site" loading="lazy" decoding="async">
+                <span class="night-card-text">
+                  <span class="night-card-title">The Bortle Scale of Night-Sky Brightness and Light Pollution</span>
+                  <span class="night-card-meta"><span class="night-dot" style="--c:var(--accent2)"></span>9 min read</span>
+                </span>
+              </a></li>
+              <li><a class="night-card" href="/articles/how-i-plan-every-astrophotography-session-using-stellarium.html" data-stage="plan">
+                <img src="images/articles/thumbs/stellarium-app-fov-single.webp" alt="The Stellarium phone app with a red camera frame drawn over the Flame and Horsehead Nebulae in Orion, showing how the pair sit together inside a single exposure at 80mm f/4.8" loading="lazy" decoding="async">
+                <span class="night-card-text">
+                  <span class="night-card-title">How I Plan Every Astrophotography Session Using Stellarium</span>
+                  <span class="night-card-meta"><span class="night-dot" style="--c:var(--accent2)"></span>9 min read</span>
+                </span>
+              </a></li>
+            </ul>
+          </li>
+          <li class="night-slot" data-slot="setup">
+            <p class="night-time">Sunset</p>
+            <h2 class="night-title"><svg class="night-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16a6 6 0 0 1 12 0M2 16h20M5 20h14M12 4v4M4.2 8.2 6 10M19.8 8.2 18 10"/></svg>Setting up</h2>
+            <p class="night-line">Get the kit level, aligned and running.</p>
+            <ul class="night-cards">
+              <li><a class="night-card" href="/articles/main-rig-tour.html" data-stage="gear">
+                <img src="images/articles/thumbs/Full rig 3.webp" alt="The Askar V refractor and Juwei 14 mount assembled as the main imaging rig" loading="eager" decoding="async">
+                <span class="night-card-text">
+                  <span class="night-card-title">The Rig: A Mount, a Refractor, and a Camera That Runs Itself</span>
+                  <span class="night-card-meta"><span class="night-dot" style="--c:var(--accent5)"></span>8 min read</span>
+                </span>
+              </a></li>
+              <li><a class="night-card" href="/articles/seestar-s30-pro-tour.html" data-stage="capture">
+                <img src="images/gear/thumbs/Seestar-S30-Pro-TC20-TH10-1.webp" alt="The ZWO Seestar S30 Pro smart telescope set up on its carbon fibre tripod" loading="lazy" decoding="async">
+                <span class="night-card-text">
+                  <span class="night-card-title">The Seestar S30 Pro: A Whole Observatory in a Shoulder Bag</span>
+                  <span class="night-card-meta"><span class="night-dot" style="--c:var(--accent4)"></span>8 min read</span>
+                </span>
+              </a></li>
+              <li><a class="night-card" href="/articles/asiair-astrophotography-control.html" data-stage="capture">
+                <img src="images/articles/thumbs/asiair-app-tile.webp" alt="The ASIAir app running on a tablet, showing a live preview of the Orion Nebula with the target search, mount slew pad and exposure controls around the frame" loading="lazy" decoding="async">
+                <span class="night-card-text">
+                  <span class="night-card-title">The ASIAir: Running a Whole Rig From Your Phone</span>
+                  <span class="night-card-meta"><span class="night-dot" style="--c:var(--accent4)"></span>7 min read</span>
+                </span>
+              </a></li>
+            </ul>
+          </li>
+          <li class="night-slot" data-slot="first-dark">
+            <p class="night-time">Nightfall</p>
+            <h2 class="night-title"><svg class="night-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>First dark</h2>
+            <p class="night-line">The easy wins, with a phone or a camera.</p>
+            <ul class="night-cards">
+              <li><a class="night-card" href="/articles/photograph-the-moon.html" data-stage="capture">
+                <img src="images/thumbs/the-moon-1.webp" alt="The Moon photographed close up, its craters and dark lava plains clearly visible across the face" loading="eager" decoding="async">
+                <span class="night-card-text">
+                  <span class="night-card-title">Photograph the Moon: The One Target That Works From Anywhere</span>
+                  <span class="night-card-meta"><span class="night-dot" style="--c:var(--accent4)"></span>10 min read</span>
+                </span>
+              </a></li>
+              <li><a class="night-card" href="/articles/photograph-milky-way-phone.html" data-stage="capture">
+                <img src="images/articles/thumbs/milky-way-phone-mockup.webp" alt="A phone held up to the Milky Way over the desert, its screen showing the same view it is capturing" loading="lazy" decoding="async">
+                <span class="night-card-text">
+                  <span class="night-card-title">How to Photograph the Milky Way with Your Phone</span>
+                  <span class="night-card-meta"><span class="night-dot" style="--c:var(--accent4)"></span>7 min read</span>
+                </span>
+              </a></li>
+              <li><a class="night-card" href="/articles/photograph-milky-way-camera.html" data-stage="capture">
+                <img src="images/articles/thumbs/milky-way-camera-mockup.webp" alt="A camera back against the Milky Way over the desert, its rear screen showing the same view it is capturing" loading="lazy" decoding="async">
+                <span class="night-card-text">
+                  <span class="night-card-title">How to Photograph the Milky Way with a Camera</span>
+                  <span class="night-card-meta"><span class="night-dot" style="--c:var(--accent4)"></span>6 min read</span>
+                </span>
+              </a></li>
+            </ul>
+          </li>
+          <li class="night-slot" data-slot="deep">
+            <p class="night-time">Small hours</p>
+            <h2 class="night-title"><svg class="night-icon" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6zM18.5 14l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8zM5 15l.6 1.6 1.6.6-1.6.6L5 19.4l-.6-1.6-1.6-.6 1.6-.6z"/></svg>Deep night</h2>
+            <p class="night-line">Long exposures, guiding and the faint stuff.</p>
+            <ul class="night-cards">
+              <li><a class="night-card" href="/articles/autoguiding-astrophotography.html" data-stage="capture">
+                <img src="images/gear/thumbs/ZWO ASI585MC Air 3.webp" alt="The front of the ZWO ASI585MC Air with the cap off, showing the larger imaging sensor window with the smaller guide sensor window beside it" loading="eager" decoding="async">
+                <span class="night-card-text">
+                  <span class="night-card-title">Autoguiding: How It Works, and the Guide Sensor Built Into the ASI585MC Air</span>
+                  <span class="night-card-meta"><span class="night-dot" style="--c:var(--accent4)"></span>10 min read</span>
+                </span>
+                <span class="night-latest">Latest</span>
+              </a></li>
+              <li><a class="night-card" href="/articles/imaging-from-a-city-balcony.html" data-stage="capture">
+                <img src="images/articles/thumbs/Full rig 2.webp" alt="The imaging rig set up and running, as used from a city balcony" loading="lazy" decoding="async">
+                <span class="night-card-text">
+                  <span class="night-card-title">Imaging Deep Sky from a Bortle 8 Balcony</span>
+                  <span class="night-card-meta"><span class="night-dot" style="--c:var(--accent4)"></span>7 min read</span>
+                </span>
+              </a></li>
+              <li><a class="night-card" href="/articles/photograph-a-meteor-shower.html" data-stage="capture">
+                <img src="images/thumbs/geminids-meteor-shower.webp" alt="Dozens of Geminid meteor trails recorded across a starfield over one night and combined into a single frame" loading="lazy" decoding="async">
+                <span class="night-card-text">
+                  <span class="night-card-title">How to Photograph a Meteor Shower</span>
+                  <span class="night-card-meta"><span class="night-dot" style="--c:var(--accent4)"></span>6 min read</span>
+                </span>
+              </a></li>
+            </ul>
+          </li>
+          <li class="night-slot" data-slot="next-day">
+            <p class="night-time">Next day</p>
+            <h2 class="night-title"><svg class="night-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>The next day</h2>
+            <p class="night-line">Turn a folder of frames into a picture.</p>
+            <ul class="night-cards">
+              <li><a class="night-card" href="/articles/calibration-frames-darks-flats-biases.html" data-stage="process">
+                <img src="images/articles/thumbs/calibration-frames-tile.webp" alt="The four kinds of frame a night produces: light, bias, dark and flat" loading="eager" decoding="async">
+                <span class="night-card-text">
+                  <span class="night-card-title">Calibration Frames (Darks, Flats and Biases): The Images That Are Not Photographs</span>
+                  <span class="night-card-meta"><span class="night-dot" style="--c:var(--accent3)"></span>7 min read</span>
+                </span>
+              </a></li>
+              <li><a class="night-card" href="/articles/siril-post-processing-guide.html" data-stage="process">
+                <img src="images/articles/thumbs/siril-interface-eagle-nebula.webp" alt="The Siril interface with the Eagle Nebula M16 open in the preview pane after calibration and stacking" loading="lazy" decoding="async">
+                <span class="night-card-text">
+                  <span class="night-card-title">Siril: From a Folder of Subframes to a Finished Image</span>
+                  <span class="night-card-meta"><span class="night-dot" style="--c:var(--accent3)"></span>9 min read</span>
+                </span>
+              </a></li>
+            </ul>
+          </li>
+        </ol>
 <!-- ARTICLE-TILES:END -->
-      </div>
+    </div>
+    <svg class="night-dunes" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path class="night-dune-back" d="M0 80 C 160 20, 300 30, 430 70 S 700 110, 860 55 S 1150 0, 1300 50 S 1420 80, 1440 70 L1440 160 L0 160Z"/>
+      <path class="night-dune-front" d="M0 120 C 200 80, 360 90, 520 115 S 820 135, 1000 100 S 1300 80, 1440 110 L1440 160 L0 160Z"/>
+    </svg>
+  </section>
+
+  <section class="section night-after">
+    <div class="wrap">
 
       <aside class="gear-support" aria-labelledby="articlesSupportHeading">
         <h2 id="articlesSupportHeading">Where I buy my gear</h2>
@@ -408,333 +383,69 @@
 <script src="/protect-images.js"></script>
 <script>
 /* =========================================================
-   articles.html
+   articles.html: A Night Out
    ---------------------------------------------------------
-   Reads the same site-data.json as the gallery and gear pages
-   and keeps only entries tagged section === "article".
+   The timeline is written at build time by
+   scripts/generate-article-pages.py, so there is nothing to fetch or
+   render here. This script only handles ?type= links.
 
-   Each tile is a plain <a> to that article's own real page at
-   /articles/<slug>.html, generated by generate-article-pages.py.
-   There is no lightbox and no detail overlay here: an article is
-   a page, not an image, so the tile just navigates.
+   The homepage "By the numbers" tiles link here as
+   articles.html?type=plan (and capture, process, gear). The articles
+   from that stage stay lit, the rest dim, and a line under the intro
+   says what is showing, with a button to show everything again.
+   STAGES must stay in step with the homepage tiles (index.html) and
+   STAGE_COLOURS in the generator.
+
+   ?order=reading (from Start Here) needs nothing: the night already
+   runs in reading order.
 ========================================================= */
 (function () {
   'use strict';
 
-  const grid = document.getElementById('articleGrid');
-  if (!grid) return;
+  var night = document.getElementById('night');
+  var bar   = document.getElementById('nightFilter');
+  if (!night || !bar) return;
 
-  let items = [];
+  var STAGES = {
+    plan:    'Planning',
+    capture: 'Capturing',
+    process: 'Processing',
+    gear:    'Gear and set-up'
+  };
 
-  /* ── Order ──
-     Newest first, or reading order. Reading order is the stage an article
-     belongs to, then its stageOrder, then newest, which is the same rule
-     the old full path on Start Here used. Articles with no stage are not
-     part of the sequence, so they come last. */
-  const STAGE_RANK = { plan: 0, capture: 1, process: 2, gear: 3 };
+  var type = '';
+  try { type = new URLSearchParams(location.search).get('type') || ''; } catch (e) {}
+  if (!Object.prototype.hasOwnProperty.call(STAGES, type)) return;
 
-  function dateKey(d) {
-    const m = /^(\d{2})-(\d{2})-(\d{4})$/.exec(d || '');
-    return m ? `${m[3]}${m[2]}${m[1]}` : '';
+  var cards = night.querySelectorAll('.night-card');
+  var found = 0;
+  for (var i = 0; i < cards.length; i++) {
+    var hit = cards[i].getAttribute('data-stage') === type;
+    cards[i].classList.toggle('is-match', hit);
+    if (hit) found++;
   }
+  if (!found) return;
 
-  function byNewest(a, b) {
-    return dateKey(b.date).localeCompare(dateKey(a.date));
-  }
+  night.classList.add('is-filtered');
+  document.getElementById('nightFilterName').textContent = STAGES[type];
+  bar.hidden = false;
 
-  function byReading(a, b) {
-    const sa = a.stage in STAGE_RANK ? STAGE_RANK[a.stage] : 9;
-    const sb = b.stage in STAGE_RANK ? STAGE_RANK[b.stage] : 9;
-    if (sa !== sb) return sa - sb;
-    const oa = Number.isInteger(a.stageOrder) ? a.stageOrder : 999;
-    const ob = Number.isInteger(b.stageOrder) ? b.stageOrder : 999;
-    if (oa !== ob) return oa - ob;
-    return byNewest(a, b);
-  }
-
-  function esc(s) {
-    return String(s == null ? '' : s)
-      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-  }
-
-  /* Thumbnail path. Three conventions: article and gear images keep their
-     thumbs in a thumbs/ folder beside them, gallery images keep theirs in a
-     single images/thumbs/ at the top. An article cover can borrow from any of
-     the three, so work out which applies rather than assuming.
-
-     Order matters. Both specific prefixes have to be tested before the general
-     one, or 'images/articles/x.webp' matches 'images/' first and gets sent to
-     images/thumbs/articles/. This must stay in step with thumb_for() in
-     scripts/generate-article-pages.py, which does the same job at build time. */
-  function thumbFor(file) {
-    if (!file) return '';
-    if (file.indexOf('images/articles/') === 0) {
-      return file.replace('images/articles/', 'images/articles/thumbs/');
-    }
-    if (file.indexOf('images/gear/') === 0) {
-      return file.replace('images/gear/', 'images/gear/thumbs/');
-    }
-    if (file.indexOf('images/') === 0) {
-      return file.replace('images/', 'images/thumbs/');
-    }
-    return file;
-  }
-
-  /* Read time only. The category is still carried in site-data.json and used
-     on the article pages and in the schema, it just does not appear on the
-     tiles: the standfirst already says what the piece is about, and a row of
-     one-word labels only competed with the titles. Must stay in step with
-     meta_line() in scripts/generate-article-pages.py. */
-  function metaLine(item) {
-    return item.readTime ? esc(item.readTime) : '';
-  }
-
-  /* ── By the numbers: the tiles under the intro, which are also the filter ──
-     One tile per stage, the same "stage" that sets the reading order, after
-     a first tile for every article. Selecting a tile shows just that stage;
-     selecting it again, or the first tile, shows everything. It works with
-     either order. The columns are worked out to suit the space: all in one
-     row if they fit, otherwise two even rows, otherwise rows of three with
-     the first tile across the top (phones). An article with no stage counts
-     under Other. */
-  const STAGES = [
-    ['plan',    'Planning',        'var(--accent2)'],
-    ['capture', 'Capturing',       'var(--accent4)'],
-    ['process', 'Processing',      'var(--accent3)'],
-    ['gear',    'Gear and set-up', 'var(--accent5)']
-  ];
-  function stageOf(item) {
-    return STAGES.some(([k]) => k === item.stage) ? item.stage : 'other';
-  }
-
-  let activeType = 'all';
-  function setActiveFilter(value) {
-    activeType = value;
-    document.querySelectorAll('#statsGrid .stat').forEach(t =>
-      t.setAttribute('aria-pressed', t.dataset.filter === value ? 'true' : 'false'));
-  }
-  // The address follows the selected tile (?type=...), so a reload or a
-  // shared link opens the same view
-  function syncUrl() {
+  document.getElementById('nightFilterClear').addEventListener('click', function () {
+    night.classList.remove('is-filtered');
+    bar.hidden = true;
+    // Take ?type= off the address too, so a reload shows everything
     try {
-      const q = new URLSearchParams(location.search);
-      if (activeType === 'all') q.delete('type'); else q.set('type', activeType);
-      const qs = q.toString();
+      var q = new URLSearchParams(location.search);
+      q.delete('type');
+      var qs = q.toString();
       history.replaceState(history.state, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
     } catch (e) {}
+  });
+
+  // Arriving from a homepage tile: bring the line and the night into view
+  if (!location.hash) {
+    requestAnimationFrame(function () { bar.scrollIntoView({ block: 'start' }); });
   }
-
-  function buildStats() {
-    const statsGrid = document.getElementById('statsGrid');
-    const section   = document.getElementById('statsSection');
-    if (!statsGrid) return;
-    if (!items.length) { if (section) section.hidden = true; return; }
-
-    const counts = {};
-    items.forEach(it => { const k = stageOf(it); counts[k] = (counts[k] || 0) + 1; });
-    const tiles = [['all', 'All articles', 'var(--accent)', items.length]];
-    [...STAGES, ['other', 'Other', 'var(--accent)']].forEach(([k, label, c]) => {
-      if (counts[k]) tiles.push([k, label, c, counts[k]]);
-    });
-
-    // Arriving with ?type=... (the homepage "By the numbers" tiles link like
-    // this): start on that tile and bring the tiles into view. An unknown
-    // type is ignored.
-    const wanted = new URLSearchParams(location.search).get('type');
-    const deepLinked = !!wanted && wanted !== 'all' && tiles.some(([k]) => k === wanted);
-    if (deepLinked) activeType = wanted;
-
-    statsGrid.innerHTML = tiles.map(([k, label, c, n], i) =>
-      `<button type="button" class="stat${k === 'all' ? ' stat--total' : ''}" data-filter="${esc(k)}"` +
-      ` aria-pressed="${k === activeType}" aria-label="${esc(label)}: ${n}" style="--c:${c};--i:${i}">` +
-      `<span class="num" data-count="${n}" aria-hidden="true">0</span>` +
-      `<span class="label" aria-hidden="true">${esc(label)}</span></button>`).join('');
-
-    // Columns: one row, two even rows, or rows of three (two on the
-    // narrowest phones, if a label would not fit in a third of the width)
-    const half = Math.ceil(tiles.length / 2);
-    function fit() {
-      const w = statsGrid.clientWidth;
-      const gap = parseFloat(getComputedStyle(statsGrid).columnGap) || 8;
-      const fits = c => c * 100 + (c - 1) * gap <= w;
-      const stack = !fits(half);
-      statsGrid.classList.toggle('stats-grid--stack', stack);
-      statsGrid.style.setProperty('--cols', fits(tiles.length) ? tiles.length : stack ? 3 : half);
-      if (stack && [...statsGrid.querySelectorAll('.label')].some(l => l.scrollWidth > l.clientWidth + 1))
-        statsGrid.style.setProperty('--cols', 2);
-    }
-    fit();
-    if ('ResizeObserver' in window) new ResizeObserver(fit).observe(statsGrid);
-    else window.addEventListener('resize', fit);
-
-    statsGrid.addEventListener('click', e => {
-      const tile = e.target.closest('.stat');
-      if (!tile) return;
-      const v = tile.dataset.filter;
-      setActiveFilter(v !== 'all' && v === activeType ? 'all' : v);
-      syncUrl();
-      render();
-    });
-
-    if (deepLinked && !location.hash && section) {
-      requestAnimationFrame(() => section.scrollIntoView({ block: 'start' }));
-    }
-
-    // Count up slowly, one at a time, as the tiles come into view
-    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function countUp(numEl) {
-      const target = +numEl.dataset.count;
-      if (reduce || target <= 0) { numEl.textContent = target.toLocaleString(); return; }
-      const stepMs = Math.max(60, Math.min(220, Math.round(3000 / target)));
-      let v = 0;
-      const id = setInterval(() => {
-        v += 1;
-        numEl.textContent = v.toLocaleString();
-        if (v >= target) clearInterval(id);
-      }, stepMs);
-    }
-    const els = statsGrid.querySelectorAll('.stat');
-    const show = el => { el.classList.add('in'); countUp(el.querySelector('.num')); };
-    if (!('IntersectionObserver' in window)) { els.forEach(show); return; }
-    const io = new IntersectionObserver(entries => entries.forEach(e => {
-      if (e.isIntersecting) { show(e.target); io.unobserve(e.target); }
-    }), { threshold: 0.45 });
-    els.forEach(el => io.observe(el));
-  }
-
-  function render() {
-    const shown = activeType === 'all' ? items : items.filter(it => stageOf(it) === activeType);
-    if (!shown.length) {
-      grid.innerHTML = '<p class="gallery-hint grid-span-all">Nothing here yet.</p>';
-      return;
-    }
-
-    grid.innerHTML = shown.map((item) => {
-      const cover = item.file || '';
-      const alt   = item.alt || item.title || '';
-      const media = cover
-        ? `<img src="${esc(thumbFor(cover))}" alt="${esc(alt)}" loading="lazy" decoding="async">`
-        : '';
-      const pageUrl = `/articles/${encodeURIComponent(item.slug)}.html`;
-      const meta = metaLine(item);
-
-      return `<a class="card"
-           href="${esc(pageUrl)}"
-           aria-label="${esc(item.title || '')}">
-        ${media}
-        <div class="cap">
-          <div class="t">${esc(item.title || '')}</div>
-          <div class="d">${esc(item.desc || '')}</div>
-          ${meta ? `<div class="m">${meta}</div>` : ''}
-        </div>
-      </a>`;
-    }).join('');
-  }
-
-  function init() {
-    // The "By the numbers" tiles are the filter
-    buildStats();
-
-    const viewBtnGrid = document.getElementById('viewBtnGrid');
-    const viewBtnList = document.getElementById('viewBtnList');
-
-    function applyView(view) {
-      grid.classList.toggle('list-view', view === 'list');
-      [viewBtnGrid, viewBtnList].forEach(btn => {
-        if (!btn) return;
-        const isActive = btn.dataset.view === view;
-        btn.classList.toggle('active', isActive);
-        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-      });
-      render();
-    }
-
-    /* ── View and captions always start from the same place ──
-       Grid, captions off, on every load. The toggles still work, they just
-       do not outlive the visit. The pages are shown on a tablet at outreach
-       events and handed round, so whatever the last person left them set to
-       must not greet the next one. Nothing is written to localStorage now;
-       the two lines below clear what earlier versions saved, so a returning
-       visitor is not left carrying a preference that no longer does
-       anything. */
-    try {
-      localStorage.removeItem('articleView');
-      localStorage.removeItem('articleHideDesc');
-    } catch (e) {}
-    applyView('grid');
-
-    viewBtnGrid?.addEventListener('click', () => { applyView('grid'); });
-    viewBtnList?.addEventListener('click', () => { applyView('list'); });
-
-    /* ── Order buttons ──
-       Like the view, this is not remembered between visits. The only way
-       to arrive in reading order is the ?order=reading link. */
-    const orderBtns = Array.from(document.querySelectorAll('.sort-buttons [data-order]'));
-    function applyOrder(order) {
-      items.sort(order === 'reading' ? byReading : byNewest);
-      grid.classList.toggle('is-reading', order === 'reading');
-      orderBtns.forEach(btn => {
-        const isActive = btn.dataset.order === order;
-        btn.classList.toggle('active', isActive);
-        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-      });
-      render();
-    }
-    orderBtns.forEach(btn => {
-      btn.addEventListener('click', () => { applyOrder(btn.dataset.order); });
-    });
-    let startOrder = 'newest';
-    try {
-      if (new URLSearchParams(location.search).get('order') === 'reading') {
-        startOrder = 'reading';
-      }
-    } catch (e) {}
-    if (startOrder !== 'newest') applyOrder(startOrder);
-
-    /* ── Summary toggle ── */
-    const viewBtnDesc   = document.getElementById('viewBtnDesc');
-    function applyDescToggle(hide) {
-      grid.classList.toggle('hide-desc', hide);
-      if (viewBtnDesc) {
-        viewBtnDesc.setAttribute('aria-pressed', hide ? 'false' : 'true');
-        viewBtnDesc.setAttribute('aria-label', hide ? 'Show summaries' : 'Hide summaries');
-        viewBtnDesc.title = hide ? 'Show article summaries'
-                                 : 'Hide article summaries';
-      }
-    }
-    applyDescToggle(true);
-    viewBtnDesc?.addEventListener('click', () => {
-      applyDescToggle(!grid.classList.contains('hide-desc'));
-    });
-  }
-
-  fetch('site-data.json', { cache: 'default' })
-    .then(r => {
-      if (!r.ok) throw new Error('site-data.json (HTTP ' + r.status + ')');
-      return r.json();
-    })
-    .then(all => {
-      /* site-data.json holds gallery, gear and article entries in one file;
-         keep articles, drop anything staged but not published. */
-      items = all.filter(it => (it.section || '') === 'article'
-                            && it.slug && !it.hidden);
-
-      /* Newest first. Dates are DD-MM-YYYY, which does not sort as a string,
-         so dateKey() parses before comparing. */
-      items.sort(byNewest);
-
-      init();
-    })
-    .catch(err => {
-      console.error('Articles failed to load:', err);
-      /* The grid ships with a static copy of the tiles baked in at build time,
-         so a failed fetch is not fatal: the links still work. Only show the
-         error if there is genuinely nothing on screen. */
-      if (!grid.querySelector('.card')) {
-        grid.innerHTML = '<p class="gallery-hint grid-span-all">Articles could not be loaded. Please refresh.</p>';
-      }
-    });
 })();
 </script>
 

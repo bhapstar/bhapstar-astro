@@ -1607,7 +1607,10 @@
       "Long-form write-ups. Shown on articles.html.",
       "generate-article-pages.py builds one articles/<slug>.html per",
       "entry, pairing it with the prose in",
-      "content/articles/<slug>.source.html. \"file\" is the hero image."
+      "content/articles/<slug>.source.html. \"file\" is the hero image.",
+      "\"night\" places the article on the A Night Out timeline on",
+      "articles.html: before, setup, first-dark, deep or next-day.",
+      "Within a slot, articles follow stageOrder, then newest first."
     ],
     "_bar_end": "=================================================================="
   },
@@ -1657,6 +1660,7 @@
     ],
     "stage": "gear",
     "stageOrder": 1,
+    "night": "setup",
     "paths": [
       "rig"
     ],
@@ -1716,6 +1720,7 @@
     },
     "stage": "capture",
     "stageOrder": 1,
+    "night": "first-dark",
     "paths": [
       "phone"
     ],
@@ -1775,6 +1780,7 @@
     },
     "stage": "capture",
     "stageOrder": 2,
+    "night": "first-dark",
     "paths": [
       "camera"
     ],
@@ -1816,6 +1822,7 @@
     },
     "stage": "capture",
     "stageOrder": 7,
+    "night": "deep",
     "paths": [
       "phone",
       "camera"
@@ -1853,6 +1860,7 @@
     ],
     "stage": "plan",
     "stageOrder": 3,
+    "night": "before",
     "paths": [
       "phone",
       "camera",
@@ -1907,6 +1915,7 @@
     ],
     "stage": "process",
     "stageOrder": 2,
+    "night": "next-day",
     "paths": [
       "camera",
       "smartscope",
@@ -1965,6 +1974,7 @@
     },
     "stage": "capture",
     "stageOrder": 4,
+    "night": "setup",
     "paths": [
       "rig"
     ],
@@ -2016,6 +2026,7 @@
     ],
     "stage": "plan",
     "stageOrder": 2,
+    "night": "before",
     "paths": [
       "phone",
       "camera",
@@ -2070,6 +2081,7 @@
     ],
     "stage": "capture",
     "stageOrder": 3,
+    "night": "setup",
     "paths": [
       "smartscope"
     ],
@@ -2126,6 +2138,7 @@
     },
     "stage": "process",
     "stageOrder": 1,
+    "night": "next-day",
     "paths": [
       "camera",
       "rig"
@@ -2178,6 +2191,7 @@
     ],
     "stage": "plan",
     "stageOrder": 1,
+    "night": "before",
     "paths": [
       "phone",
       "camera",
@@ -2205,6 +2219,7 @@
     "date": "19-08-2026",
     "stage": "capture",
     "stageOrder": 6,
+    "night": "deep",
     "paths": [
       "camera",
       "smartscope",
@@ -2253,6 +2268,7 @@
     },
     "stage": "capture",
     "stageOrder": 0,
+    "night": "first-dark",
     "paths": [
       "phone",
       "camera",
@@ -2287,6 +2303,7 @@
     ],
     "stage": "capture",
     "stageOrder": 5,
+    "night": "deep",
     "paths": [
       "rig"
     ],
