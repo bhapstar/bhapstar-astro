@@ -142,6 +142,69 @@
         <figcaption class="share-slide-cap">Star trails time-lapse video night sky astrophotography 1</figcaption>
       </figure>
       <p class="share-date">Stills from the time-lapse videos - watch them in the gallery viewer below.</p>
+      <script>
+        (function(){
+          var list = [{"s": "heart-nebula-ic1805", "t": "The Heart Nebula (IC 1805)", "i": "images/thumbs/heart-nebula-ic1805.webp", "x": 1}, {"s": "milky-way-and-stardust", "t": "Stardust with a Due Date", "i": "images/thumbs/milky-way-and-stardust.webp", "x": 1}, {"s": "elephant-trunk-nebula-ic1396a", "t": "The Elephant's Trunk Nebula (IC 1396A)", "i": "images/thumbs/elephant-trunk-nebula-ic1396a.webp", "x": 1}, {"s": "eastern-veil-nebula-ngc6992", "t": "Eastern Veil Nebula (NGC 6992)", "i": "images/thumbs/eastern_veil_nebula_ngc6992.webp", "x": 1}, {"s": "fish-head-nebula-ic1795", "t": "The Fish Head Nebula (IC 1795)", "i": "images/thumbs/fish-head-nebula-ic1795.webp", "x": 1}, {"s": "bubble-nebula-ngc7635", "t": "The Bubble Nebula (NGC 7635)", "i": "images/thumbs/bubble-nebula-ngc7635.webp", "x": 1}, {"s": "pacman-nebula-ngc281", "t": "The Pacman Nebula (NGC 281)", "i": "images/thumbs/pacman-nebula-ngc281.webp", "x": 1}, {"s": "the-sun", "t": "The Sun", "i": "images/thumbs/the_sun.webp"}, {"s": "the-milky-way", "t": "The Milky Way", "i": "images/thumbs/the_milky_way.webp"}, {"s": "rosette-nebula-ngc2244", "t": "The Rosette Nebula (NGC 2244)", "i": "images/thumbs/rosette-nebula-ngc2244.webp", "x": 1}, {"s": "eagle-nebula-m16", "t": "The Eagle Nebula (M16)", "i": "images/thumbs/eagle-nebula-m16-2.webp", "x": 1}, {"s": "jellyfish-nebula-ic443", "t": "The Jellyfish Nebula (IC 443)", "i": "images/thumbs/jellyfish-nebula-ic443.webp", "x": 1}, {"s": "lobster-nebula-ngc6357", "t": "The Lobster Nebula (NGC 6357)", "i": "images/thumbs/lobster-nebula-ngc6357.webp"}, {"s": "cats-paw-nebula-ngc6334", "t": "The Cat's Paw Nebula (NGC 6334)", "i": "images/thumbs/cats_paw_nebula_ngc6334.webp"}, {"s": "christmas-tree-nebula-ngc2264", "t": "The Christmas Tree Nebula (NGC 2264)", "i": "images/thumbs/christmas-tree-nebula-ngc2264.webp"}, {"s": "pleiades-m45", "t": "The Pleiades (M45)", "i": "images/thumbs/pleiades-m45.webp", "x": 1}, {"s": "orion-nebula-m42", "t": "The Orion Nebula (M42)", "i": "images/thumbs/orion-nebula-m42.webp"}, {"s": "flame-horsehead-nebulae", "t": "The Flame (NGC 2024) and Horsehead (B33) Nebulae", "i": "images/thumbs/flame-horsehead-nebulae.webp", "x": 1}, {"s": "andromeda-galaxy-m31", "t": "The Andromeda Galaxy (M31)", "i": "images/thumbs/andromeda-galaxy-m31.webp"}, {"s": "monkey-head-nebula-ngc2174", "t": "The Monkey Head Nebula (NGC 2174)", "i": "images/thumbs/monkey-head-nebula-ngc2174.webp"}, {"s": "needle-galaxy-ngc4565", "t": "The Needle Galaxy (NGC 4565)", "i": "images/thumbs/needle-galaxy-ngc4565.webp"}, {"s": "the-moon", "t": "The Moon", "i": "images/thumbs/the-moon-1.webp"}, {"s": "bodes-cigar-galaxies-m81-m82", "t": "The Bode's (M81) and Cigar (M82) Galaxies", "i": "images/thumbs/bodes-cigar-galaxies-m81-m82-2.webp"}, {"s": "pinwheel-galaxy-m101", "t": "The Pinwheel Galaxy (M101)", "i": "images/thumbs/pinwheel-galaxy-m101.webp"}, {"s": "leo-triplet-m65-m66-ngc3628", "t": "The Leo Triplet (M65, M66 & NGC 3628)", "i": "images/thumbs/leo-triplet-m65-m66-ngc3628.webp"}, {"s": "thors-helmet-ngc2359", "t": "Thor’s Helmet (NGC 2359)", "i": "images/thumbs/thors-helmet-ngc2359.webp"}, {"s": "little-beehive-cluster-m41", "t": "The Little Beehive Cluster (M41)", "i": "images/thumbs/little-beehive-cluster-m41.webp"}, {"s": "whirlpool-galaxy-m51", "t": "The Whirlpool Galaxy (M51)", "i": "images/thumbs/whirlpool-galaxy-m51.webp", "x": 1}, {"s": "triangulum-galaxy-m33", "t": "The Triangulum Galaxy (M33)", "i": "images/thumbs/triangulum-galaxy-m33.webp"}, {"s": "milky-way-and-me", "t": "The Milky Way and Me", "i": "images/thumbs/milky-way-and-me-1.webp"}, {"s": "geminids-meteor-shower", "t": "The Geminids Meteor Shower", "i": "images/thumbs/geminids-meteor-shower.webp"}, {"s": "star-trails-stills", "t": "Star Trails (Stills)", "i": "images/thumbs/star-trails-2.webp"}, {"s": "star-trails-videos", "t": "Star Trails (Videos)", "i": "images/thumbs/star-trails-1.webp"}, {"s": "comets", "t": "Comets", "i": "images/thumbs/comets-1.webp"}];
+          var here = "star-trails-videos", dir = '/share/';
+          var KEY = 'bhapstar:galleryOrder', saved = null;
+          try { saved = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) {}
+          if (!Array.isArray(saved) || !saved.length) {
+            var mixed = [], rest = [];
+            list.forEach(function(e){ (e.x ? mixed : rest).push(e.s); });
+            for (var i = mixed.length - 1; i > 0; i--) {
+              var j = Math.floor(Math.random() * (i + 1));
+              var tmp = mixed[i]; mixed[i] = mixed[j]; mixed[j] = tmp;
+            }
+            saved = mixed.concat(rest);
+            try { sessionStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+          }
+          var rank = Object.create(null);
+          saved.forEach(function(s, i){ if (s && !(s in rank)) rank[s] = i; });
+          var order = list.map(function(e, k){
+            return { e: e, k: k, r: (e.s in rank) ? rank[e.s] : saved.length + k };
+          }).sort(function(p, q){ return p.r - q.r || p.k - q.k; })
+            .map(function(x){ return x.e; });
+          window.bhapGalleryRank = Object.create(null);
+          var at = -1;
+          order.forEach(function(e, n){
+            window.bhapGalleryRank[e.s] = n;
+            if (e.s === here) at = n;
+          });
+          if (at < 0) return;
+          var prev = order[at - 1] || null, next = order[at + 1] || null;
+          function esc(s){
+            return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+              .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+          }
+          function label(d){ return d === 'prev' ? 'Previous' : 'Next'; }
+          function navLink(e, d){
+            if (!e) return '';
+            var mark = '<span class="gn-arrow" aria-hidden="true">'
+                     + (d === 'prev' ? '&#8592;' : '&#8594;') + '</span>';
+            var text = '<span class="gn-text"><span class="gn-label">' + label(d)
+                     + '</span><span class="gn-title">' + esc(e.t) + '</span></span>';
+            return '<a class="gear-nav-link gn-' + d + '" href="' + dir + esc(e.s) + '.html"'
+              + ' rel="' + d + '" aria-label="' + label(d) + ' item: ' + esc(e.t) + '">'
+              + (d === 'prev' ? mark + text : text + mark) + '</a>';
+          }
+          function peek(e, d){
+            if (!e || !e.i) return '';
+            return '<a class="share-peek share-peek-' + d + '" href="' + dir + esc(e.s) + '.html"'
+              + ' aria-label="' + label(d) + ' item: ' + esc(e.t) + '" title="' + esc(e.t) + '">'
+              + '<img src="/' + esc(e.i) + '" alt="" loading="lazy" decoding="async" draggable="false">'
+              + '<span class="share-peek-arrow" aria-hidden="true">'
+              + (d === 'prev' ? '&#8249;' : '&#8250;') + '</span></a>';
+          }
+          var nav = document.querySelector('.gear-nav');
+          if (nav) nav.innerHTML = navLink(prev, 'prev') + navLink(next, 'next');
+          var box = document.querySelector('.share-slides');
+          if (box) {
+            var old = box.querySelectorAll('.share-peek');
+            for (var m = 0; m < old.length; m++) old[m].parentNode.removeChild(old[m]);
+            box.insertAdjacentHTML('beforeend', peek(prev, 'prev') + peek(next, 'next'));
+          }
+        })();
+      </script>
 
       <div class="share-body">
         <p>A time-lapse is a video made from a long run of photos, taken one after another over minutes or hours and played back at normal video speed. Movement far too slow to notice by eye, like the stars crossing the sky, becomes something you can watch happen.</p>
@@ -197,13 +260,13 @@
       </script>
       <script>
         (function(){
-          var prev = "/share/star-trails-stills.html", next = "/share/comets.html";
           document.addEventListener('keydown', function(e){
             if (e.metaKey || e.ctrlKey || e.altKey) return;
             var tag = (e.target.tagName || '').toLowerCase();
             if (tag === 'input' || tag === 'textarea' || e.target.isContentEditable) return;
-            if (e.key === 'ArrowLeft'  && prev) location.href = prev;
-            if (e.key === 'ArrowRight' && next) location.href = next;
+            var d = e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '';
+            var link = d && document.querySelector('.gear-nav .gn-' + d);
+            if (link) location.href = link.href;
           });
         })();
       </script>

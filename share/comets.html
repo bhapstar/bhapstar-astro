@@ -148,6 +148,69 @@
         </div>
         <figcaption class="share-slide-cap">Comet astrophotography night sky 1</figcaption>
       </figure>
+      <script>
+        (function(){
+          var list = [{"s": "heart-nebula-ic1805", "t": "The Heart Nebula (IC 1805)", "i": "images/thumbs/heart-nebula-ic1805.webp", "x": 1}, {"s": "milky-way-and-stardust", "t": "Stardust with a Due Date", "i": "images/thumbs/milky-way-and-stardust.webp", "x": 1}, {"s": "elephant-trunk-nebula-ic1396a", "t": "The Elephant's Trunk Nebula (IC 1396A)", "i": "images/thumbs/elephant-trunk-nebula-ic1396a.webp", "x": 1}, {"s": "eastern-veil-nebula-ngc6992", "t": "Eastern Veil Nebula (NGC 6992)", "i": "images/thumbs/eastern_veil_nebula_ngc6992.webp", "x": 1}, {"s": "fish-head-nebula-ic1795", "t": "The Fish Head Nebula (IC 1795)", "i": "images/thumbs/fish-head-nebula-ic1795.webp", "x": 1}, {"s": "bubble-nebula-ngc7635", "t": "The Bubble Nebula (NGC 7635)", "i": "images/thumbs/bubble-nebula-ngc7635.webp", "x": 1}, {"s": "pacman-nebula-ngc281", "t": "The Pacman Nebula (NGC 281)", "i": "images/thumbs/pacman-nebula-ngc281.webp", "x": 1}, {"s": "the-sun", "t": "The Sun", "i": "images/thumbs/the_sun.webp"}, {"s": "the-milky-way", "t": "The Milky Way", "i": "images/thumbs/the_milky_way.webp"}, {"s": "rosette-nebula-ngc2244", "t": "The Rosette Nebula (NGC 2244)", "i": "images/thumbs/rosette-nebula-ngc2244.webp", "x": 1}, {"s": "eagle-nebula-m16", "t": "The Eagle Nebula (M16)", "i": "images/thumbs/eagle-nebula-m16-2.webp", "x": 1}, {"s": "jellyfish-nebula-ic443", "t": "The Jellyfish Nebula (IC 443)", "i": "images/thumbs/jellyfish-nebula-ic443.webp", "x": 1}, {"s": "lobster-nebula-ngc6357", "t": "The Lobster Nebula (NGC 6357)", "i": "images/thumbs/lobster-nebula-ngc6357.webp"}, {"s": "cats-paw-nebula-ngc6334", "t": "The Cat's Paw Nebula (NGC 6334)", "i": "images/thumbs/cats_paw_nebula_ngc6334.webp"}, {"s": "christmas-tree-nebula-ngc2264", "t": "The Christmas Tree Nebula (NGC 2264)", "i": "images/thumbs/christmas-tree-nebula-ngc2264.webp"}, {"s": "pleiades-m45", "t": "The Pleiades (M45)", "i": "images/thumbs/pleiades-m45.webp", "x": 1}, {"s": "orion-nebula-m42", "t": "The Orion Nebula (M42)", "i": "images/thumbs/orion-nebula-m42.webp"}, {"s": "flame-horsehead-nebulae", "t": "The Flame (NGC 2024) and Horsehead (B33) Nebulae", "i": "images/thumbs/flame-horsehead-nebulae.webp", "x": 1}, {"s": "andromeda-galaxy-m31", "t": "The Andromeda Galaxy (M31)", "i": "images/thumbs/andromeda-galaxy-m31.webp"}, {"s": "monkey-head-nebula-ngc2174", "t": "The Monkey Head Nebula (NGC 2174)", "i": "images/thumbs/monkey-head-nebula-ngc2174.webp"}, {"s": "needle-galaxy-ngc4565", "t": "The Needle Galaxy (NGC 4565)", "i": "images/thumbs/needle-galaxy-ngc4565.webp"}, {"s": "the-moon", "t": "The Moon", "i": "images/thumbs/the-moon-1.webp"}, {"s": "bodes-cigar-galaxies-m81-m82", "t": "The Bode's (M81) and Cigar (M82) Galaxies", "i": "images/thumbs/bodes-cigar-galaxies-m81-m82-2.webp"}, {"s": "pinwheel-galaxy-m101", "t": "The Pinwheel Galaxy (M101)", "i": "images/thumbs/pinwheel-galaxy-m101.webp"}, {"s": "leo-triplet-m65-m66-ngc3628", "t": "The Leo Triplet (M65, M66 & NGC 3628)", "i": "images/thumbs/leo-triplet-m65-m66-ngc3628.webp"}, {"s": "thors-helmet-ngc2359", "t": "Thor’s Helmet (NGC 2359)", "i": "images/thumbs/thors-helmet-ngc2359.webp"}, {"s": "little-beehive-cluster-m41", "t": "The Little Beehive Cluster (M41)", "i": "images/thumbs/little-beehive-cluster-m41.webp"}, {"s": "whirlpool-galaxy-m51", "t": "The Whirlpool Galaxy (M51)", "i": "images/thumbs/whirlpool-galaxy-m51.webp", "x": 1}, {"s": "triangulum-galaxy-m33", "t": "The Triangulum Galaxy (M33)", "i": "images/thumbs/triangulum-galaxy-m33.webp"}, {"s": "milky-way-and-me", "t": "The Milky Way and Me", "i": "images/thumbs/milky-way-and-me-1.webp"}, {"s": "geminids-meteor-shower", "t": "The Geminids Meteor Shower", "i": "images/thumbs/geminids-meteor-shower.webp"}, {"s": "star-trails-stills", "t": "Star Trails (Stills)", "i": "images/thumbs/star-trails-2.webp"}, {"s": "star-trails-videos", "t": "Star Trails (Videos)", "i": "images/thumbs/star-trails-1.webp"}, {"s": "comets", "t": "Comets", "i": "images/thumbs/comets-1.webp"}];
+          var here = "comets", dir = '/share/';
+          var KEY = 'bhapstar:galleryOrder', saved = null;
+          try { saved = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) {}
+          if (!Array.isArray(saved) || !saved.length) {
+            var mixed = [], rest = [];
+            list.forEach(function(e){ (e.x ? mixed : rest).push(e.s); });
+            for (var i = mixed.length - 1; i > 0; i--) {
+              var j = Math.floor(Math.random() * (i + 1));
+              var tmp = mixed[i]; mixed[i] = mixed[j]; mixed[j] = tmp;
+            }
+            saved = mixed.concat(rest);
+            try { sessionStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+          }
+          var rank = Object.create(null);
+          saved.forEach(function(s, i){ if (s && !(s in rank)) rank[s] = i; });
+          var order = list.map(function(e, k){
+            return { e: e, k: k, r: (e.s in rank) ? rank[e.s] : saved.length + k };
+          }).sort(function(p, q){ return p.r - q.r || p.k - q.k; })
+            .map(function(x){ return x.e; });
+          window.bhapGalleryRank = Object.create(null);
+          var at = -1;
+          order.forEach(function(e, n){
+            window.bhapGalleryRank[e.s] = n;
+            if (e.s === here) at = n;
+          });
+          if (at < 0) return;
+          var prev = order[at - 1] || null, next = order[at + 1] || null;
+          function esc(s){
+            return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+              .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+          }
+          function label(d){ return d === 'prev' ? 'Previous' : 'Next'; }
+          function navLink(e, d){
+            if (!e) return '';
+            var mark = '<span class="gn-arrow" aria-hidden="true">'
+                     + (d === 'prev' ? '&#8592;' : '&#8594;') + '</span>';
+            var text = '<span class="gn-text"><span class="gn-label">' + label(d)
+                     + '</span><span class="gn-title">' + esc(e.t) + '</span></span>';
+            return '<a class="gear-nav-link gn-' + d + '" href="' + dir + esc(e.s) + '.html"'
+              + ' rel="' + d + '" aria-label="' + label(d) + ' item: ' + esc(e.t) + '">'
+              + (d === 'prev' ? mark + text : text + mark) + '</a>';
+          }
+          function peek(e, d){
+            if (!e || !e.i) return '';
+            return '<a class="share-peek share-peek-' + d + '" href="' + dir + esc(e.s) + '.html"'
+              + ' aria-label="' + label(d) + ' item: ' + esc(e.t) + '" title="' + esc(e.t) + '">'
+              + '<img src="/' + esc(e.i) + '" alt="" loading="lazy" decoding="async" draggable="false">'
+              + '<span class="share-peek-arrow" aria-hidden="true">'
+              + (d === 'prev' ? '&#8249;' : '&#8250;') + '</span></a>';
+          }
+          var nav = document.querySelector('.gear-nav');
+          if (nav) nav.innerHTML = navLink(prev, 'prev') + navLink(next, 'next');
+          var box = document.querySelector('.share-slides');
+          if (box) {
+            var old = box.querySelectorAll('.share-peek');
+            for (var m = 0; m < old.length; m++) old[m].parentNode.removeChild(old[m]);
+            box.insertAdjacentHTML('beforeend', peek(prev, 'prev') + peek(next, 'next'));
+          }
+        })();
+      </script>
 
       <div class="share-body">
         <p>Comets are ancient bodies, remnants from the formation of the Solar System, kept frozen far out beyond Neptune. When their orbits bring them toward the inner Solar System, the Sun's heat starts turning their ice straight into gas. That gas, and the dust it carries, forms the glowing cloud around the head, called the coma, and the tail that makes comets visible from Earth.</p>
@@ -204,13 +267,13 @@
       </script>
       <script>
         (function(){
-          var prev = "/share/star-trails-videos.html", next = null;
           document.addEventListener('keydown', function(e){
             if (e.metaKey || e.ctrlKey || e.altKey) return;
             var tag = (e.target.tagName || '').toLowerCase();
             if (tag === 'input' || tag === 'textarea' || e.target.isContentEditable) return;
-            if (e.key === 'ArrowLeft'  && prev) location.href = prev;
-            if (e.key === 'ArrowRight' && next) location.href = next;
+            var d = e.key === 'ArrowLeft' ? 'prev' : e.key === 'ArrowRight' ? 'next' : '';
+            var link = d && document.querySelector('.gear-nav .gn-' + d);
+            if (link) location.href = link.href;
           });
         })();
       </script>
@@ -230,6 +293,20 @@
   <script>
     (function(){
       var media = [{"src": "/images/heart-nebula-ic1805.webp", "alt": "Heart Nebula IC 1805 emission nebula in Cassiopeia, processed from DWARFLAB Draco test data", "page": "/share/heart-nebula-ic1805.html", "share": "https://bhapstar.com/share/heart-nebula-ic1805.html"}, {"src": "/images/milky-way-and-stardust.webp", "alt": "Pregnant woman in silhouette looking up at the Milky Way core above desert sand at night", "page": "/share/milky-way-and-stardust.html", "share": "https://bhapstar.com/share/milky-way-and-stardust.html"}, {"src": "/images/elephant-trunk-nebula-ic1396a.webp", "alt": "Elephant's Trunk Nebula IC 1396A, a dark dust column with a bright rim inside the IC 1396 emission nebula in Cepheus, processed from dual-band data", "page": "/share/elephant-trunk-nebula-ic1396a.html", "share": "https://bhapstar.com/share/elephant-trunk-nebula-ic1396a.html"}, {"src": "/images/eastern_veil_nebula_ngc6992.webp", "alt": "Eastern Veil Nebula NGC 6992 supernova remnant in Cygnus, narrowband astrophotography", "page": "/share/eastern-veil-nebula-ngc6992.html", "share": "https://bhapstar.com/share/eastern-veil-nebula-ngc6992.html"}, {"src": "/images/fish-head-nebula-ic1795.webp", "alt": "Fish Head Nebula IC 1795 in Cassiopeia, orange and blue glowing gas with dark lanes of dust, processed from SHO narrowband data", "page": "/share/fish-head-nebula-ic1795.html", "share": "https://bhapstar.com/share/fish-head-nebula-ic1795.html"}, {"src": "/images/bubble-nebula-ngc7635.webp", "alt": "Bubble Nebula NGC 7635 in Cassiopeia, a round shell of glowing gas around a bright star inside a larger orange cloud, processed from dual-band data", "page": "/share/bubble-nebula-ngc7635.html", "share": "https://bhapstar.com/share/bubble-nebula-ngc7635.html"}, {"src": "/images/pacman-nebula-ngc281.webp", "alt": "Pacman Nebula NGC 281 in Cassiopeia, gold and blue glowing gas with a dark lane of dust and small dark globules, processed from SHO narrowband data", "page": "/share/pacman-nebula-ngc281.html", "share": "https://bhapstar.com/share/pacman-nebula-ngc281.html"}, {"src": "/images/the_sun.webp", "alt": "The Sun photographed through a solar filter, an orange disc with small dark sunspots and a darker edge", "page": "/share/the-sun.html", "share": "https://bhapstar.com/share/the-sun.html"}, {"src": "/images/the_milky_way.webp", "alt": "Milky Way galactic core wide-field astrophotography with dark dust lanes", "page": "/share/the-milky-way.html", "share": "https://bhapstar.com/share/the-milky-way.html"}, {"src": "/images/rosette-nebula-ngc2244.webp", "alt": "Rosette Nebula NGC 2244 astrophotography", "page": "/share/rosette-nebula-ngc2244.html", "share": "https://bhapstar.com/share/rosette-nebula-ngc2244.html"}, {"src": "/images/eagle-nebula-m16-2.webp", "alt": "Eagle Nebula M16 Pillars of Creation astrophotography", "page": "/share/eagle-nebula-m16.html", "share": "https://bhapstar.com/share/eagle-nebula-m16.html"}, {"src": "/images/eagle-nebula-m16-1.webp", "alt": "An earlier attempt at the Eagle Nebula M16, showing less detail in the pillars and the surrounding dust", "page": "/share/eagle-nebula-m16.html", "share": "https://bhapstar.com/share/eagle-nebula-m16.html"}, {"src": "/images/jellyfish-nebula-ic443.webp", "alt": "Jellyfish Nebula IC 443 supernova remnant astrophotography", "page": "/share/jellyfish-nebula-ic443.html", "share": "https://bhapstar.com/share/jellyfish-nebula-ic443.html"}, {"src": "/images/lobster-nebula-ngc6357.webp", "alt": "Lobster Nebula NGC 6357 astrophotography", "page": "/share/lobster-nebula-ngc6357.html", "share": "https://bhapstar.com/share/lobster-nebula-ngc6357.html"}, {"src": "/images/cats_paw_nebula_ngc6334.webp", "alt": "Cat's Paw Nebula NGC 6334 astrophotography", "page": "/share/cats-paw-nebula-ngc6334.html", "share": "https://bhapstar.com/share/cats-paw-nebula-ngc6334.html"}, {"src": "/images/christmas-tree-nebula-ngc2264.webp", "alt": "Christmas Tree Nebula NGC 2264 Cone Nebula astrophotography", "page": "/share/christmas-tree-nebula-ngc2264.html", "share": "https://bhapstar.com/share/christmas-tree-nebula-ngc2264.html"}, {"src": "/images/pleiades-m45.webp", "alt": "Pleiades M45 open star cluster reflection nebula astrophotography", "page": "/share/pleiades-m45.html", "share": "https://bhapstar.com/share/pleiades-m45.html"}, {"src": "/images/orion-nebula-m42.webp", "alt": "Orion Nebula M42 star forming region astrophotography", "page": "/share/orion-nebula-m42.html", "share": "https://bhapstar.com/share/orion-nebula-m42.html"}, {"src": "/images/flame-horsehead-nebulae.webp", "alt": "Flame Nebula NGC 2024 and Horsehead Nebula B33 Orion astrophotography", "page": "/share/flame-horsehead-nebulae.html", "share": "https://bhapstar.com/share/flame-horsehead-nebulae.html"}, {"src": "/images/flame-horsehead-nebulae2.webp", "alt": "A second, wider view of the Flame and Horsehead Nebulae, processed from HyperStar data in The Wizard's Library", "page": "/share/flame-horsehead-nebulae.html", "share": "https://bhapstar.com/share/flame-horsehead-nebulae.html"}, {"src": "/images/andromeda-galaxy-m31.webp", "alt": "Andromeda Galaxy M31 spiral galaxy astrophotography", "page": "/share/andromeda-galaxy-m31.html", "share": "https://bhapstar.com/share/andromeda-galaxy-m31.html"}, {"src": "/images/monkey-head-nebula-ngc2174.webp", "alt": "Monkey Head Nebula NGC 2174 emission nebula astrophotography", "page": "/share/monkey-head-nebula-ngc2174.html", "share": "https://bhapstar.com/share/monkey-head-nebula-ngc2174.html"}, {"src": "/images/needle-galaxy-ngc4565.webp", "alt": "Needle Galaxy NGC 4565 edge-on spiral galaxy astrophotography", "page": "/share/needle-galaxy-ngc4565.html", "share": "https://bhapstar.com/share/needle-galaxy-ngc4565.html"}, {"src": "/images/the-moon-1.webp", "alt": "Moon surface craters astrophotography 1", "page": "/share/the-moon.html", "share": "https://bhapstar.com/share/the-moon.html"}, {"src": "/images/the-moon-2.webp", "alt": "Moon surface craters astrophotography 2", "page": "/share/the-moon.html", "share": "https://bhapstar.com/share/the-moon.html"}, {"src": "/images/the-moon-3.webp", "alt": "Moon surface craters astrophotography 3", "page": "/share/the-moon.html", "share": "https://bhapstar.com/share/the-moon.html"}, {"src": "/images/bodes-cigar-galaxies-m81-m82-2.webp", "alt": "Bode's Galaxy M81 and Cigar Galaxy M82 astrophotography second render", "page": "/share/bodes-cigar-galaxies-m81-m82.html", "share": "https://bhapstar.com/share/bodes-cigar-galaxies-m81-m82.html"}, {"src": "/images/bodes-cigar-galaxies-m81-m82-1.webp", "alt": "Bode's Galaxy M81 and Cigar Galaxy M82 astrophotography", "page": "/share/bodes-cigar-galaxies-m81-m82.html", "share": "https://bhapstar.com/share/bodes-cigar-galaxies-m81-m82.html"}, {"src": "/images/pinwheel-galaxy-m101.webp", "alt": "Pinwheel Galaxy M101 face-on spiral galaxy astrophotography", "page": "/share/pinwheel-galaxy-m101.html", "share": "https://bhapstar.com/share/pinwheel-galaxy-m101.html"}, {"src": "/images/leo-triplet-m65-m66-ngc3628.webp", "alt": "Leo Triplet M65 M66 NGC 3628 spiral galaxies astrophotography", "page": "/share/leo-triplet-m65-m66-ngc3628.html", "share": "https://bhapstar.com/share/leo-triplet-m65-m66-ngc3628.html"}, {"src": "/images/thors-helmet-ngc2359.webp", "alt": "Thor's Helmet Nebula NGC 2359 Wolf-Rayet emission nebula astrophotography", "page": "/share/thors-helmet-ngc2359.html", "share": "https://bhapstar.com/share/thors-helmet-ngc2359.html"}, {"src": "/images/little-beehive-cluster-m41.webp", "alt": "Little Beehive Cluster M41 open star cluster Canis Major astrophotography", "page": "/share/little-beehive-cluster-m41.html", "share": "https://bhapstar.com/share/little-beehive-cluster-m41.html"}, {"src": "/images/whirlpool-galaxy-m51.webp", "alt": "Whirlpool Galaxy M51 in Canes Venatici, a face-on spiral galaxy with blue arms and its small yellow companion galaxy NGC 5195", "page": "/share/whirlpool-galaxy-m51.html", "share": "https://bhapstar.com/share/whirlpool-galaxy-m51.html"}, {"src": "/images/triangulum-galaxy-m33.webp", "alt": "Triangulum Galaxy M33 Local Group spiral galaxy astrophotography", "page": "/share/triangulum-galaxy-m33.html", "share": "https://bhapstar.com/share/triangulum-galaxy-m33.html"}, {"src": "/images/milky-way-and-me-1.webp", "alt": "Milky Way galaxy arc night sky astrophotography with silhouette 1", "page": "/share/milky-way-and-me.html", "share": "https://bhapstar.com/share/milky-way-and-me.html"}, {"src": "/images/milky-way-and-me-2.webp", "alt": "Milky Way galaxy arc night sky astrophotography with silhouette 2", "page": "/share/milky-way-and-me.html", "share": "https://bhapstar.com/share/milky-way-and-me.html"}, {"src": "/images/milky-way-and-me-3.webp", "alt": "Milky Way galaxy arc night sky astrophotography with silhouette 3", "page": "/share/milky-way-and-me.html", "share": "https://bhapstar.com/share/milky-way-and-me.html"}, {"src": "/images/milky-way-and-me-4.webp", "alt": "Milky Way galaxy arc night sky astrophotography with silhouette 4", "page": "/share/milky-way-and-me.html", "share": "https://bhapstar.com/share/milky-way-and-me.html"}, {"src": "/images/geminids-meteor-shower.webp", "alt": "Geminids meteor shower composite astrophotography", "page": "/share/geminids-meteor-shower.html", "share": "https://bhapstar.com/share/geminids-meteor-shower.html"}, {"src": "/images/geminids-meteor-shower-labelled.webp", "alt": "Geminids meteor shower composite labelled radiant point astrophotography", "page": "/share/geminids-meteor-shower.html", "share": "https://bhapstar.com/share/geminids-meteor-shower.html"}, {"src": "/images/star-trails-2.webp", "alt": "Star trails long exposure night sky astrophotography 2", "page": "/share/star-trails-stills.html", "share": "https://bhapstar.com/share/star-trails-stills.html"}, {"src": "/images/star-trails-1.webp", "alt": "Star trails long exposure night sky astrophotography 1", "page": "/share/star-trails-stills.html", "share": "https://bhapstar.com/share/star-trails-stills.html"}, {"src": "/images/star-trails-3.webp", "alt": "Star trails long exposure night sky astrophotography 3", "page": "/share/star-trails-stills.html", "share": "https://bhapstar.com/share/star-trails-stills.html"}, {"src": "/images/star-trails-4.webp", "alt": "Star trails long exposure night sky astrophotography 4", "page": "/share/star-trails-stills.html", "share": "https://bhapstar.com/share/star-trails-stills.html"}, {"src": "/images/comets-1.webp", "alt": "Comet astrophotography night sky 1", "page": "/share/comets.html", "share": "https://bhapstar.com/share/comets.html"}, {"src": "/images/comets-2.webp", "alt": "Comet astrophotography night sky 2", "page": "/share/comets.html", "share": "https://bhapstar.com/share/comets.html"}, {"src": "/images/comets-3.webp", "alt": "Comet astrophotography night sky 3", "page": "/share/comets.html", "share": "https://bhapstar.com/share/comets.html"}];
+      /* Cycle in the gallery order for this visit (see the script after
+         the figures). data-idx still counts in site-data.json order, so
+         moved[] maps it to the photo's place in the new order. */
+      var moved = [];
+      (function(){
+        var rank = window.bhapGalleryRank;
+        var tagged = media.map(function(m, k){
+          var s = String(m.page || '').replace(/^.*\/|\.html$/g, '');
+          return { m: m, k: k, r: (rank && s in rank) ? rank[s] : 1e6 };
+        });
+        tagged.sort(function(p, q){ return p.r - q.r || p.k - q.k; });
+        media = tagged.map(function(x){ return x.m; });
+        tagged.forEach(function(x, n){ moved[x.k] = n; });
+      })();
       var box = document.getElementById('shareLightbox');
       if (!box || !media.length) return;
       var img   = box.querySelector('.slb-img');
@@ -282,7 +359,8 @@
         opens[k].addEventListener('click', function(e){
           if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
           e.preventDefault();
-          open(parseInt(this.getAttribute('data-idx'), 10) || 0);
+          var n = parseInt(this.getAttribute('data-idx'), 10) || 0;
+          open(moved[n] != null ? moved[n] : n);
         });
       }
       function goToCurrent(){
