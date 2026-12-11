@@ -1815,7 +1815,7 @@
       "note": "The eight showers worth planning around with their dates and rates, the radiant diagram, and what to set on a phone or a camera. One side of A4."
     },
     "stage": "capture",
-    "stageOrder": 6,
+    "stageOrder": 7,
     "paths": [
       "phone",
       "camera"
@@ -2204,7 +2204,7 @@
     "slug": "imaging-from-a-city-balcony",
     "date": "19-08-2026",
     "stage": "capture",
-    "stageOrder": 5,
+    "stageOrder": 6,
     "paths": [
       "camera",
       "smartscope",
@@ -2260,5 +2260,36 @@
       "rig"
     ],
     "seoTitle": "How to Photograph the Moon: Phone, Camera or Telescope"
+  },
+  {
+    "file": "images/gear/ZWO ASI585MC Air 3.webp",
+    "alt": "The front of the ZWO ASI585MC Air with the cap off, showing the larger imaging sensor window with the smaller guide sensor window beside it",
+    "title": "Autoguiding: How It Works, and the Guide Sensor Built Into the ASI585MC Air",
+    "desc": "Why a mount that follows the sky still drifts, how a guide camera spots a slip smaller than a pixel and corrects it, and how the ASI585MC Air does the whole job with a second sensor sitting right beside the first.",
+    "type": "capture",
+    "category": "Capture",
+    "tags": [
+      "guiding",
+      "asiair",
+      "main-rig",
+      "polar-alignment"
+    ],
+    "readTime": "10 min read",
+    "section": "article",
+    "slug": "autoguiding-astrophotography",
+    "date": "11-12-2026",
+    "buy": [
+      {
+        "retailer": "ZWO ASI585MC Air",
+        "url": "https://www.zwoastro.com/product/asi585air/?ref=sfbuvxv1",
+        "affiliate": true
+      }
+    ],
+    "stage": "capture",
+    "stageOrder": 5,
+    "paths": [
+      "rig"
+    ],
+    "seoTitle": "What Is Autoguiding? How Guiding Works in Astrophotography"
   }
 ]

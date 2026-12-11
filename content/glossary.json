@@ -675,7 +675,10 @@
         "guidescopes"
       ],
       "def": "The small telescope the guide camera looks through, riding alongside the main one.",
-      "link": "/articles/main-rig-tour.html"
+      "except": [
+        "autoguiding-astrophotography"
+      ],
+      "link": "/articles/autoguiding-astrophotography.html"
     },
     {
       "term": "guiding",
@@ -683,7 +686,10 @@
         "autoguiding"
       ],
       "def": "A second small camera watches one star and sends tiny corrections to the mount, keeping the target locked in place over long exposures.",
-      "link": "/articles/asiair-astrophotography-control.html"
+      "except": [
+        "autoguiding-astrophotography"
+      ],
+      "link": "/articles/autoguiding-astrophotography.html"
     },
     {
       "term": "Ha",
@@ -1216,7 +1222,10 @@
     {
       "term": "RMS",
       "def": "A single number, in arcseconds, for how far the stars wandered while the mount was guiding. The smaller it is, the rounder the stars.",
-      "link": "/articles/asiair-astrophotography-control.html"
+      "except": [
+        "autoguiding-astrophotography"
+      ],
+      "link": "/articles/autoguiding-astrophotography.html"
     },
     {
       "term": "seeing",
