@@ -10,12 +10,12 @@
 
 <div class="event-callout">
   <p class="ec-kicker">The short version</p>
-  <p class="ec-title">A second camera watches one star, and every time it slips by a fraction of a pixel the mount gets nudged back.</p>
+  <p class="ec-title">A guide sensor watches one star, and every time it slips by a fraction of a pixel the mount gets nudged back.</p>
   <p class="ec-body">No mount follows the sky perfectly. Guiding closes the gap by
   measuring a star every second or two and correcting the mount before the drift
-  shows in the picture. On the ASI585MC Air the guide camera is a second sensor
-  sitting right beside the main one, looking through the same telescope. There
-  is no guide scope to carry, focus or line up, and the guide sensor sees the sky
+  shows in the picture. The ASI585MC Air has no separate guide camera. Its guide
+  sensor sits right beside the main sensor, inside the same camera, looking
+  through the same telescope. There is no guide scope to carry, focus or line up, and the guide sensor sees the sky
   at almost the same scale as the picture it is protecting.</p>
 </div>
 
@@ -51,7 +51,7 @@ running.</p>
 
 <h2>How guiding works</h2>
 
-<p>The guide camera picks one star and takes short exposures of it, one after
+<p>The guider picks one star and takes short exposures of it, one after
 another, for the whole session. After each one the software works out where the
 centre of the star has landed. It does this by weighing the brightness of every
 pixel the star covers, which lets it measure a shift much smaller than a single
@@ -65,7 +65,7 @@ night.</p>
 
 <figure class="article-fig">
 <svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg" role="img"
-     aria-label="Diagram of the guiding loop. On the left, a star sits on a grid of guide camera pixels, slightly away from a crosshair marking where it should be, with an arrow pointing back to the crosshair. On the right, four steps run in a loop: take a short exposure of one to three seconds, find the centre of the star to a fraction of a pixel, measure how far and which way it has drifted, then nudge the mount with a brief pulse on right ascension or declination, before starting again.">
+     aria-label="Diagram of the guiding loop. On the left, a star sits on a grid of guide pixels, slightly away from a crosshair marking where it should be, with an arrow pointing back to the crosshair. On the right, four steps run in a loop: take a short exposure of one to three seconds, find the centre of the star to a fraction of a pixel, measure how far and which way it has drifted, then nudge the mount with a brief pulse on right ascension or declination, before starting again.">
   <text x="10" y="20" font-size="12.5" fill="var(--text)" font-weight="600">Every second or two, the same four steps</text>
 
   <!-- guide pixels -->
@@ -157,7 +157,7 @@ in between suits most nights.</p>
 
 <h2>Three ways to give the guider a view</h2>
 
-<p>The guide camera needs to see stars, and there are three ways to arrange
+<p>The guider needs to see stars, and there are three ways to arrange
 that.</p>
 
 <p><strong>A guide scope</strong> is a second, small telescope riding on top of
@@ -185,7 +185,7 @@ There is no second tube, no prism and no extra camera to cable up.</p>
 <figure class="article-fig">
 <svg viewBox="0 0 700 420" xmlns="http://www.w3.org/2000/svg" role="img"
      aria-label="Three side-view diagrams of a telescope with its main camera at the back. In the first, a separate small guide scope with its own camera rides on top of the main tube. In the second, a small prism inside an off-axis guider just in front of the main camera reflects light from the edge of the beam up to a guide camera mounted on the side. In the third, the guide sensor sits beside the main sensor inside the same camera body, and both receive light from the same telescope.">
-  <text x="10" y="20" font-size="12.5" fill="var(--text)" font-weight="600">Three ways for a guide camera to see the sky</text>
+  <text x="10" y="20" font-size="12.5" fill="var(--text)" font-weight="600">Three ways for a guider to see the sky</text>
   <g stroke="var(--line)" stroke-width="1" opacity="0.6"><line x1="20" y1="152" x2="690" y2="152"/><line x1="20" y1="272" x2="690" y2="272"/></g>
   <!-- Guide scope -->
   <rect x="70" y="54" width="120" height="22" rx="3" fill="var(--soft)" stroke="var(--line)" stroke-width="1.2"/>
@@ -237,7 +237,7 @@ There is no second tube, no prism and no extra camera to cable up.</p>
   </g>
 </svg>
 <figcaption>Side views, simplified. All three do the same job. What changes is
-where the guide camera gets its light: from a telescope of its own, from the edge
+where the guider gets its light: from a telescope of its own, from the edge
 of the main telescope's beam through a prism, or straight from the main
 telescope onto a second sensor in the same camera.</figcaption>
 </figure>
@@ -248,19 +248,20 @@ telescope onto a second sensor in the same camera.</figcaption>
 behind its own window, as in the photo at the top of this page. The larger one is
 the IMX585 that takes the pictures. The smaller one beside it is the guide
 sensor: a 2.1 megapixel monochrome chip, 1920 by 1080 pixels of 4 microns each.
-It is the same sensor ZWO use in their ASI220MM Mini guide camera, so it is a
-proper guide camera in its own right.</p>
+It is the same sensor ZWO use in their ASI220MM Mini guide camera, so it does
+everything a separate guide camera would.</p>
 
 <p>Because it sits in the same plane as the main sensor, focusing the main camera
 brings the guide sensor into focus too. A knurled knob on the camera body
 fine-tunes the guide sensor's focus on its own, if it ever needs it. In the
-<a href="/articles/asiair-astrophotography-control.html">ASIAIR</a> app it shows
-up as its own guide camera. The one setting that needs care is the guide focal
-length. It is simply the telescope's focal length, so it changes every time the
-telescope changes configuration.</p>
+<a href="/articles/asiair-astrophotography-control.html">ASIAIR</a> app it is
+listed as the guide camera, just as a separate one would be. The one setting
+that needs care is the guide focal length. It is simply the telescope's focal
+length, so it changes every time the telescope changes configuration.</p>
 
-<p>Sharing the telescope has a second benefit that is easy to miss. A guide camera
-sees the sky at a scale set by its focal length and pixel size, and the finer
+<p>Sharing the telescope has a second benefit that is easy to miss. A guider
+sees the sky at a scale set by the focal length it looks through and the size of
+its pixels, and the finer
 that scale, the smaller the drift it can notice. A common 30mm guide scope has a
 focal length of about 120mm. With a 4 micron guide camera on it, each guide pixel
 covers about 6.9 arcseconds, more than four times the 1.56 arcseconds the main
