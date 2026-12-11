@@ -11,8 +11,8 @@
 <div class="event-callout">
   <p class="ec-kicker">The short version</p>
   <p class="ec-title">A guide sensor watches one star, and every time it slips by a fraction of a pixel the mount gets nudged back.</p>
-  <p class="ec-body">No mount follows the sky perfectly. Guiding closes the gap by
-  measuring a star every second or two and correcting the mount before the drift
+  <p class="ec-body">No mount follows the sky perfectly. Autoguiding, usually just
+  called guiding, closes the gap by measuring a star every second or two and correcting the mount before the drift
   shows in the picture. The ASI585MC Air has no separate guide camera. Its guide
   sensor sits right beside the main sensor, inside the same camera, looking
   through the same telescope. There is no guide scope to carry, focus or line up, and the guide sensor sees the sky
@@ -50,6 +50,11 @@ into a short line. Guiding tells the mount about it while the exposure is still
 running.</p>
 
 <h2>How guiding works</h2>
+
+<p>Astronomers once did this by eye, watching a star through an eyepiece with
+crosshairs and pressing buttons to correct the mount. Autoguiding hands that job
+to a camera and software, which is the only kind of guiding most people do
+now.</p>
 
 <p>The guider picks one star and takes short exposures of it, one after
 another, for the whole session. After each one the software works out where the
