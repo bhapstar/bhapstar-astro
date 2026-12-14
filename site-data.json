@@ -703,26 +703,29 @@
   {
     "images": [
       {
-        "file": "images/triangulum-galaxy-m33-2.webp",
-        "alt": "Triangulum Galaxy M33 Local Group spiral galaxy astrophotography"
+        "file": "images/triangulum-galaxy-m33-1.webp",
+        "alt": "Triangulum Galaxy M33 Local Group spiral galaxy, with blue arms and pink star-forming clouds, processed from data in The Wizard's Library"
       },
       {
-        "file": "images/triangulum-galaxy-m33-1.webp",
-        "alt": "A second, closer view of the Triangulum Galaxy M33, with pink star-forming clouds along its arms, processed from data in The Wizard's Library"
+        "file": "images/triangulum-galaxy-m33-2.webp",
+        "alt": "My own picture of the Triangulum Galaxy M33 from a Seestar S30, showing the galaxy smaller and fainter"
       }
     ],
     "compare": true,
-    "slideshow_all": true,
-    "compare_caption": "Use the slider to see a second, closer version.",
+    "compare_caption": "Use the slider to see my own picture from a Seestar S30.",
     "title": "The Triangulum Galaxy (M33)",
     "desc": "Two views of a nearby spiral galaxy in the Local Group, smaller and more diffuse than the Milky Way. Its loose arms glow blue with the light of young stars, spread across a wide, faint disk.",
     "type": "galaxies",
     "slug": "triangulum-galaxy-m33",
     "date": "01-03-2026",
     "intro": "M33 is the third-largest galaxy in the Local Group, the group of galaxies that includes the Milky Way and Andromeda. It is a face-on spiral in Triangulum, with faint, spread-out arms lit blue by young stars.",
-    "body": "Messier 33 lies around 2.73 million light-years away in the small constellation Triangulum, making it one of our closest galactic neighbours after Andromeda. Despite its relative proximity, it has an extremely low surface brightness - its light is spread across a large apparent area, making it notoriously difficult to detect visually and requiring significant integration time to photograph well.\n\nThe blue in its arms is light from young, hot stars. Those stars also light up the clouds of hydrogen gas around them, called HII regions, which glow pink-red with Ha light. M33 has some of the largest known, and the biggest, NGC 604, is a giant star-forming cloud that dwarfs anything in the Milky Way.\n\nMy own picture shows mostly the galaxy's starlight. It was taken without a filter through the Seestar S30's 30mm lens, and at this scale the red clouds are too small and faint to stand out against the blue. Adding time through an Ha filter, which lets through only the red light from hydrogen, is the usual way to bring them out.\n\nMore integration time also lifts the faint outer arms further from the background, so the Triangulum Galaxy is a target worth coming back to.\n\nMove the slider on the picture to see a second version, taken through a much larger telescope. With far more detail, the pink star-forming clouds stand out all along the arms, and the biggest of them, NGC 604, is easy to pick out.",
-    "footnote": "The second version comes from Luke, who makes the AstroWizard processing software. He captures data with his own telescopes and shares it free in The Wizard's Library, so anyone can practise processing. This set was taken with an EdgeHD 11 telescope and a 6200 colour camera. I downloaded it and processed it in AstroWizard.",
+    "body": "Messier 33 lies around 2.73 million light-years away in the small constellation Triangulum, making it one of our closest galactic neighbours after Andromeda. Despite its relative proximity, it has an extremely low surface brightness - its light is spread across a large apparent area, making it notoriously difficult to detect visually and requiring significant integration time to photograph well.\n\nThe blue in its arms is light from young, hot stars. Those stars also light up the clouds of hydrogen gas around them, called HII regions, which show as the pink spots along the arms. M33 has some of the largest known, and the biggest, NGC 604, is a giant star-forming cloud that dwarfs anything in the Milky Way.\n\nMove the slider on the picture to see my own picture of M33. It shows mostly the galaxy's starlight. I took it from Al Qudra over 4 hours, without a filter, through the Seestar S30's 30mm lens, and at that scale the pink clouds are too small and faint to stand out against the blue. Adding time through an Ha filter, which lets through only the red light from hydrogen, is the usual way to bring them out.\n\nMore integration time also lifts the faint outer arms further from the background, so the Triangulum Galaxy is a target worth coming back to.",
+    "footnote": "The data for the main picture comes from Luke, who makes the AstroWizard processing software. He captures data with his own telescopes and shares it free in The Wizard's Library, so anyone can practise processing. This set was taken with an EdgeHD 11 telescope and a 6200 colour camera. I downloaded it and processed it in AstroWizard.",
     "body_links": [
+      {
+        "text": "Seestar S30",
+        "href": "/gear/zwo-seestar-s30-smart-telescope.html"
+      },
       {
         "text": "AstroWizard",
         "href": "https://astrowizard.lukomatico.com/"
@@ -734,11 +737,8 @@
     ],
     "section": "gallery",
     "specs": {
-      "telescope": "Seestar S30",
-      "camera": "Sony IMX662",
-      "filter": "None",
-      "integration": "4 hours",
-      "location": "Al Qudra, UAE"
+      "telescope": "EdgeHD 11",
+      "camera": "6200 OSC"
     }
   },
   {
