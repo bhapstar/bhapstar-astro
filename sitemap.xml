@@ -127,9 +127,6 @@
       <image:loc>https://bhapstar.com/images/triangulum-galaxy-m33-1.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bhapstar.com/images/triangulum-galaxy-m33-2.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://bhapstar.com/images/milky-way-and-me-1.webp</image:loc>
     </image:image>
     <image:image>
@@ -641,9 +638,6 @@
     <priority>0.7</priority>
     <image:image>
       <image:loc>https://bhapstar.com/images/triangulum-galaxy-m33-1.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://bhapstar.com/images/triangulum-galaxy-m33-2.webp</image:loc>
     </image:image>
   </url>
   <url>
