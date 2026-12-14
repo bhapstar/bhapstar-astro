@@ -109,6 +109,11 @@ Things that bite:
   `credit`, `credit_url`. A missing file prints a `!` warning in the share
   stage rather than failing silently. Third-party reference images live in
   `images/reference/` and need no thumb.
+- **`compare_with`** on a single-picture gallery entry (`file`) adds a second
+  picture, `{ "file", "alt" }`, that appears only on the share page, behind
+  the compare slider (`compare_caption` sets its caption). The gallery,
+  slideshow, prints, Tonight and the games use `file` alone and never show
+  it. A missing file prints a `!` warning in the share stage.
 - Never guess equipment attribution. Check the `specs` field on the gallery
   entry rather than inferring from the image.
 

@@ -701,17 +701,12 @@
     }
   },
   {
-    "images": [
-      {
-        "file": "images/triangulum-galaxy-m33-1.webp",
-        "alt": "Triangulum Galaxy M33 Local Group spiral galaxy, with blue arms and pink star-forming clouds, processed from data in The Wizard's Library"
-      },
-      {
-        "file": "images/triangulum-galaxy-m33-2.webp",
-        "alt": "My own picture of the Triangulum Galaxy M33 from a Seestar S30, showing the galaxy smaller and fainter"
-      }
-    ],
-    "compare": true,
+    "file": "images/triangulum-galaxy-m33-1.webp",
+    "alt": "Triangulum Galaxy M33 Local Group spiral galaxy, with blue arms and pink star-forming clouds, processed from data in The Wizard's Library",
+    "compare_with": {
+      "file": "images/triangulum-galaxy-m33-2.webp",
+      "alt": "My own picture of the Triangulum Galaxy M33 from a Seestar S30, showing the galaxy smaller and fainter"
+    },
     "compare_caption": "Use the slider to see my own picture from a Seestar S30.",
     "title": "The Triangulum Galaxy (M33)",
     "desc": "Two views of a nearby spiral galaxy in the Local Group, smaller and more diffuse than the Milky Way. Its loose arms glow blue with the light of young stars, spread across a wide, faint disk.",

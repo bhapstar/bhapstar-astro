@@ -281,15 +281,30 @@ def meta_description(entry, limit=160):
     return cut + "…"
 
 
-def entry_media(entry):
+def compare_with_media(entry):
+    """The (file, alt) pair from "compare_with", a second picture shown only on
+    the share page behind the compare slider, or None. The gallery, slideshow,
+    prints and games read images/file and never see it."""
+    cw = entry.get("compare_with")
+    if isinstance(cw, dict) and cw.get("file") and os.path.isfile(cw["file"]):
+        return (cw["file"], cw.get("alt") or entry.get("title"))
+    return None
+
+
+def entry_media(entry, with_compare=True):
     """List of (full_file, alt) image pairs shown on the page.
-    For video entries these are the poster stills."""
+    For video entries these are the poster stills. with_compare=False leaves
+    out a "compare_with" picture, which belongs to its own page only."""
     imgs = entry.get("images")
     if imgs:
         return [(i["file"], i.get("alt") or entry.get("alt") or entry.get("title"))
                 for i in imgs if i.get("file")]
     if entry.get("file"):
-        return [(entry["file"], entry.get("alt") or entry.get("title"))]
+        media = [(entry["file"], entry.get("alt") or entry.get("title"))]
+        extra = compare_with_media(entry) if with_compare else None
+        if extra:
+            media.append(extra)
+        return media
     vids = entry.get("videos") or []
     return [(v["poster"], v.get("alt") or entry.get("title"))
             for v in vids if v.get("poster")]
@@ -457,6 +472,9 @@ def build_page(entry, prev_link, next_link, all_photos=None,
 
     is_video_entry = bool(entry.get("videos"))
     media = entry_media(entry)
+    cw = entry.get("compare_with")
+    if cw and not compare_with_media(entry):
+        print(f"  ! {slug}: compare_with picture '{(cw or {}).get('file')}' not found, skipped")
     alt = entry.get("alt") or title
     meta_desc = meta_description(entry)
     thumb_url = url_for(thumb_for(cover))
@@ -517,7 +535,7 @@ def build_page(entry, prev_link, next_link, all_photos=None,
     # size and framing (a clean frame and its labelled copy, say), because the
     # second is laid exactly over the first and revealed from the left edge.
     compare = (not is_video_entry and len(media) == 2
-               and bool(entry.get("compare")))
+               and bool(entry.get("compare") or entry.get("compare_with")))
     slides = []
     for i, (file, img_alt) in enumerate(media):
         eager = 'loading="eager" fetchpriority="high"' if i == 0 else 'loading="lazy"'
@@ -1450,7 +1468,7 @@ def main():
         entry_photo_start[e["slug"]] = len(all_photos)
         page = f"/{OUT_DIR}/{e['slug']}.html"
         share = f"{DOMAIN}/{OUT_DIR}/{e['slug']}.html"
-        for file, alt in entry_media(e):
+        for file, alt in entry_media(e, with_compare=False):
             all_photos.append({"src": f"/{file}",
                                "alt": alt or e.get("title") or "",
                                "page": page,
@@ -1494,8 +1512,22 @@ def main():
             next_link = (f"/{OUT_DIR}/{n['slug']}.html", n.get("title") or n["slug"],
                          peek_image(n))
 
+        # A "compare_with" picture joins the full-screen list on its own page
+        # only, straight after the entry's main picture, so it never turns up
+        # when someone cycles through full screen from another page.
+        lb_photos = all_photos
+        start = entry_photo_start.get(entry["slug"])
+        extra = compare_with_media(entry)
+        if extra and start is not None:
+            page_url = f"/{OUT_DIR}/{entry['slug']}.html"
+            lb_photos = (all_photos[:start + 1]
+                         + [{"src": f"/{extra[0]}",
+                             "alt": extra[1] or entry.get("title") or "",
+                             "page": page_url,
+                             "share": f"{DOMAIN}{page_url}"}]
+                         + all_photos[start + 1:])
         page = build_page(entry, prev_link, next_link,
-                          all_photos, entry_photo_start.get(entry["slug"]),
+                          lb_photos, start,
                           glossary, nav_list)
         if page is None:
             continue
