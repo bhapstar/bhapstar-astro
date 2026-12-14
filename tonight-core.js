@@ -160,7 +160,7 @@ var RAD = Math.PI / 180;
       f:"images/andromeda-galaxy-m31.webp", band:"broad", k:[1,1,2,2], b:[6,4,7,8],
       d:"The biggest galaxy in the sky. Broadband, so it hates light pollution and moonlight." },
     { n:"Triangulum Galaxy (M33)",   ra:1.565,  dec:30.66,  t:"galaxy",   slug:"triangulum-galaxy-m33",
-      f:"images/triangulum-galaxy-m33.webp", band:"broad", k:[1,0,2,2], b:[1,0,6,8],
+      f:"images/triangulum-galaxy-m33-2.webp", band:"broad", k:[1,0,2,2], b:[1,0,6,8],
       d:"Face on and spread out, which makes it dimmer than it looks on paper. Wants dark skies." },
     { n:"Pinwheel Galaxy (M101)",    ra:14.053, dec:54.35,  t:"galaxy",   slug:"pinwheel-galaxy-m101",
       f:"images/pinwheel-galaxy-m101.webp", band:"broad", k:[0,0,1,2], b:[0,0,5,7],
