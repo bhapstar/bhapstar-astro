@@ -56,7 +56,7 @@
 
     <div class="puzzle-top">
       <div>
-        <div class="sub">Clear the cosmic field without triggering a supernova. Right-click (or long-press) to flag suspected supernovae. Deep-sky thumbnails from the gallery are hidden in 5×5 patches beneath the cells - piece them together as you clear the field.</div>
+        <div class="sub">Clear the cosmic field without triggering a supernova. Right-click (or long-press) to flag suspected supernovae. A deep-sky picture from the gallery is hidden beneath the cells and comes into view as you clear the field.</div>
       </div>
 
       <div class="puzzle-controls">
@@ -151,8 +151,8 @@
 /* ═══════════════════════════════════════════════════════════════
    SUPERNOVA SWEEPER — bhapstar Astrophotography
    Cosmic-themed minesweeper with deep-sky image reveal behind
-   the cleared cells. Image is loaded from site-data.json
-   (same source as jigsaw).
+   the cleared cells. One picture per game, picked at random from
+   the gallery entries in site-data.json flagged "shuffle": true.
 
    Difficulties (layout adapts to viewport width; totals fixed):
      nebula    — 100 cells, 10 mines  (solar system / easy)
@@ -166,70 +166,98 @@
 
 (async function () {
 
-  /* ─── GALLERY DATA ─────────────────────────────────── */
-  const BLOCK = 5; // each NxN block of cells gets its own thumbnail image
-  let thumbFiles = [];   // pool of { file, title } from gallery entries only
-  let blockImages = [];  // flat array indexed by block number → { file, title }
-  let currentImage = null; // kept for win overlay (picks one of the block images)
+  /* ─── GALLERY PICTURE ──────────────────────────────────
+     One picture sits behind the whole board, scaled to cover it and
+     centred (like background-size: cover). Each cleared cell shows its
+     own slice, so the picture builds up as the field is cleared.
+     A new picture is picked at random for every game from the gallery
+     entries flagged "shuffle": true in site-data.json, the same ones
+     the gallery page leads with. If none are flagged, any gallery
+     picture can be used. Full-size files, not thumbs: a 600px thumb
+     is too small to stretch across a 900px board. */
+  const CELL_BORDER = 1;    // matches the .cell border width in styles.css
+  let pool = [];            // { file, title } candidates
+  let currentImage = null;  // { file, title, w, h } for this game
 
   async function loadGallery() {
-    // Try site-data.json first to get thumb paths
     try {
       const res = await fetch('site-data.json', { cache: 'default' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const items = await res.json();
-      thumbFiles = flattenThumbs(items);
+      const gallery = items.filter(it => it && it.section === 'gallery' && !it.hidden);
+      const flagged = gallery.filter(it => it.shuffle);
+      pool = picturesFrom(flagged.length ? flagged : gallery);
     } catch (e) {
-      console.warn('Minesweeper: could not load site data', e);
-    }
-    // Fallback: try a few numbered thumbs from images/thumbs/
-    if (!thumbFiles.length) {
-      thumbFiles = Array.from({ length: 20 }, (_, i) =>
-        ({ file: `images/thumbs/thumb-${String(i+1).padStart(2,'0')}.jpg`, title: '' }));
+      console.warn('Supernova Sweeper: could not load site data', e);
     }
   }
 
-  // Astro photographs only: gear and article entries are skipped
-  function flattenThumbs(items) {
+  // Entries with an images array contribute each of their pictures
+  function picturesFrom(entries) {
     const out = [];
-    for (const item of items) {
-      if (!item || item.section !== 'gallery') continue;
-      const title = item.title || '';
-      // Prefer explicit thumb field, then fall back to file
-      if (Array.isArray(item.images) && item.images.length) {
-        for (const im of item.images) {
-          if (im && im.thumb) out.push({ file: im.thumb, title });
-          else if (im && im.file) out.push({ file: im.file, title });
-        }
-        continue;
+    for (const it of entries) {
+      const title = it.title || '';
+      if (Array.isArray(it.images) && it.images.length) {
+        for (const im of it.images) if (im && im.file) out.push({ file: im.file, title });
+      } else if (it.file) {
+        out.push({ file: it.file, title });
       }
-      if (item.thumb) { out.push({ file: item.thumb, title }); continue; }
-      if (item.file)  { out.push({ file: item.file, title }); }
     }
     return out;
   }
 
-  function pickRandomThumb() {
-    if (!thumbFiles.length) return { file: 'images/thumbs/thumb-01.jpg', title: '' };
-    return thumbFiles[Math.floor(Math.random() * thumbFiles.length)];
+  // Random pick, avoiding last game's picture when there is a choice
+  function pickImage() {
+    if (!pool.length) return null;
+    const prev    = currentImage && currentImage.file;
+    const choices = pool.length > 1 ? pool.filter(p => p.file !== prev) : pool;
+    const p = choices[Math.floor(Math.random() * choices.length)];
+    return { file: p.file, title: p.title, w: 0, h: 0 };
   }
 
-  // Build blockImages array: one random thumb per 5×5 block
-  function assignBlockImages() {
-    const blocksAcross = Math.ceil(cols / BLOCK);
-    const blocksDown   = Math.ceil(rows / BLOCK);
-    const count        = blocksAcross * blocksDown;
-    blockImages = Array.from({ length: count }, () => pickRandomThumb());
-    // Pick one for the win overlay
-    currentImage = blockImages[Math.floor(Math.random() * count)];
+  // Load this game's picture to learn its size. Cells cleared before it
+  // finishes loading are re-placed once the real size is known. A file
+  // that fails to load is dropped from the pool and another is tried.
+  function loadImage() {
+    const img = pickImage();
+    currentImage = img;
+    if (!img) return;
+    const im = new Image();
+    im.onload = () => {
+      if (currentImage !== img) return; // a newer game has started
+      img.w = im.naturalWidth;
+      img.h = im.naturalHeight;
+      cellEls.forEach((el, i) => {
+        const tile = el.querySelector('.tile-img');
+        if (tile) placeTile(tile, cells[i]);
+      });
+    };
+    im.onerror = () => {
+      if (currentImage !== img) return;
+      console.warn('Supernova Sweeper: could not load', img.file);
+      pool = pool.filter(p => p.file !== img.file);
+      loadImage();
+    };
+    im.src = img.file;
   }
 
-  // Return the thumb URL for the block that contains cell (r, c)
-  function thumbForCell(r, c) {
-    const blocksAcross = Math.ceil(cols / BLOCK);
-    const bx = Math.floor(c / BLOCK);
-    const by = Math.floor(r / BLOCK);
-    return (blockImages[by * blocksAcross + bx] || pickRandomThumb()).file;
+  // Show this cell's slice of the board-sized picture. Offsets include
+  // the gaps between cells, so the picture lines up across the grid.
+  function placeTile(tile, cell) {
+    const img = currentImage;
+    if (!img) return;
+    const step   = currentCellSize + CELL_GAP;
+    const boardW = cols * step - CELL_GAP;
+    const boardH = rows * step - CELL_GAP;
+    // Until the picture has loaded, assume 3:4 portrait (most of the gallery)
+    const iw = img.w || 3, ih = img.h || 4;
+    const s  = Math.max(boardW / iw, boardH / ih);
+    const bw = Math.round(iw * s), bh = Math.round(ih * s);
+    const x  = Math.round((bw - boardW) / 2) + cell.c * step + CELL_BORDER;
+    const y  = Math.round((bh - boardH) / 2) + cell.r * step + CELL_BORDER;
+    tile.style.backgroundImage    = `url("${img.file}")`;
+    tile.style.backgroundSize     = `${bw}px ${bh}px`;
+    tile.style.backgroundPosition = `${-x}px ${-y}px`;
   }
 
   /* ─── DIFFICULTY CONFIG ────────────────────────────────
@@ -696,24 +724,11 @@
     el.style.setProperty('--d', (ring * REVEAL_STAGGER_MS) + 'ms');
     el.setAttribute('aria-label', cell.adj > 0 ? `${cell.adj} adjacent mines` : 'Clear cell');
 
-    // Image tile — each 5×5 block of cells shares one thumbnail image
-    if (blockImages.length) {
+    // Image tile: this cell's slice of the one picture behind the board
+    if (currentImage) {
       const tileDiv = document.createElement('div');
       tileDiv.className = 'tile-img';
-      const gap   = CELL_GAP;
-      const step  = currentCellSize + gap;
-      const bSize = BLOCK * step - gap; // pixel size a single 5×5 block occupies
-      // Position within the block (0–4 in each axis)
-      const localC = cell.c % BLOCK;
-      const localR = cell.r % BLOCK;
-      const offX   = localC * step;
-      const offY   = localR * step;
-      tileDiv.style.backgroundImage    = `url("${thumbForCell(cell.r, cell.c)}")`;
-      // Scale thumb to cover the whole 5×5 block, then offset to show this cell's slice
-      tileDiv.style.backgroundSize     = `${bSize}px ${bSize}px`;
-      tileDiv.style.backgroundRepeat   = 'no-repeat';
-      tileDiv.style.backgroundPosition = `-${offX}px -${offY}px`;
-      tileDiv.style.imageRendering     = 'auto';
+      placeTile(tileDiv, cell);
       el.appendChild(tileDiv);
     }
 
@@ -936,6 +951,9 @@
     const isUltra = difficulty === 'supernova';
     const imgSrc  = currentImage ? currentImage.file : '';
     const title   = currentImage ? currentImage.title : '';
+    // No picture loaded (site data unavailable): leave the frame out
+    winImg.parentElement.style.display      = imgSrc ? '' : 'none';
+    ultraWinImg.parentElement.style.display = imgSrc ? '' : 'none';
 
     if (isUltra) {
       ultraWinImg.src = imgSrc;
@@ -998,20 +1016,12 @@
     gameOver    = false;
     started     = false;
 
-    assignBlockImages();
-
-    // Preload block images
-    for (const img of blockImages) {
-      const im = new Image();
-      im.crossOrigin = 'anonymous';
-      im.src = img.file;
-    }
-
     mineCount.textContent = totalMines;
     timerEl.textContent   = '0';
     mineMsg.textContent   = 'Click any cell to begin - supernovae are placed after your first click.';
 
     buildBoard();
+    loadImage();
   }
 
   /* ─── INIT ──────────────────────────────────────────── */
