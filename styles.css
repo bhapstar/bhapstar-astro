@@ -314,7 +314,7 @@ header{
   content: "";
   position: absolute;
   left: 11px; right: 11px; bottom: 3px;
-  height: 1.5px;
+  height: 2px;
   background: linear-gradient(
     90deg,
     transparent,
