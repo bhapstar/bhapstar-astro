@@ -3,7 +3,7 @@
     "section": "_divider",
     "_bar": "==================================================================",
     "_section": "GALLERY",
-    "_count": "34 entries",
+    "_count": "36 entries",
     "_note": [
       "Photographs. Shown on gallery.html and index.html, and rotated",
       "through the six thumbnails on card.html.",
@@ -13,6 +13,76 @@
       "order on every visit; all other entries follow in the order below."
     ],
     "_bar_end": "=================================================================="
+  },
+  {
+    "file": "images/fighting-dragons-of-ara-ngc6188.webp",
+    "title": "The Fighting Dragons of Ara (NGC 6188)",
+    "desc": "A glowing cloud of gas and dark dust in Ara, carved by young, very hot stars into shapes that look like two dragons facing each other.",
+    "alt": "Fighting Dragons of Ara NGC 6188 in Ara, gold and teal glowing gas with dark dust along a bright rim, and the small Dragon's Egg nebula NGC 6164/6165 near the bottom, processed from SHO narrowband data",
+    "type": "nebulae",
+    "slug": "fighting-dragons-of-ara-ngc6188",
+    "shuffle": true,
+    "date": "21-12-2026",
+    "intro": "NGC 6188 is a cloud of glowing gas and dark dust in the southern constellation Ara. The dark shapes along its bright edge look like two dragons facing each other, which is how it got its nickname.",
+    "body": "NGC 6188 lies about 4,000 light-years away, at the edge of a much bigger cloud of gas and dust that is too dark to see. John Herschel found it in 1836, while mapping the southern sky from South Africa.\n\nIt glows because of NGC 6193, a cluster of young, very hot stars only a few million years old. Their ultraviolet light makes the gas shine, and their strong winds push it away. The bright, wavy edge running across the picture is where that light meets the dark cloud, and the dragons are the dark ridges of dust along it.\n\nThe small, bright bubble near the bottom is a different nebula, NGC 6164/6165, known as the Dragon's Egg. It surrounds a pair of very big stars called HD 148937. In 2024 astronomers worked out that there used to be three stars here, until two of them crashed together and joined into one. That crash threw out the gas that now makes the nebula, around 7,500 years ago.\n\nThe colours are not what your eye would see. The picture is made from three filters, each letting through the light from one gas: sulphur, hydrogen and oxygen. Each gas is given its own colour, the way many Hubble Space Telescope pictures are made, with sulphur as red, hydrogen as green and oxygen as blue. The gold areas show sulphur and hydrogen glowing together, and the teal areas show where oxygen is strong.\n\nFrom the UAE the Fighting Dragons stay low. They climb only about 16 degrees above the southern horizon and are highest around midnight in early June, so they need a clear view to the south.",
+    "footnote": "The data comes from Wade Tubman, who shares it free on AstrophotoMarket. This set is about 34 and a half hours through Ha, OIII and SII filters, taken from Sydney, Australia, with a William Optics RedCat 61 telescope and a ZWO ASI1600MM Pro camera. I downloaded it and processed it in AstroWizard. The data is shared under a CC BY-NC 4.0 licence, which allows it to be used for non-commercial purposes.",
+    "body_links": [
+      {
+        "text": "AstrophotoMarket",
+        "href": "https://astrophotomarket.com/en/image-details/360/ngc-6188-fighting-dragons-of-ara-sho"
+      },
+      {
+        "text": "AstroWizard",
+        "href": "https://astrowizard.lukomatico.com/"
+      },
+      {
+        "text": "CC BY-NC 4.0",
+        "href": "https://creativecommons.org/licenses/by-nc/4.0/"
+      }
+    ],
+    "section": "gallery",
+    "specs": {
+      "telescope": "William Optics RedCat 61",
+      "camera": "ZWO ASI1600MM Pro",
+      "filter": "Baader Ha 7nm, OIII 8.5nm, SII 8.5nm",
+      "integration": "34.6 hours",
+      "location": "Sydney, Australia"
+    }
+  },
+  {
+    "file": "images/trifid-nebula-m20.webp",
+    "title": "The Trifid Nebula (M20)",
+    "desc": "A young star-forming cloud in Sagittarius, split into three by dark lanes of dust, with a blue cloud of dust lit by starlight above it.",
+    "alt": "Trifid Nebula M20 in Sagittarius, a pink and red glowing cloud split by dark dust lanes, with a blue reflection nebula above it, in a dense field of stars",
+    "type": "nebulae",
+    "slug": "trifid-nebula-m20",
+    "shuffle": true,
+    "date": "21-12-2026",
+    "intro": "The Trifid Nebula is a cloud of gas and dust in Sagittarius where new stars are forming. Dark lanes of dust split its glowing part into three, which is where the name comes from. Trifid means three-lobed.",
+    "body": "The Trifid lies about 4,100 light-years away, just north of the Lagoon Nebula (M8), in the direction of the centre of our galaxy. Charles Messier found it in 1764. In the sky it is a little smaller than the full moon.\n\nIt is three kinds of nebula in one. The pink-red part glows because of a very hot star where the dark lanes meet, called HD 164492A, more than 20 times the mass of the Sun. Its light makes the hydrogen gas around it shine. The star sits in a cluster of around 3,100 young stars.\n\nThe blue part above does not glow by itself. It is dust reflecting the light of nearby stars, and it looks blue because the dust scatters blue light more than red, a bit like our daytime sky. The dark lanes, called Barnard 85, are thick dust in front of the glowing gas, blocking its light.\n\nThis picture was taken with a colour camera and no filter, so the red and blue are the nebula's own colours, brightened in processing.\n\nFrom the UAE the Trifid is a summer target. It climbs to just over 40 degrees above the southern horizon and is highest around midnight in late June.",
+    "footnote": "The data comes from Jason Wehbe, who shares it free on AstrophotoMarket. This set is just over five hours with no filter, taken from Katoomba in the Blue Mountains, Australia, with a Sky-Watcher Esprit 100ED telescope and a ZWO ASI533MC Pro camera. I downloaded it and processed it in AstroWizard. The data is shared under a CC BY-NC 4.0 licence, which allows it to be used for non-commercial purposes.",
+    "body_links": [
+      {
+        "text": "AstrophotoMarket",
+        "href": "https://astrophotomarket.com/en/image-details/601/trifid-nebula"
+      },
+      {
+        "text": "AstroWizard",
+        "href": "https://astrowizard.lukomatico.com/"
+      },
+      {
+        "text": "CC BY-NC 4.0",
+        "href": "https://creativecommons.org/licenses/by-nc/4.0/"
+      }
+    ],
+    "section": "gallery",
+    "specs": {
+      "telescope": "Sky-Watcher Esprit 100ED",
+      "camera": "ZWO ASI533MC Pro",
+      "filter": "None",
+      "integration": "5.2 hours",
+      "location": "Katoomba, Australia"
+    }
   },
   {
     "file": "images/heart-nebula-ic1805.webp",
