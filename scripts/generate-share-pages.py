@@ -358,6 +358,8 @@ def build_json_ld(entry, share_url, iso_date, media, meta_desc):
             }
             graph.append({k: val for k, val in node.items() if val is not None})
     else:
+        # A "no_prints" entry is not for sale, so it names no licence page.
+        prints_page = None if entry.get("no_prints") else PRINTS_PAGE
         for i, (file, alt) in enumerate(media):
             img_url = url_for(file)
             node = {
@@ -370,8 +372,8 @@ def build_json_ld(entry, share_url, iso_date, media, meta_desc):
                 "creator": {"@id": PERSON_ID},
                 "creditText": "Bhapinder Singh",
                 "copyrightNotice": "© Bhapinder Singh",
-                "license": PRINTS_PAGE,
-                "acquireLicensePage": PRINTS_PAGE,
+                "license": prints_page,
+                "acquireLicensePage": prints_page,
             }
             if alt:
                 node["caption"] = alt
@@ -834,6 +836,14 @@ def build_page(entry, prev_link, next_link, all_photos=None,
         footnote_html = ('      <aside class="share-footnote" aria-label="About the data">\n'
                          f'        <p>{footnote_text}</p>\n'
                          '      </aside>\n\n')
+
+    # ── optional "no_prints" ──
+    # "no_prints": true keeps a picture out of the print shop. It is for
+    # pictures made from data licensed for non-commercial use only. The page
+    # drops its Order a print button and its structured data names no licence
+    # page; prints.html and print-simulator.html leave it out of their pickers.
+    print_btn_html = ("" if entry.get("no_prints")
+                      else '        <a class="btn" href="/prints.html">Order a print</a>\n')
 
     # Glossary explainers on the first mention of each technical word, exactly
     # as the article and gear pages get them. This is the only rendering of a
@@ -1408,8 +1418,7 @@ def build_page(entry, prev_link, next_link, all_photos=None,
       <div class="actions">
         <a class="btn primary" href="/gallery.html">Back to gallery</a>
         <a class="btn" id="slideshowBtn" href="{a(slideshow_url)}">Start slideshow</a>
-        <a class="btn" href="/prints.html">Order a print</a>
-        <button class="btn" id="shareBtn" type="button">Share</button>
+{print_btn_html}        <button class="btn" id="shareBtn" type="button">Share</button>
       </div>
       <script>
         // The slideshow opens these pages in a frame when a title is tapped.

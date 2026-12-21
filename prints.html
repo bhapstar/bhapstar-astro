@@ -284,7 +284,7 @@
 
               <details class="faq-item">
                 <summary>Can I see what a print looks like on my wall?</summary>
-                <p>Yes. The <a href="print-simulator.html" class="faq-link">print simulator</a> puts any image from the gallery on a wall at its real size, in a living room, corridor, kitchen or bedroom, each shown to real scale so you can judge it properly. When you have a combination you like, it carries straight through to the print request builder.</p>
+                <p>Yes. The <a href="print-simulator.html" class="faq-link">print simulator</a> puts gallery images on a wall at their real size, in a living room, corridor, kitchen or bedroom, each shown to real scale so you can judge them properly. When you have a combination you like, it carries straight through to the print request builder.</p>
               </details>
 
               <details class="faq-item">
@@ -341,7 +341,7 @@
 
               <details class="faq-item" id="faq-usage">
                 <summary>How may I use the images?</summary>
-                <p>All images on this site are © Bhapinder Singh and remain my copyright. A print or digital file is supplied for personal, non-commercial display and enjoyment.<br><br>
+                <p>Unless a picture's page credits someone else, all images on this site are © Bhapinder Singh and remain my copyright. A print or digital file is supplied for personal, non-commercial display and enjoyment.<br><br>
                 Commercial use, redistribution, or publication isn't included by default; but it is usually possible. If you'd like to license an image for that kind of use, mention it in your print request and I'll arrange terms with you directly.</p>
               </details>
 
@@ -451,7 +451,8 @@
       const items = all.filter(it => (it.section || 'gallery') === 'gallery');
 
       items.forEach(item => {
-        if (!item?.title || item.videos) return;
+        // "no_prints": true marks a picture that is not for sale.
+        if (!item?.title || item.videos || item.no_prints) return;
 
         if (item.file) {
           // Single-image entry — add directly
@@ -529,7 +530,9 @@
     hidden.type = 'hidden';
     hidden.name = 'item_image[]';
     hidden.required = true;
-    hidden.value = prefillValue ?? '';
+    // A prefilled name that is not in the picker (including a "no_prints"
+    // picture) is dropped, so the form never sends what the picker hides.
+    hidden.value = titles.includes(prefillValue) ? prefillValue : '';
 
     /* trigger button */
     const trigger = document.createElement('button');

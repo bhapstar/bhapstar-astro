@@ -277,7 +277,8 @@
       const items = all.filter(it => (it.section || 'gallery') === 'gallery');
 
       items.forEach(item => {
-        if (!item?.title || item.videos) return;
+        // "no_prints": true marks a picture that is not for sale.
+        if (!item?.title || item.videos || item.no_prints) return;
 
         const add = (label, file) => {
           const thumbUrl = HOST + file.replace(/^(images\/)/, '$1thumbs/');

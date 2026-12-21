@@ -83,6 +83,8 @@ def build_gallery_graph(items):
         if entry.get("section") != "gallery":
             continue
         iso_date = to_iso(entry.get("date"))
+        # A "no_prints" entry is not for sale, so it names no licence page.
+        prints_page = None if entry.get("no_prints") else PRINTS_PAGE
         for file, alt, is_primary in gallery_images(entry):
             if file in seen_files:
                 continue
@@ -98,8 +100,8 @@ def build_gallery_graph(items):
                 "creator": {"@id": PERSON_ID},
                 "creditText": "Bhapinder Singh",
                 "copyrightNotice": "© Bhapinder Singh",
-                "license": PRINTS_PAGE,
-                "acquireLicensePage": PRINTS_PAGE,
+                "license": prints_page,
+                "acquireLicensePage": prints_page,
             }
             if alt:
                 node["caption"] = alt
