@@ -36,6 +36,7 @@ import json
 import os
 import re
 import sys
+import urllib.parse
 from datetime import datetime
 
 # Shared with generate-article-pages.py and generate-gear-pages.py.
@@ -139,6 +140,53 @@ def location_href(key, value):
         if re.search(rf"(?<![a-z0-9]){re.escape(name)}(?![a-z0-9])", n):
             return url
     return None
+
+
+# ── "Find it in the sky" button ──────────────────────────────────────────────
+# Links a picture page to Stellarium Web, which opens centred on the object
+# at the reader's own location and time, so they see where it is in their
+# sky right now (and, if it is below the horizon, when it rises).
+#
+# The object comes from the first catalogue name in brackets in the title:
+# (M42), (NGC 6188), (IC 1396A), (B33). Stellarium Web turns
+# /sky/skysource/<name> into its own page for that object and keeps the fov.
+#
+# SKY_NAMES overrides that by slug: give a name for a picture whose title has
+# no catalogue name, or None to drop the button. Pictures that are not one
+# object (Milky Way, star trails, meteors, comets) have no catalogue name in
+# the title, so they get no button unless added here.
+STELLARIUM_URL = "https://stellarium.com/sky/skysource/{name}?fov={fov}"
+SKY_FOV = 60  # degrees across: wide enough to show the stars around it
+SKY_NAMES = {
+    "the-sun":  "Sun",
+    "the-moon": "Moon",
+    # Stellarium files NGC 2244 as the cluster ("Harp Cluster"); NGC 2237
+    # is its entry for the nebula, which shows as "Rosette Nebula".
+    "rosette-nebula-ngc2244": "NGC2237",
+}
+_SKY_DESIGNATION = re.compile(r"\b(M|NGC|IC|B|Sh2-)\s?(\d+[A-Z]?)\b")
+_SKY_LINKED = []   # slugs with a button, for the run summary
+_SKY_NONE = []     # slugs without one
+
+
+def sky_name(entry):
+    """Name Stellarium Web looks the object up by, or None."""
+    slug = entry.get("slug")
+    if slug in SKY_NAMES:
+        return SKY_NAMES[slug]
+    for group in re.findall(r"\(([^)]*)\)", entry.get("title") or ""):
+        m = _SKY_DESIGNATION.search(group)
+        if m:
+            return m.group(1) + m.group(2)
+    return None
+
+
+def sky_href(entry):
+    """Stellarium Web link for the entry's object, or None."""
+    name = sky_name(entry)
+    if not name:
+        return None
+    return STELLARIUM_URL.format(name=urllib.parse.quote(name), fov=SKY_FOV)
 
 
 # Aliases shorter than this are only matched when the spec value is exactly
@@ -845,6 +893,18 @@ def build_page(entry, prev_link, next_link, all_photos=None,
     print_btn_html = ("" if entry.get("no_prints")
                       else '        <a class="btn" href="/prints.html">Order a print</a>\n')
 
+    # Find it in the sky: opens Stellarium Web on the object in a new tab.
+    sky_url = sky_href(entry)
+    sky_btn_html = ""
+    if sky_url:
+        _SKY_LINKED.append(slug)
+        sky_btn_html = (
+            f'        <a class="btn" href="{a(sky_url)}" target="_blank" rel="noopener" '
+            'title="Opens Stellarium Web at your location and time">'
+            'Find it in the sky</a>\n')
+    else:
+        _SKY_NONE.append(slug)
+
     # Glossary explainers on the first mention of each technical word, exactly
     # as the article and gear pages get them. This is the only rendering of a
     # gallery write-up a crawler or a reader arriving from a shared link ever
@@ -1418,7 +1478,7 @@ def build_page(entry, prev_link, next_link, all_photos=None,
       <div class="actions">
         <a class="btn primary" href="/gallery.html">Back to gallery</a>
         <a class="btn" id="slideshowBtn" href="{a(slideshow_url)}">Start slideshow</a>
-{print_btn_html}        <button class="btn" id="shareBtn" type="button">Share</button>
+{sky_btn_html}{print_btn_html}        <button class="btn" id="shareBtn" type="button">Share</button>
       </div>
       <script>
         // The slideshow opens these pages in a frame when a title is tapped.
@@ -1557,6 +1617,8 @@ def main():
           + (f", {gloss_total} glossary explainers" if gloss_total else "")
           + (f", removed {removed} stale" if removed else "")
           + (f", skipped {skipped} (no cover image)" if skipped else ""))
+    print(f"  Find it in the sky: {len(_SKY_LINKED)} pages"
+          + (f", none on {', '.join(_SKY_NONE)}" if _SKY_NONE else ""))
 
     if _GEAR_NO_PAGE:
         print("  Gear matched but no page in "
