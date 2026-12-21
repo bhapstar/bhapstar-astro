@@ -7456,22 +7456,22 @@ html[data-theme="light"] .cell.revealed .n8 { color: #9d174d; }
    whatever the theme. Scoped to .page-puzzle so nothing else moves. */
 .page-puzzle .win-actions .btn { color: rgba(240,238,250,0.96); }
 
-/* Image reveal inside win card */
+/* Image reveal inside win card: the whole picture, never cropped.
+   The frame sits on the image itself so it hugs portrait and
+   landscape pictures alike; the height cap keeps the card on screen. */
 .win-img-wrap {
-  width: 100%;
-  max-width: 340px;
-  aspect-ratio: 4/3;
   margin: 0 auto 16px;
-  border-radius: 10px;
-  overflow: hidden;
-  border: 1px solid rgba(167,139,250,0.3);
-  box-shadow: 0 0 30px rgba(167,139,250,0.15);
 }
 .win-img-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
   display: block;
+  margin: 0 auto;
+  width: auto;
+  height: auto;
+  max-width: min(100%, 340px);
+  max-height: min(400px, 44vh);
+  border-radius: 10px;
+  border: 1px solid rgba(167,139,250,0.3);
+  box-shadow: 0 0 30px rgba(167,139,250,0.15);
   animation: win-img-reveal 1.2s cubic-bezier(0.22,1,0.36,1) both;
 }
 @keyframes win-img-reveal {
