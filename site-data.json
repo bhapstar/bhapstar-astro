@@ -3,7 +3,7 @@
     "section": "_divider",
     "_bar": "==================================================================",
     "_section": "GALLERY",
-    "_count": "36 entries",
+    "_count": "37 entries",
     "_note": [
       "Photographs. Shown on gallery.html and index.html, and rotated",
       "through the six thumbnails on card.html.",
@@ -17,6 +17,42 @@
       "made from data licensed for non-commercial use only."
     ],
     "_bar_end": "=================================================================="
+  },
+  {
+    "file": "images/sombrero-galaxy-m104.webp",
+    "title": "The Sombrero Galaxy (M104)",
+    "desc": "A big galaxy in Virgo seen almost side-on, with a bright, rounded centre and a dark ring of dust around its edge, like the brim of a hat.",
+    "alt": "Sombrero Galaxy M104 in Virgo, seen almost side-on, with a bright glowing centre crossed by a thin dark lane of dust, processed from colour camera data",
+    "type": "galaxies",
+    "slug": "sombrero-galaxy-m104",
+    "shuffle": true,
+    "no_prints": true,
+    "date": "22-12-2026",
+    "intro": "The Sombrero Galaxy is a big galaxy in Virgo that we see almost side-on. Its bright, rounded centre and the dark lane of dust around its edge make it look like a wide-brimmed hat.",
+    "body": "The Sombrero lies about 28 million light-years away and is about 50,000 light-years across. Pierre Méchain, who worked with Charles Messier, found it in 1781. It was only added to Messier's list in 1921, after a note about it was found in Messier's own copy of his catalogue.\n\nBecause we see it from the side, its flat disk looks like a thin line. The dark band across it is a ring of dust that goes all the way round the galaxy. Most of its gas is in that ring, and that is where its new stars form.\n\nThe glow in the middle is a huge, rounded crowd of stars. Around it are nearly 2,000 globular clusters, tight balls of stars between 10 and 13 billion years old, about ten times as many as our Milky Way has. At the very centre is a black hole thought to be as heavy as a billion Suns.\n\nFrom the UAE the Sombrero is a spring target. It climbs to just over 50 degrees above the southern horizon and is highest around midnight in early April.",
+    "footnote": "The data comes from Wade Tubman, who shares it free on AstrophotoMarket. This set is just under four hours with no filter, taken from Colo in New South Wales, Australia, with a Sky-Watcher 200PDS telescope and a ZWO ASI585MC Air camera. I downloaded it and processed it in AstroWizard. The data is shared under a CC BY-NC 4.0 licence, which allows it to be used for non-commercial purposes.",
+    "body_links": [
+      {
+        "text": "AstrophotoMarket",
+        "href": "https://astrophotomarket.com/en/image-details/288/m104-sombrero-galaxy"
+      },
+      {
+        "text": "AstroWizard",
+        "href": "https://astrowizard.lukomatico.com/"
+      },
+      {
+        "text": "CC BY-NC 4.0",
+        "href": "https://creativecommons.org/licenses/by-nc/4.0/"
+      }
+    ],
+    "section": "gallery",
+    "specs": {
+      "telescope": "Sky-Watcher 200PDS",
+      "camera": "ZWO ASI585MC Air",
+      "filter": "None",
+      "integration": "3.8 hours",
+      "location": "Colo, Australia"
+    }
   },
   {
     "file": "images/fighting-dragons-of-ara-ngc6188.webp",
