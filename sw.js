@@ -127,9 +127,10 @@ self.addEventListener('fetch', event => {
 
 async function networkFirst(request) {
   const cache = await caches.open(CACHE_VERSION);
-  // Bypass the browser HTTP cache entirely for HTML, CSS, JS
+  // HTML, CSS, JS: always check with the server for a newer copy, but only
+  // download it if it has changed
   const fetchRequest = request.mode === 'navigate' || /\.(html|css|js)$/i.test(new URL(request.url).pathname)
-    ? new Request(request, { cache: 'no-store' })
+    ? new Request(request, { cache: 'no-cache' })
     : request;
   try {
     const response = await fetch(fetchRequest);
