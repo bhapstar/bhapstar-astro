@@ -772,7 +772,7 @@
   }
 
   music.loop = true;
-  music.preload = 'auto';
+  music.preload = 'metadata';
   music.addEventListener('loadedmetadata', () => {
     if (musicOk) return;
     let pos = NaN;

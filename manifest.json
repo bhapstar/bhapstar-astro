@@ -48,10 +48,10 @@
   ],
   "shortcuts": [
     {
-      "name": "Start Here",
+      "name": "Tonight",
       "short_name": "Tonight",
       "description": "What is worth pointing at tonight",
-      "url": "/start-here.html"
+      "url": "/tonight.html"
     },
     {
       "name": "Gallery",
