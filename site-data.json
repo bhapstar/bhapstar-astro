@@ -3,7 +3,7 @@
     "section": "_divider",
     "_bar": "==================================================================",
     "_section": "GALLERY",
-    "_count": "37 entries",
+    "_count": "38 entries",
     "_note": [
       "Photographs. Shown on gallery.html and index.html, and rotated",
       "through the six thumbnails on card.html.",
@@ -17,6 +17,35 @@
       "made from data licensed for non-commercial use only."
     ],
     "_bar_end": "=================================================================="
+  },
+  {
+    "file": "images/cosmic-cliffs-ngc3324.webp",
+    "title": "The Cosmic Cliffs (NGC 3324)",
+    "desc": "The glowing edge of a huge hollow in a cloud of gas and dust in Carina, carved out by young, very hot stars, seen by NASA's Roman Space Telescope.",
+    "alt": "Cosmic Cliffs at the edge of NGC 3324 in Carina, a glowing orange ridge of gas with a small dark pillar standing on it and dark dust below, processed from Nancy Grace Roman Space Telescope data",
+    "type": "nebulae",
+    "slug": "cosmic-cliffs-ngc3324",
+    "shuffle": true,
+    "no_prints": true,
+    "date": "23-12-2026",
+    "intro": "The Cosmic Cliffs look like a range of mountains, but they are the edge of a huge hollow in a cloud of gas and dust. They are part of NGC 3324, in the southern constellation Carina.",
+    "body": "The Cosmic Cliffs lie about 7,600 light-years away, at the north-west corner of the Carina Nebula. James Dunlop first listed NGC 3324 in 1826. The cliffs became famous in July 2022, as one of the first pictures from the James Webb Space Telescope.\n\nThe hollow was carved by very big, hot young stars. Their ultraviolet light and strong winds push the gas away and slowly wear down the wall around them. The bright ridge running across the picture is where that light meets the thicker cloud.\n\nThe small dark pillar standing on the ridge is a denser clump of gas and dust. It is wearing away more slowly than the cloud around it, so it still stands above the rest.\n\nThe long spikes on the bright stars are not really there in space. They are made by light bending around parts inside the telescope. Roman gives its bright stars 12 spikes.\n\nThe colours are not what your eye would see. Roman sees mostly infrared light, which is invisible to us, so the colours are added during processing.\n\nFrom the UAE the Cosmic Cliffs stay very low. They climb only 6 to 8 degrees above the southern horizon and are highest around midnight in early March, so they need a completely clear view to the south.",
+    "footnote": "The data comes from NASA's Nancy Grace Roman Space Telescope, which launched in August 2026 and released its first pictures in December 2026. All of its data is free for anyone to download. I processed it in AstroWizard. Data credit: NASA, STScI, Caltech/IPAC.",
+    "body_links": [
+      {
+        "text": "Nancy Grace Roman Space Telescope",
+        "href": "https://science.nasa.gov/mission/roman-space-telescope/"
+      },
+      {
+        "text": "AstroWizard",
+        "href": "https://astrowizard.lukomatico.com/"
+      }
+    ],
+    "section": "gallery",
+    "specs": {
+      "telescope": "Nancy Grace Roman Space Telescope",
+      "camera": "Wide Field Instrument"
+    }
   },
   {
     "file": "images/sombrero-galaxy-m104.webp",
