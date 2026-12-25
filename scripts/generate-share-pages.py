@@ -121,6 +121,83 @@ GEAR_ALIASES = {
     "sv220":                "svbony-sv220-3nm-filter",
 }
 
+# ── Christmas greeting ───────────────────────────────────────────────────────
+# A small "Merry Christmas" card with falling snow, on this one picture page.
+# It shows from 20 to 31 December (visitor's own clock) every year and stays
+# hidden the rest of the time. The card goes by itself after about 6 seconds,
+# or sooner with a tap. The snow never blocks taps or scrolling, and is left
+# out for visitors who ask for reduced motion. To retire it, empty the slug.
+CHRISTMAS_SLUG = "christmas-tree-nebula-ngc2264"
+CHRISTMAS_HTML = r"""<!-- ── Christmas greeting, 20 to 31 December only ── -->
+<style>
+  .xmas { position: fixed; inset: 0; z-index: 99990; overflow: hidden; pointer-events: none;
+    display: grid; place-items: center; padding: 20px; transition: opacity 900ms ease; }
+  .xmas.is-done { opacity: 0; }
+  .xmas-card { position: relative; z-index: 1; pointer-events: auto; cursor: pointer;
+    font-family: var(--font); text-align: center; color: #fff; width: min(330px, 100%);
+    padding: 24px 22px 22px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.22);
+    background: linear-gradient(160deg, rgba(20,83,60,1), rgba(24,14,58,1) 55%, rgba(122,24,52,1));
+    box-shadow: 0 24px 70px rgba(0,0,0,0.65); animation: xmas-in 600ms ease-out both; }
+  .xmas-top { font-size: 40px; line-height: 1.2; }
+  .xmas-title { margin: 8px 0 6px; font-size: 29px; font-weight: 700; line-height: 1.15; }
+  .xmas-text { font-size: 16px; line-height: 1.45; }
+  .xmas-flake { position: absolute; top: -40px; color: #fff; line-height: 1;
+    text-shadow: 0 0 6px rgba(160,200,255,0.8); animation: xmas-fall linear infinite; }
+  @keyframes xmas-in { from { opacity: 0; transform: translateY(18px) scale(0.92); } }
+  @keyframes xmas-fall { to { transform: translate(var(--drift), calc(100vh + 80px)) rotate(300deg); } }
+  @media (prefers-reduced-motion: reduce) { .xmas-card { animation: none; } }
+</style>
+<script>
+(function () {
+  var now = new Date();
+  if (now.getMonth() !== 11 || now.getDate() < 20) return;
+  if (window.self !== window.top) return;   // not inside the slideshow frame
+
+  function greet() {
+    var box = document.createElement('div');
+    box.className = 'xmas';
+    box.innerHTML = '<div class="xmas-card" role="status">'
+      + '<div class="xmas-top" aria-hidden="true">🎅 🎄 🎁</div>'
+      + '<div class="xmas-title">Merry Christmas!</div>'
+      + '<div class="xmas-text">Wishing you clear skies and a very happy new year ✨🔭</div>'
+      + '</div>';
+
+    var still = window.matchMedia
+      && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    for (var i = 0; !still && i < 45; i++) {
+      var f = document.createElement('span');
+      var secs = 5 + Math.random() * 6;
+      f.className = 'xmas-flake';
+      f.setAttribute('aria-hidden', 'true');
+      f.textContent = i % 3 ? '\u2022' : '\u2744\uFE0E';
+      f.style.left = (Math.random() * 100) + '%';
+      f.style.fontSize = (12 + Math.random() * 14) + 'px';
+      f.style.opacity = 0.45 + Math.random() * 0.5;
+      f.style.setProperty('--drift', (Math.random() * 100 - 50) + 'px');
+      f.style.animationDuration = secs + 's';
+      // A negative delay starts each flake part way down, so it is
+      // already snowing when the card appears.
+      f.style.animationDelay = (-Math.random() * secs) + 's';
+      box.appendChild(f);
+    }
+    document.body.appendChild(box);
+
+    function done() {
+      box.classList.add('is-done');
+      setTimeout(function () { box.remove(); }, 1000);
+    }
+    box.firstChild.addEventListener('click', done);
+    setTimeout(done, 6000);
+  }
+
+  // Opened in a background tab: wait until someone is looking.
+  if (!document.hidden) greet();
+  else document.addEventListener('visibilitychange', greet, { once: true });
+})();
+</script>
+"""
+
+
 # ── Capture-detail location linking ──────────────────────────────────────────
 # Imaging sites with a Google Maps pin. A location value containing one of
 # these names (after norm_spec) links to the pin in a new tab. Keep in step
@@ -885,6 +962,8 @@ def build_page(entry, prev_link, next_link, all_photos=None,
                          f'        <p>{footnote_text}</p>\n'
                          '      </aside>\n\n')
 
+    christmas_html = CHRISTMAS_HTML if slug == CHRISTMAS_SLUG else ""
+
     # ── optional "no_prints" ──
     # "no_prints": true keeps a picture out of the print shop. It is for
     # pictures made from data licensed for non-commercial use only. The page
@@ -1501,7 +1580,7 @@ def build_page(entry, prev_link, next_link, all_photos=None,
 <script src="/partials/partials.js"></script>
 {gloss_js}
 <script src="/protect-images.js"></script>
-</body>
+{christmas_html}</body>
 </html>
 """
 
