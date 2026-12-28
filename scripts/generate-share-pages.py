@@ -431,6 +431,43 @@ def thumb_for(file):
     return file
 
 
+def image_size(file):
+    """(width, height) read from a WebP file's header, or None. Done by hand
+    because the site build installs no pip packages, so Pillow is not there."""
+    try:
+        with open(file, "rb") as fh:
+            h = fh.read(30)
+    except OSError:
+        return None
+    if len(h) < 30 or h[:4] != b"RIFF" or h[8:12] != b"WEBP":
+        return None
+    kind = h[12:16]
+    if kind == b"VP8X":
+        return (int.from_bytes(h[24:27], "little") + 1,
+                int.from_bytes(h[27:30], "little") + 1)
+    if kind == b"VP8L":
+        bits = int.from_bytes(h[21:25], "little")
+        return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
+    if kind == b"VP8 ":
+        return (int.from_bytes(h[26:28], "little") & 0x3FFF,
+                int.from_bytes(h[28:30], "little") & 0x3FFF)
+    return None
+
+
+def hold_space(file):
+    """Style attribute for the link around a picture: its size, so the page
+    keeps the right space while it downloads, and its thumbnail to fill that
+    space. Empty if the size cannot be read, which leaves the old behaviour."""
+    size = image_size(file)
+    if not size or not all(size):
+        return ""
+    style = f"--iw:{size[0]};--ih:{size[1]}"
+    thumb = thumb_for(file)
+    if os.path.isfile(thumb):
+        style += f";--thumb:url('/{urllib.parse.quote(thumb)}')"
+    return f' style="{a(style)}"'
+
+
 def url_for(path):
     return path if path.startswith("http") else f"{DOMAIN}/{path}"
 
@@ -731,7 +768,7 @@ def build_page(entry, prev_link, next_link, all_photos=None,
             slides.append(
                 f'          <div class="share-slide{" is-active" if i == 0 else ""}"'
                 f' data-cap="{a(cap)}">'
-                f'<a href="{a(clip_href)}" aria-label="{a(clip_label)}">'
+                f'<a href="{a(clip_href)}" aria-label="{a(clip_label)}"{hold_space(file)}>'
                 f'<img src="/{a(file)}" alt="{a(img_alt or title)}" {eager} '
                 f'decoding="async" draggable="false">{video_hint}</a></div>'
             )
@@ -743,7 +780,7 @@ def build_page(entry, prev_link, next_link, all_photos=None,
                 f'          <div class="share-slide{" is-active" if i == 0 else ""}"'
                 f' data-cap="{a(cap)}">'
                 f'<a class="share-open" data-idx="{gidx}" href="{a(viewer_url)}"'
-                f' aria-label="Open {a(title)} full screen">'
+                f' aria-label="Open {a(title)} full screen"{hold_space(file)}>'
                 f'<img src="/{a(file)}" alt="{a(img_alt or title)}" {eager} '
                 f'decoding="async" draggable="false">{photo_hint}</a></div>'
             )
@@ -778,7 +815,7 @@ def build_page(entry, prev_link, next_link, all_photos=None,
             '          <div class="share-slide is-active">'
             f'<a class="share-open" data-idx="{gidx_a}" data-idx-a="{gidx_a}"'
             f' data-idx-b="{gidx_b}" href="{a(viewer_url)}"'
-            f' aria-label="Open {a(title)} full screen">'
+            f' aria-label="Open {a(title)} full screen"{hold_space(file_a)}>'
             f'<img src="/{a(file_a)}" alt="{a(alt_a or title)}" loading="eager"'
             ' fetchpriority="high" decoding="async" draggable="false">'
             f'<img class="cmp-top" src="/{a(file_b)}" alt="{a(alt_b or title)}"'
@@ -895,6 +932,20 @@ def build_page(entry, prev_link, next_link, all_photos=None,
             '\n      <p class="share-date">Stills from the time-lapse videos - '
             'watch them in the gallery viewer below.</p>'
         )
+    # Keeps the "view full screen" pill off the picture until the full version
+    # has arrived. Until then the thumbnail set by hold_space() is showing.
+    figures_html += (
+        "\n      <script>\n"
+        "        document.querySelectorAll('.share-slide > a').forEach(function(link){\n"
+        "          var img = link.querySelector('img');\n"
+        "          if (!img || img.complete) return;\n"
+        "          function done(){ link.classList.remove('is-loading'); }\n"
+        "          link.classList.add('is-loading');\n"
+        "          img.addEventListener('load', done);\n"
+        "          img.addEventListener('error', done);\n"
+        "        });\n"
+        "      </script>"
+    )
     figures_html += order_script
 
     # ── write-up ──

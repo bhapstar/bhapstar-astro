@@ -8418,6 +8418,22 @@ html[data-theme="light"] .cell.revealed .n8 { color: #9d174d; }
                   0 10px 44px rgba(167,139,250,0.28),
                   0 4px 18px rgba(96,165,250,0.16);
     }
+    /* Space held for a picture while it downloads. The share page generator
+       puts the picture's size and thumbnail on the link, so the box is the
+       right shape from the start, with the thumbnail showing until the full
+       picture covers it. Same limits as above: the column width, 72% of the
+       screen height, and never larger than the picture itself. */
+    .share-figure{ --cap: 72vh; }
+    @supports (height: 1svh){ .share-figure{ --cap: 72svh; } }
+    .share-slide > a[style*="--iw"]{
+      width: min(var(--iw) * 1px, var(--cap) * var(--iw) / var(--ih));
+    }
+    .share-slide > a[style*="--iw"] > img:first-child{
+      width: 100%; max-height: none;
+      aspect-ratio: var(--iw) / var(--ih); object-fit: cover;
+      background: var(--thumb, none) center / cover no-repeat;
+    }
+    .share-slide > a.is-loading .share-hint{ display: none; }
     /* Light theme: a soft, clearly visible drop shadow. */
     html[data-theme="light"] .share-figure img{
       box-shadow: 0 20px 50px rgba(0,0,0,0.35),
