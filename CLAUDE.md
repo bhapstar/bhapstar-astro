@@ -116,6 +116,13 @@ Things that bite:
   it. A missing file prints a `!` warning in the share stage.
 - Never guess equipment attribution. Check the `specs` field on the gallery
   entry rather than inferring from the image.
+- **"Find it in the sky" button.** The share stage reads the first catalogue
+  name in brackets in a gallery title, from the list in `_SKY_CATALOGUES` in
+  `scripts/generate-share-pages.py`, and links it to Stellarium. A picture
+  that is not one object needs a name in `SKY_NAMES` there (or `None` to go
+  without on purpose). A page left without a button prints a `!` line at the
+  end of the share stage. After adding or changing a gallery entry, check for
+  that line and tell Bob in the chat if one appears.
 
 ---
 

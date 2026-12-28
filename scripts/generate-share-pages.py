@@ -225,13 +225,15 @@ def location_href(key, value):
 # sky right now (and, if it is below the horizon, when it rises).
 #
 # The object comes from the first catalogue name in brackets in the title:
-# (M42), (NGC 6188), (IC 1396A), (B33), (vdB 152). Stellarium Web turns
+# (M42), (NGC 6188), (IC 1396A), (B33), (vdB 152), (Sh2-106), (Abell 39).
+# _SKY_CATALOGUES lists every catalogue the title can use. Stellarium Web turns
 # /sky/skysource/<name> into its own page for that object and keeps the fov.
 #
 # SKY_NAMES overrides that by slug: give a name for a picture whose title has
-# no catalogue name, or None to drop the button. Pictures that are not one
-# object (Milky Way, star trails, meteors, comets) have no catalogue name in
-# the title, so they get no button unless added here.
+# no catalogue name, or None to drop the button on purpose. Pictures that are
+# not one object (Milky Way, star trails, meteors) have no catalogue name in
+# the title, so they need a name here. A page left with no button that is not
+# set to None here gets a "!" warning at the end of the share stage.
 STELLARIUM_URL = "https://stellarium.com/sky/skysource/{name}?fov={fov}"
 SKY_FOV = 60  # degrees across: wide enough to show the stars around it
 SKY_NAMES = {
@@ -251,8 +253,31 @@ SKY_NAMES = {
     # Star trails circle the celestial pole, right next to Polaris.
     "star-trails-stills": "Polaris",
     "star-trails-videos": "Polaris",
+    # Each comet is only in the sky for a few weeks, so there is nothing
+    # fixed to point at.
+    "comets": None,
 }
-_SKY_DESIGNATION = re.compile(r"\b(M|NGC|IC|B|Sh2-|vdB)\s?(\d+[A-Z]?)\b")
+# Catalogue name as written in a title -> prefix sent to Stellarium.
+_SKY_CATALOGUES = {
+    "M": "M", "Messier": "M",
+    "NGC": "NGC", "IC": "IC",
+    "B": "B", "Barnard": "B",
+    "Sh2-": "Sh2-", "Sh 2-": "Sh2-",
+    "vdB": "vdB",
+    "C": "C", "Caldwell": "C",
+    "LDN": "LDN", "LBN": "LBN",
+    "Abell": "Abell",
+    "Cr": "Cr", "Collinder": "Cr",
+    "Mel": "Mel", "Melotte": "Mel",
+    "Tr": "Tr", "Trumpler": "Tr",
+    "Ced": "Ced", "RCW": "RCW", "Gum": "Gum", "Stock": "Stock",
+    "Arp": "Arp", "HCG": "HCG", "Hickson": "HCG",
+    "UGC": "UGC", "PGC": "PGC",
+}
+_SKY_DESIGNATION = re.compile(
+    r"\b(" + "|".join(re.escape(k) for k in
+                       sorted(_SKY_CATALOGUES, key=len, reverse=True))
+    + r")\s?(\d+[A-Z]?)\b")
 _SKY_LINKED = []   # slugs with a button, for the run summary
 _SKY_NONE = []     # slugs without one
 
@@ -265,7 +290,7 @@ def sky_name(entry):
     for group in re.findall(r"\(([^)]*)\)", entry.get("title") or ""):
         m = _SKY_DESIGNATION.search(group)
         if m:
-            return m.group(1) + m.group(2)
+            return _SKY_CATALOGUES[m.group(1)] + m.group(2)
     return None
 
 
@@ -1703,6 +1728,11 @@ def main():
           + (f", skipped {skipped} (no cover image)" if skipped else ""))
     print(f"  Find it in the sky: {len(_SKY_LINKED)} pages"
           + (f", none on {', '.join(_SKY_NONE)}" if _SKY_NONE else ""))
+    for slug in _SKY_NONE:
+        if slug not in SKY_NAMES:
+            print(f"  ! {slug}: no \"Find it in the sky\" button. Put a catalogue "
+                  "name in brackets in the title, like (NGC 7000), or give the "
+                  "page a name in SKY_NAMES in scripts/generate-share-pages.py")
 
     if _GEAR_NO_PAGE:
         print("  Gear matched but no page in "
