@@ -225,7 +225,7 @@ def location_href(key, value):
 # sky right now (and, if it is below the horizon, when it rises).
 #
 # The object comes from the first catalogue name in brackets in the title:
-# (M42), (NGC 6188), (IC 1396A), (B33), (vdB 152), (Sh2-106), (Abell 39).
+# (M42), (NGC 6188), (IC 1396A), (B33), (LBN 531), (Sh2-106), (Abell 39).
 # _SKY_CATALOGUES lists every catalogue the title can use. Stellarium Web turns
 # /sky/skysource/<name> into its own page for that object and keeps the fov.
 #
@@ -235,6 +235,11 @@ def location_href(key, value):
 # the title, so they need a name here. A page left with no button that is not
 # set to None here gets a "!" warning at the end of the share stage.
 STELLARIUM_URL = "https://stellarium.com/sky/skysource/{name}?fov={fov}"
+# Barnard, LBN and LDN objects are found on Stellarium's object pages instead,
+# addressed like /sky/object/lbn-531. A SKY_NAMES value can also be a full
+# link like this, used as it is.
+STELLARIUM_OBJECT_URL = "https://stellarium.com/sky/object/{slug}"
+_SKY_OBJECT_PAGES = {"B", "LBN", "LDN"}
 SKY_FOV = 60  # degrees across: wide enough to show the stars around it
 SKY_NAMES = {
     "the-sun":  "Sun",
@@ -256,6 +261,8 @@ SKY_NAMES = {
     # Each comet is only in the sky for a few weeks, so there is nothing
     # fixed to point at.
     "comets": None,
+    # Stellarium has no vdB names. LBN 531 is the same nebula as vdB 152.
+    "wolfs-cave-nebula-vdb152": STELLARIUM_OBJECT_URL.format(slug="lbn-531"),
 }
 # Catalogue name as written in a title -> prefix sent to Stellarium.
 _SKY_CATALOGUES = {
@@ -263,7 +270,6 @@ _SKY_CATALOGUES = {
     "NGC": "NGC", "IC": "IC",
     "B": "B", "Barnard": "B",
     "Sh2-": "Sh2-", "Sh 2-": "Sh2-",
-    "vdB": "vdB",
     "C": "C", "Caldwell": "C",
     "LDN": "LDN", "LBN": "LBN",
     "Abell": "Abell",
@@ -290,7 +296,11 @@ def sky_name(entry):
     for group in re.findall(r"\(([^)]*)\)", entry.get("title") or ""):
         m = _SKY_DESIGNATION.search(group)
         if m:
-            return _SKY_CATALOGUES[m.group(1)] + m.group(2)
+            prefix = _SKY_CATALOGUES[m.group(1)]
+            if prefix in _SKY_OBJECT_PAGES:
+                return STELLARIUM_OBJECT_URL.format(
+                    slug=f"{prefix.lower()}-{m.group(2).lower()}")
+            return prefix + m.group(2)
     return None
 
 
@@ -299,6 +309,8 @@ def sky_href(entry):
     name = sky_name(entry)
     if not name:
         return None
+    if name.startswith("http"):
+        return name
     return STELLARIUM_URL.format(name=urllib.parse.quote(name), fov=SKY_FOV)
 
 
