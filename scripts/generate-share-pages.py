@@ -762,12 +762,12 @@ def build_page(entry, prev_link, next_link, all_photos=None,
 
     peeks = peek_card(prev_link, "prev") + peek_card(next_link, "next")
 
-    # Previous / next follow the gallery page's order for this visit. The
-    # links above are baked in site-data.json order and stay as the no-script
-    # fallback; this rebuilds the bar above the title and the peek cards from
-    # the order the gallery saved for the tab ("shuffle": true entries first,
-    # dealt fresh on each gallery visit). Landing here without the gallery
-    # deals the same kind of order and saves it, so every page agrees.
+    # Previous / next follow the gallery page's order for the week. The links
+    # above are baked in site-data.json order and stay as the no-script
+    # fallback; this rebuilds the bar above the title and the peek cards with
+    # "shuffle": true entries first, in an order that changes every Monday at
+    # 07:00 UAE time (03:00 UTC). weeklyKey is the same function as in
+    # gallery.html and slideshow.html: change all three together.
     # window.bhapGalleryRank passes the order on to the lightbox arrows.
     order_script = ""
     if nav_list and len(nav_list) > 1:
@@ -777,24 +777,18 @@ def build_page(entry, prev_link, next_link, all_photos=None,
             "        (function(){\n"
             f"          var list = {nav_json};\n"
             f"          var here = {json.dumps(slug)}, dir = '/{OUT_DIR}/';\n"
-            "          var KEY = 'bhapstar:galleryOrder', saved = null;\n"
-            "          try { saved = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) {}\n"
-            "          if (!Array.isArray(saved) || !saved.length) {\n"
-            "            var mixed = [], rest = [];\n"
-            "            list.forEach(function(e){ (e.x ? mixed : rest).push(e.s); });\n"
-            "            for (var i = mixed.length - 1; i > 0; i--) {\n"
-            "              var j = Math.floor(Math.random() * (i + 1));\n"
-            "              var tmp = mixed[i]; mixed[i] = mixed[j]; mixed[j] = tmp;\n"
-            "            }\n"
-            "            saved = mixed.concat(rest);\n"
-            "            try { sessionStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}\n"
+            "          function weeklyKey(slug) {\n"
+            "            var week = Math.floor((Date.now() - 356400000) / 604800000);\n"
+            "            var s = week + ':' + slug, h = 2166136261;\n"
+            "            for (var i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);\n"
+            "            h = Math.imul(h ^ (h >>> 15), 2246822519);\n"
+            "            h = Math.imul(h ^ (h >>> 13), 3266489917);\n"
+            "            return (h ^ (h >>> 16)) >>> 0;\n"
             "          }\n"
-            "          var rank = Object.create(null);\n"
-            "          saved.forEach(function(s, i){ if (s && !(s in rank)) rank[s] = i; });\n"
-            "          var order = list.map(function(e, k){\n"
-            "            return { e: e, k: k, r: (e.s in rank) ? rank[e.s] : saved.length + k };\n"
-            "          }).sort(function(p, q){ return p.r - q.r || p.k - q.k; })\n"
-            "            .map(function(x){ return x.e; });\n"
+            "          var mixed = [], rest = [];\n"
+            "          list.forEach(function(e){ (e.x ? mixed : rest).push(e); });\n"
+            "          mixed.sort(function(p, q){ return weeklyKey(p.s) - weeklyKey(q.s); });\n"
+            "          var order = mixed.concat(rest);\n"
             "          window.bhapGalleryRank = Object.create(null);\n"
             "          var at = -1;\n"
             "          order.forEach(function(e, n){\n"
@@ -1210,7 +1204,7 @@ def build_page(entry, prev_link, next_link, all_photos=None,
             "  <script>\n"
             "    (function(){\n"
             f"      var media = {lb_json};\n"
-            "      /* Cycle in the gallery order for this visit (see the script after\n"
+            "      /* Cycle in the gallery order for the week (see the script after\n"
             "         the figures). data-idx still counts in site-data.json order, so\n"
             "         moved[] maps it to the photo's place in the new order. */\n"
             "      var moved = [];\n"
@@ -1639,7 +1633,7 @@ def main():
         return None
 
     # Every gallery item in site-data.json order, for the script that puts
-    # previous / next in the gallery's order for the visit. s: slug, t: title,
+    # previous / next in the gallery's order for the week. s: slug, t: title,
     # i: peek card image (blank draws no card), x: shown first and shuffled.
     nav_list = []
     for e in pageable:

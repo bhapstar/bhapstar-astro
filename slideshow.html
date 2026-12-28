@@ -221,35 +221,23 @@
   cinema = true;
 
   /* ── Entry order ──
-     Matches the gallery page. The gallery shows its "shuffle": true
-     entries first in a new random order on each visit and saves that
-     order for this tab, so the Slideshow button plays the same order.
-     With no saved order (slideshow opened another way), the same rule
-     is applied here: flagged entries first in a random order, then the
-     rest in site-data.json order, and saved for the tab the same way. */
-  const KEY_ORDER = 'bhapstar:galleryOrder';
+     Matches the gallery page: "shuffle": true entries first, in an order
+     that changes every Monday at 07:00 UAE time (03:00 UTC), then the rest
+     in site-data.json order. The same function is in gallery.html and
+     scripts/generate-share-pages.py: change all three together. */
+  function weeklyKey(slug) {
+    var week = Math.floor((Date.now() - 356400000) / 604800000);
+    var s = week + ':' + slug, h = 2166136261;
+    for (var i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+    h = Math.imul(h ^ (h >>> 15), 2246822519);
+    h = Math.imul(h ^ (h >>> 13), 3266489917);
+    return (h ^ (h >>> 16)) >>> 0;
+  }
   function orderEntries(all) {
     const gallery = all.filter(e => (e.section || 'gallery') === 'gallery');
-    let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem(KEY_ORDER) || 'null'); } catch (e) {}
-    if (Array.isArray(saved) && saved.length) {
-      const rank = new Map();
-      saved.forEach((slug, i) => { if (slug && !rank.has(slug)) rank.set(slug, i); });
-      // Entries added since the order was saved keep their place, at the end
-      return gallery
-        .map((e, i) => ({ e, i, r: rank.has(e.slug) ? rank.get(e.slug) : saved.length + i }))
-        .sort((a, b) => a.r - b.r || a.i - b.i)
-        .map(x => x.e);
-    }
-    const mixed = gallery.filter(e => e.shuffle);
-    for (let i = mixed.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [mixed[i], mixed[j]] = [mixed[j], mixed[i]];
-    }
-    const dealt = mixed.concat(gallery.filter(e => !e.shuffle));
-    // Saved so a picture page opened from here (tap the title) agrees
-    try { sessionStorage.setItem(KEY_ORDER, JSON.stringify(dealt.map(e => e.slug || ''))); } catch (e) {}
-    return dealt;
+    const mixed = gallery.filter(e => e.shuffle)
+                         .sort((a, b) => weeklyKey(a.slug) - weeklyKey(b.slug));
+    return mixed.concat(gallery.filter(e => !e.shuffle));
   }
 
   /* ── Build the slide list ── */

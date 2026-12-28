@@ -1556,6 +1556,21 @@
     els.forEach(el => io.observe(el));
   }
 
+  /* ── Weekly order ──
+     Gives each picture a number that is the same for every visitor and
+     changes on Monday at 07:00 UAE time (03:00 UTC). 356400000 is the first
+     such Monday, 5 Jan 1970, in ms; 604800000 is one week. Pictures sort by
+     this number. The same function is in slideshow.html and
+     scripts/generate-share-pages.py: change all three together. */
+  function weeklyKey(slug) {
+    var week = Math.floor((Date.now() - 356400000) / 604800000);
+    var s = week + ':' + slug, h = 2166136261;
+    for (var i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+    h = Math.imul(h ^ (h >>> 15), 2246822519);
+    h = Math.imul(h ^ (h >>> 13), 3266489917);
+    return (h ^ (h >>> 16)) >>> 0;
+  }
+
   /* ── Load gallery data ── */
   async function loadData() {
     try {
@@ -1564,18 +1579,11 @@
       const all = await res.json();
       // site-data.json now holds both gallery and gear entries; keep ours.
       items = all.filter(it => (it.section || 'gallery') === 'gallery');
-      // Entries flagged "shuffle": true lead the page in a new random order
-      // on every visit; the rest follow in site-data.json order.
-      const mixed = items.filter(it => it.shuffle);
-      for (let i = mixed.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [mixed[i], mixed[j]] = [mixed[j], mixed[i]];
-      }
+      // Entries flagged "shuffle": true lead the page in an order that changes
+      // every Monday at 07:00 UAE time; the rest follow in site-data.json order.
+      const mixed = items.filter(it => it.shuffle)
+                         .sort((a, b) => weeklyKey(a.slug) - weeklyKey(b.slug));
       items = mixed.concat(items.filter(it => !it.shuffle));
-      // The Slideshow button plays in this same order (read by slideshow.html)
-      try {
-        sessionStorage.setItem('bhapstar:galleryOrder', JSON.stringify(items.map(it => it.slug || '')));
-      } catch (e) {}
       init();
     } catch (err) {
       console.error('Gallery data load error:', err);
