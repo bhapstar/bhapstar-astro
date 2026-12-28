@@ -12,7 +12,7 @@ const IS_DEV = location.hostname === 'localhost' || location.hostname === '127.0
 
 if (!IS_DEV) {
 
-const CACHE_VERSION = 'bhapstar-a9618fd';
+const CACHE_VERSION = 'bhapstar-f42e5a8';
 
 // Core shell — cached on install
 const SHELL_ASSETS = [
