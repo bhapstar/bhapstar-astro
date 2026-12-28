@@ -225,7 +225,7 @@ def location_href(key, value):
 # sky right now (and, if it is below the horizon, when it rises).
 #
 # The object comes from the first catalogue name in brackets in the title:
-# (M42), (NGC 6188), (IC 1396A), (B33). Stellarium Web turns
+# (M42), (NGC 6188), (IC 1396A), (B33), (vdB 152). Stellarium Web turns
 # /sky/skysource/<name> into its own page for that object and keeps the fov.
 #
 # SKY_NAMES overrides that by slug: give a name for a picture whose title has
@@ -240,8 +240,19 @@ SKY_NAMES = {
     # Stellarium files NGC 2244 as the cluster ("Harp Cluster"); NGC 2237
     # is its entry for the nebula, which shows as "Rosette Nebula".
     "rosette-nebula-ngc2244": "NGC2237",
+    # Milky Way pictures look toward the galaxy's centre. M8, the Lagoon
+    # Nebula, sits in the bright star clouds there, so the wide view around
+    # it shows the core.
+    "the-milky-way": "M8",
+    "milky-way-and-stardust": "M8",
+    "milky-way-and-me": "M8",
+    # Geminid meteors fan out from a point near Castor.
+    "geminids-meteor-shower": "Castor",
+    # Star trails circle the celestial pole, right next to Polaris.
+    "star-trails-stills": "Polaris",
+    "star-trails-videos": "Polaris",
 }
-_SKY_DESIGNATION = re.compile(r"\b(M|NGC|IC|B|Sh2-)\s?(\d+[A-Z]?)\b")
+_SKY_DESIGNATION = re.compile(r"\b(M|NGC|IC|B|Sh2-|vdB)\s?(\d+[A-Z]?)\b")
 _SKY_LINKED = []   # slugs with a button, for the run summary
 _SKY_NONE = []     # slugs without one
 
