@@ -15,9 +15,10 @@
       "button on the share page, no Prints link in the structured data, and",
       "left out of prints.html and print-simulator.html. Used for pictures",
       "made from data licensed for non-commercial use only.",
-      "On those entries \"data_credit\" names whose data it is and",
-      "\"license_url\" links its terms (leave it out to use the picture's own",
-      "page). Both only feed the structured data that Google reads."
+      "On those entries \"license_url\" links the data's terms (leave it out",
+      "to use the picture's own page). \"data_credit\" names whose data it is",
+      "and works on any entry, for sale or not. Both only feed the",
+      "structured data that Google reads."
     ],
     "_bar_end": "=================================================================="
   },
@@ -53,7 +54,6 @@
     "type": "nebulae",
     "slug": "cosmic-cliffs-ngc3324",
     "shuffle": true,
-    "no_prints": true,
     "data_credit": "NASA, STScI, Caltech/IPAC",
     "date": "23-12-2026",
     "intro": "The Cosmic Cliffs look like a range of mountains, but they are the edge of a huge hollow in a cloud of gas and dust. They are part of NGC 3324, in the southern constellation Carina.",
