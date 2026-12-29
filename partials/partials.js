@@ -553,7 +553,12 @@ const HIDE_FIELD_NOTES = true;
 
     /* ─────────────────────────────────────────
        HERO STAR PARTICLE CANVAS
-       - Only runs when .hero exists (index page)
+       - Runs on the homepage hero (.hero) and on the
+         A Night Out timeline (.night, articles.html)
+       - On .night the section is far taller than the
+         screen, so star numbers scale with its height,
+         only the part on screen is drawn, and comets
+         are aimed at the part on screen
        - Draws 160 slowly fading stars on a
          <canvas> layered above the bg slideshow
        - Each star gently breathes in and out
@@ -572,18 +577,44 @@ const HIDE_FIELD_NOTES = true;
          view, so it is not drawing for nobody
     ───────────────────────────────────────── */
     (function initHeroStars() {
-      const hero = document.querySelector('.hero');
+      const night = document.querySelector('.page-articles .night');
+      const hero  = document.querySelector('.hero') || night;
       if (!hero) return;
+      const isNight = hero === night;
       if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
 
       const canvas = document.createElement('canvas');
-      canvas.id    = 'heroStars';
+      canvas.id    = isNight ? 'nightStars' : 'heroStars';
       canvas.setAttribute('aria-hidden', 'true');
       hero.prepend(canvas);   // sits below content, above bg layers
+      // Swaps the fixed CSS stars for these. Without JS, or with reduced
+      // motion set, the fixed ones stay.
+      if (isNight) hero.classList.add('has-live-stars');
 
       const ctx = canvas.getContext('2d');
       let W, H, stars = [], raf;
-      const COUNT = 160;
+      const COUNT = 160;      // per screenful on .night, in total on .hero
+
+      // The slice of the canvas that is on screen, in canvas pixels. The
+      // hero is about one screen tall, so there it is always the whole thing.
+      let viewY = 0, viewH = 0;
+      const VIEW_MARGIN = 400;   // px drawn beyond the screen, for fast scrolls
+      function updateView() {
+        if (!isNight) { viewY = 0; viewH = H; return; }
+        const top = hero.getBoundingClientRect().top;
+        viewY = Math.min(H, Math.max(0, -top));
+        viewH = Math.max(0, Math.min(H, window.innerHeight - top) - viewY);
+      }
+
+      // On .night the sky is still light at dusk and dawn, so stars are
+      // fainter towards both ends: left and right on wide screens, top and
+      // bottom where the night runs down the page (under 1100px, as in
+      // styles.css).
+      function skyDark(x, y) {
+        if (!isNight) return 1;
+        const p = window.innerWidth < 1100 ? y / H : x / W;
+        return 0.4 + 0.6 * Math.min(1, p / 0.3, (1 - p) / 0.3);
+      }
 
       // Comets. Arrivals are frequent enough that two are often in frame at
       // once; the cap stops a run of long, slow ones from stacking up.
@@ -679,7 +710,10 @@ const HIDE_FIELD_NOTES = true;
       }
 
       function build() {
-        stars = Array.from({ length: COUNT }, () => ({
+        const count = isNight
+          ? Math.min(800, Math.round(COUNT * Math.max(1, H / window.innerHeight)))
+          : COUNT;
+        stars = Array.from({ length: count }, () => ({
           x:      rand(0, W),
           y:      rand(0, H),
           r:      rand(0.75, 2.5),
@@ -705,7 +739,10 @@ const HIDE_FIELD_NOTES = true;
           // Filled in by addSpike below for the few stars that qualify
           spike:   0,
         }));
-        for (const st of stars) addSpike(st);
+        for (const st of stars) {
+          addSpike(st);
+          st.peak *= skyDark(st.x, st.y);
+        }
       }
 
       /* A comet starts just outside one edge and is aimed at a random point
@@ -717,17 +754,17 @@ const HIDE_FIELD_NOTES = true;
         const margin = 90;
         const edge = Math.floor(rand(0, 4));
         let x, y;
-        if (edge === 0)      { x = rand(-margin, W + margin); y = -margin; }
-        else if (edge === 1) { x = W + margin; y = rand(-margin, H + margin); }
-        else if (edge === 2) { x = rand(-margin, W + margin); y = H + margin; }
-        else                 { x = -margin; y = rand(-margin, H + margin); }
+        if (edge === 0)      { x = rand(-margin, W + margin); y = viewY - margin; }
+        else if (edge === 1) { x = W + margin; y = viewY + rand(-margin, viewH + margin); }
+        else if (edge === 2) { x = rand(-margin, W + margin); y = viewY + viewH + margin; }
+        else                 { x = -margin; y = viewY + rand(-margin, viewH + margin); }
 
         const tx = rand(W * 0.15, W * 0.85);
-        const ty = rand(H * 0.15, H * 0.85);
+        const ty = viewY + rand(viewH * 0.15, viewH * 0.85);
         const dx = tx - x, dy = ty - y;
         const dist = Math.hypot(dx, dy) || 1;
         const speed = rand(0.16, 0.50);          // px per millisecond
-        const span  = dist + rand(0.25, 0.85) * Math.hypot(W, H);
+        const span  = dist + rand(0.25, 0.85) * Math.hypot(W, viewH);
 
         /* Heads stay small and near uniform on purpose: at hero scale a large
            nucleus reads as a blob rather than a comet. The variety comes from
@@ -814,6 +851,7 @@ const HIDE_FIELD_NOTES = true;
       function draw(t) {
         ctx.clearRect(0, 0, W, H);
         for (const s of stars) {
+          if (s.y < viewY - VIEW_MARGIN || s.y > viewY + viewH + VIEW_MARGIN) continue;
           // sin oscillates between -1 and 1; remap to 0–1 for a clean fade
           const wave = 0.5 + 0.5 * Math.sin(t * s.speed * 1000 + s.phase);
           // Fade from near-zero (0.04) up to each star's individual peak
@@ -851,6 +889,7 @@ const HIDE_FIELD_NOTES = true;
         const dt = lastFrame ? Math.min(t - lastFrame, 50) : 16;
         lastFrame = t;
 
+        updateView();
         draw(t);   // clears the canvas and repaints the stars
 
         if (!nextComet) nextComet = t + rand(COMET_FIRST_MIN, COMET_FIRST_MAX);
@@ -885,15 +924,21 @@ const HIDE_FIELD_NOTES = true;
 
       // Debounced resize — avoids thrashing on every pixel of a drag resize
       let resizeTimer;
-      window.addEventListener('resize', () => {
+      function onResize() {
         clearTimeout(resizeTimer);
         resizeTimer = setTimeout(() => {
+          // A phone's address bar sliding away while scrolling fires resize
+          // too. The timeline has not changed size, so its stars stay put.
+          if (isNight && hero.offsetWidth === W && hero.offsetHeight === H) return;
           const wasRunning = running;
           stop();
           resize();
           if (wasRunning) start();
         }, 120);
-      });
+      }
+      window.addEventListener('resize', onResize);
+      // The timeline can also change height by itself, as the font loads
+      if (isNight && 'ResizeObserver' in window) new ResizeObserver(onResize).observe(hero);
 
       if ('IntersectionObserver' in window) {
         // Fires once straight away with the current state, which starts the
