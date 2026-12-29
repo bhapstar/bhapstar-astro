@@ -259,7 +259,7 @@
     .rule{
       width:56px; height:4px; border-radius:2px;
       background:var(--grad); background-size:300% 100%;
-      animation:gradientRoll 4s linear infinite reverse;
+      animation:gradientRoll 6s linear infinite reverse;
       margin-bottom:14px;
     }
     h1{
@@ -268,13 +268,13 @@
       background:var(--grad); background-size:300% 100%;
       -webkit-background-clip:text; background-clip:text;
       -webkit-text-fill-color:transparent; color:transparent;
-      animation:gradientRoll 4s linear infinite reverse;
+      animation:gradientRoll 6s linear infinite reverse;
       padding-bottom:.12em; margin-bottom:-.12em;
     }
     .role{ color:var(--face-muted); font-size:14px; margin:3px 0 20px; font-weight:300 }
     @keyframes gradientRoll{
       0%   { background-position:0% 50% }
-      100% { background-position:100% 50% }
+      100% { background-position:150% 50% }
     }
 
     /* ─────────── Buttons ─────────── */
@@ -301,7 +301,7 @@
       background:var(--grad); background-size:300% 100%;
       -webkit-background-clip:text; background-clip:text;
       -webkit-text-fill-color:transparent; color:transparent;
-      animation:gradientRoll 4s linear infinite reverse;
+      animation:gradientRoll 6s linear infinite reverse;
       /* background-clip crops to the content box and would shear descenders */
       padding-bottom:.10em; margin-bottom:-.10em;
     }
@@ -314,12 +314,12 @@
     /* ── Scrolling-gradient buttons ──
        Same fixed gradient as .fc-btn on field-cards.html (--fc-grad, not
        --grad — that one changes with the theme, .fc-btn doesn't), reversed
-       so it flows left to right like the site's buttons, at the same 5s pace. Label is
+       so it flows left to right like the site's buttons, at the same pace. Label is
        plain white here rather than clipped to its own gradient, since that
        would fight with the moving background under it. */
     .btn.grad{
       background:var(--fc-grad); background-size:300% 100%;
-      animation:gradientRoll 5s linear infinite reverse;
+      animation:gradientRoll 7.5s linear infinite reverse;
       border-color:transparent; color:#fff;
     }
     .btn.grad .btn-label{
@@ -333,7 +333,7 @@
        rotate property rather than transform, so it doesn't fight the hover
        lift below, which still animates transform. */
     .btn.grad.rock{
-      animation:gradientRoll 5s linear infinite reverse, rock 1.5s ease-in-out infinite alternate;
+      animation:gradientRoll 7.5s linear infinite reverse, rock 1.5s ease-in-out infinite alternate;
     }
     @keyframes rock{
       from { rotate:-1deg }

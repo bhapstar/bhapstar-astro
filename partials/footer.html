@@ -10,19 +10,19 @@
      - © line, brand and icons all use the same moving gradient
        as the nav links. The icons take it from #footerIconGrad
        below, which copies the CSS gradientRoll animation
-       (same colours, 300% width, 4s, reversed)
+       (same colours, 300% width, 6s, reversed)
 ========================= -->
 <footer>
   <svg class="footer-defs" aria-hidden="true" focusable="false">
     <defs>
-      <linearGradient id="footerIconGrad" gradientUnits="userSpaceOnUse" x1="-48" y1="0" x2="24" y2="0">
+      <linearGradient id="footerIconGrad" gradientUnits="userSpaceOnUse" spreadMethod="repeat" x1="-48" y1="0" x2="24" y2="0">
         <stop offset="0" stop-color="#a78bfa"/>
         <stop offset="0.25" stop-color="#60a5fa"/>
         <stop offset="0.5" stop-color="#f472b6"/>
         <stop offset="0.75" stop-color="#60a5fa"/>
         <stop offset="1" stop-color="#a78bfa"/>
-        <animate attributeName="x1" values="-48;0" dur="4s" repeatCount="indefinite"/>
-        <animate attributeName="x2" values="24;72" dur="4s" repeatCount="indefinite"/>
+        <animate attributeName="x1" values="-48;24" dur="6s" repeatCount="indefinite"/>
+        <animate attributeName="x2" values="24;96" dur="6s" repeatCount="indefinite"/>
       </linearGradient>
     </defs>
   </svg>

@@ -238,7 +238,7 @@ header{
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  animation: gradientRoll 4s linear infinite reverse;
+  animation: gradientRoll 6s linear infinite reverse;
 }
 .brand .sub{
   font-size: 10px;
@@ -249,7 +249,7 @@ header{
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  animation: gradientRoll 4s linear infinite reverse;
+  animation: gradientRoll 6s linear infinite reverse;
 }
 
 /* Aurora shimmer underline */
@@ -301,7 +301,7 @@ header{
   background: linear-gradient(90deg, #a78bfa, #60a5fa, #f472b6, #60a5fa, #a78bfa);
   background-size: 300% 100%;
   -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-  animation: gradientRoll 4s linear infinite reverse;
+  animation: gradientRoll 6s linear infinite reverse;
   transition: background-color 150ms ease;
 }
 .nav-menu a:hover{
@@ -356,7 +356,7 @@ header{
   background: linear-gradient(90deg, #a78bfa, #60a5fa, #f472b6, #60a5fa, #a78bfa);
   background-size: 300% 100%;
   -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-  animation: gradientRoll 4s linear infinite reverse;
+  animation: gradientRoll 6s linear infinite reverse;
 }
 .nav-group-btn:hover{ border-color: rgba(167,139,250,0.30); }
 .nav-group-btn svg{
@@ -426,7 +426,7 @@ header{
   background-clip: text !important;
   background-image: linear-gradient(90deg, #f472b6, #60a5fa, #a78bfa, #60a5fa, #f472b6) !important;
   background-size: 300% 100% !important;
-  animation: gradientRoll 4s linear infinite reverse;
+  animation: gradientRoll 6s linear infinite reverse;
   opacity: 0.7;
 }
 .nav-submenu a:hover{
@@ -561,12 +561,15 @@ h1:first-of-type{
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  animation: gradientRoll 4s linear infinite reverse;
+  animation: gradientRoll 6s linear infinite reverse;
 }
 
+/* The pattern is 3 widths wide (background-size 300%), and at that size 150%
+   is exactly one full pattern, so the loop restarts without a jump. Any
+   gradient using this must start and end on the same colour. */
 @keyframes gradientRoll {
   0%   { background-position: 0% 50%; }
-  100% { background-position: 100% 50%; }
+  100% { background-position: 150% 50%; }
 }
 
 /* Byline is a touch smaller and lighter than the main title.
@@ -670,7 +673,7 @@ h1:first-of-type{
   color: #fff; text-decoration: none;
   background: linear-gradient(90deg, #a78bfa, #60a5fa, #f472b6, #60a5fa, #a78bfa);
   background-size: 300% 100%;
-  animation: gradientRoll 5s linear infinite reverse;
+  animation: gradientRoll 7.5s linear infinite reverse;
   box-shadow: 0 8px 26px rgba(167,139,250,0.28);
   transition: transform 200ms ease, box-shadow 200ms ease, opacity 200ms ease;
 }
@@ -717,7 +720,7 @@ h1:first-of-type{
   background: linear-gradient(90deg, #a78bfa, #60a5fa, #f472b6, #60a5fa, #a78bfa);
   background-size: 300% 100%;
   -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-  animation: gradientRoll 4s linear infinite reverse;
+  animation: gradientRoll 6s linear infinite reverse;
 }
 .section-head p{
   margin: 0; color: var(--muted); font-size: 13px;
@@ -905,7 +908,7 @@ h1:first-of-type{
   background: linear-gradient(90deg, #a78bfa, #60a5fa, #f472b6, #60a5fa, #a78bfa);
   background-size: 300% 100%;
   -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-  animation: gradientRoll 4s linear infinite reverse;
+  animation: gradientRoll 6s linear infinite reverse;
 }
 .panel p{ color: var(--muted); margin: 0 0 14px; font-size: 14px; line-height: 1.68; }
 
@@ -1273,7 +1276,7 @@ input::placeholder, textarea::placeholder{ color: rgba(200,195,235,0.32); }
   background: linear-gradient(90deg, #a78bfa, #60a5fa, #f472b6, #60a5fa, #a78bfa);
   background-size: 300% 100%;
   -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-  animation: gradientRoll 4s linear infinite reverse;
+  animation: gradientRoll 6s linear infinite reverse;
 }
 
 /* Contact heading when embedded inside the about panel */
@@ -1996,14 +1999,14 @@ footer{
   background: linear-gradient(90deg, #a78bfa, #60a5fa, #f472b6, #60a5fa, #a78bfa);
   background-size: 300% 100%;
   -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-  animation: gradientRoll 4s linear infinite reverse;
+  animation: gradientRoll 6s linear infinite reverse;
   font-size: 13px; letter-spacing: 0.20em; text-transform: uppercase;
 }
 .footer-brand .sub{
   background: linear-gradient(90deg, #a78bfa, #60a5fa, #f472b6, #60a5fa, #a78bfa);
   background-size: 300% 100%;
   -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-  animation: gradientRoll 4s linear infinite reverse;
+  animation: gradientRoll 6s linear infinite reverse;
   font-size: 10px; letter-spacing: 0.26em; text-transform: uppercase;
 }
 /* "© 2026" beside the brand. The year span (#y) sits inside this one, so
@@ -2012,7 +2015,7 @@ footer{
   background: linear-gradient(90deg, #a78bfa, #60a5fa, #f472b6, #60a5fa, #a78bfa);
   background-size: 300% 100%;
   -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-  animation: gradientRoll 4s linear infinite reverse;
+  animation: gradientRoll 6s linear infinite reverse;
 }
 /* Aurora shimmer underline, matching the header brand.
    This rule used to set the gradient and nothing else, on the assumption that
@@ -2348,7 +2351,7 @@ body.noscroll{ overflow: hidden; }
   background: linear-gradient(90deg, #a78bfa, #60a5fa, #f472b6, #60a5fa, #a78bfa);
   background-size: 300% 100%;
   -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-  animation: gradientRoll 4s linear infinite reverse;
+  animation: gradientRoll 6s linear infinite reverse;
   text-shadow: none;
   margin-bottom: 8px;
   line-height: 1.3;
@@ -2427,7 +2430,7 @@ body.noscroll{ overflow: hidden; }
   border: 1px solid rgba(167,139,250,0.12); border-radius: 20px; padding: 14px 16px;
   background: rgba(167,139,250,0.03); margin: 18px 0 14px;
 }
-.page-puzzle .puzzle-top h2{ margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; background: linear-gradient(90deg, #a78bfa, #60a5fa, #f472b6, #60a5fa, #a78bfa); background-size: 300% 100%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: gradientRoll 4s linear infinite reverse; }
+.page-puzzle .puzzle-top h2{ margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; background: linear-gradient(90deg, #a78bfa, #60a5fa, #f472b6, #60a5fa, #a78bfa); background-size: 300% 100%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: gradientRoll 6s linear infinite reverse; }
 .page-puzzle .puzzle-top .sub{ font-size: 12px; opacity: .74; margin-top: 4px; }
 .page-puzzle .puzzle-controls{ display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .puzzle-controls select,
@@ -2794,10 +2797,10 @@ a[href="prints.html"], a[href*="prints"] {
 }
 .ts-text strong {
   font-weight: 600;
-  background: linear-gradient(90deg, #38bdf8, #7c3aed, #38bdf8, #7c3aed);
+  background: linear-gradient(90deg, #38bdf8, #7c3aed, #38bdf8, #7c3aed, #38bdf8);
   background-size: 300% 100%;
   -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-  animation: gradientRoll 4s linear infinite reverse;
+  animation: gradientRoll 6s linear infinite reverse;
 }
 /* the arrow that marks each one as a link */
 .ts-text::after { content: " \203A"; color: #c4b5fd; font-weight: 600; }
@@ -3321,7 +3324,7 @@ html[data-theme="light"] .page-gallery #dvImg {
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: gradientRoll 4s linear infinite reverse;
+  animation: gradientRoll 6s linear infinite reverse;
   filter: drop-shadow(0 2px 8px rgba(0,0,0,0.8));
   pointer-events: none;
   z-index: 8;
@@ -3703,7 +3706,7 @@ html[data-theme="light"] .page-gallery #dvImg {
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: gradientRoll 4s linear infinite reverse;
+  animation: gradientRoll 6s linear infinite reverse;
 }
 .dv-detail-intro {
   font-size: 15.5px;
@@ -4246,7 +4249,7 @@ body.detail-open #siteHeader { opacity: 0.4; pointer-events: none; }
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: gradientRoll 4s linear infinite reverse;
+      animation: gradientRoll 6s linear infinite reverse;
       filter: drop-shadow(0 2px 8px rgba(0,0,0,0.8));
       pointer-events: none;
       z-index: 8;
@@ -4421,7 +4424,7 @@ body.detail-open #siteHeader { opacity: 0.4; pointer-events: none; }
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: gradientRoll 4s linear infinite reverse;
+      animation: gradientRoll 6s linear infinite reverse;
     }
     .page-gear .dv-detail-desc {
       font-size: 14.5px; line-height: 1.65;
@@ -4595,7 +4598,7 @@ body.detail-open #siteHeader { opacity: 0.4; pointer-events: none; }
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
-      animation: gradientRoll 4s linear infinite reverse;
+      animation: gradientRoll 6s linear infinite reverse;
       margin-bottom: 12px;
       padding-bottom: 14px;
       border-bottom: 1px solid rgba(167,139,250,0.15);
@@ -7836,7 +7839,7 @@ html[data-theme="light"] .cell.revealed .n8 { color: #9d174d; }
                             background: linear-gradient(90deg, #a78bfa, #60a5fa,
                                         #f472b6, #60a5fa, #a78bfa);
                             background-size: 300% 100%;
-                            animation: gradientRoll 5s linear infinite reverse;
+                            animation: gradientRoll 7.5s linear infinite reverse;
                             transition: transform 200ms ease, box-shadow 200ms ease; }
     .article-download-btn:hover, .article-download-btn:focus-visible {
                             transform: translateY(-2px);
@@ -9196,7 +9199,7 @@ html[data-theme="light"] .cell.revealed .n8 { color: #9d174d; }
                             background: linear-gradient(90deg, #a78bfa, #60a5fa,
                                         #f472b6, #60a5fa, #a78bfa);
                             background-size: 300% 100%;
-                            animation: gradientRoll 5s linear infinite reverse;
+                            animation: gradientRoll 7.5s linear infinite reverse;
                             transition: transform 200ms ease, box-shadow 200ms ease; }
 .page-field-cards .fc-btn:hover, .page-field-cards .fc-btn:focus-visible {
                             transform: translateY(-2px);
@@ -10618,7 +10621,7 @@ html:has(body.page-glossary){ scroll-behavior:smooth; }
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  animation: gradientRoll 4s linear infinite reverse;
+  animation: gradientRoll 6s linear infinite reverse;
   text-decoration: none;
   cursor: pointer;
 }
@@ -11216,7 +11219,7 @@ html[data-theme="light"] .page-gallery .stats-current{ color:#6d4bd8; }
   font-size:14px; font-weight:600; color:#fff;
   background:linear-gradient(90deg, #a78bfa, #60a5fa, #f472b6, #60a5fa, #a78bfa);
   background-size:300% 100%;
-  animation:gradientRoll 5s linear infinite reverse;
+  animation:gradientRoll 7.5s linear infinite reverse;
 }
 
 /* The arrow stands in for the Play button below 900px, where a
