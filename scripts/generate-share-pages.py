@@ -568,8 +568,17 @@ def build_json_ld(entry, share_url, iso_date, media, meta_desc):
             }
             graph.append({k: val for k, val in node.items() if val is not None})
     else:
-        # A "no_prints" entry is not for sale, so it names no licence page.
-        prints_page = None if entry.get("no_prints") else PRINTS_PAGE
+        # A "no_prints" entry is not for sale, so it never points at the Prints
+        # page. It links the terms in "license_url" (or its own page) and its
+        # own page, where the footnote credits the data.
+        own_page = share_url
+        no_prints = entry.get("no_prints")
+        license_url = (entry.get("license_url") or own_page) if no_prints else PRINTS_PAGE
+        acquire_url = own_page if no_prints else PRINTS_PAGE
+        data_credit = entry.get("data_credit")
+        credit_text = "Bhapinder Singh" + (f" (data: {data_credit})" if data_credit else "")
+        copyright_notice = ("© Bhapinder Singh" if not data_credit else
+                            f"Processing © Bhapinder Singh. Data: {data_credit}")
         for i, (file, alt) in enumerate(media):
             img_url = url_for(file)
             node = {
@@ -580,10 +589,10 @@ def build_json_ld(entry, share_url, iso_date, media, meta_desc):
                 "name": entry.get("title") if i == 0 else (alt or entry.get("title")),
                 "description": entry.get("desc"),
                 "creator": {"@id": PERSON_ID},
-                "creditText": "Bhapinder Singh",
-                "copyrightNotice": "© Bhapinder Singh",
-                "license": prints_page,
-                "acquireLicensePage": prints_page,
+                "creditText": credit_text,
+                "copyrightNotice": copyright_notice,
+                "license": license_url,
+                "acquireLicensePage": acquire_url,
             }
             if alt:
                 node["caption"] = alt
@@ -1060,8 +1069,8 @@ def build_page(entry, prev_link, next_link, all_photos=None,
     # ── optional "no_prints" ──
     # "no_prints": true keeps a picture out of the print shop. It is for
     # pictures made from data licensed for non-commercial use only. The page
-    # drops its Order a print button and its structured data names no licence
-    # page; prints.html and print-simulator.html leave it out of their pickers.
+    # drops its Order a print button and its structured data links the data's
+    # terms and this page instead of Prints; prints.html and print-simulator.html leave it out of their pickers.
     print_btn_html = ("" if entry.get("no_prints")
                       else '        <a class="btn" href="/prints.html">Order a print</a>\n')
 

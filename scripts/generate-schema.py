@@ -83,8 +83,17 @@ def build_gallery_graph(items):
         if entry.get("section") != "gallery":
             continue
         iso_date = to_iso(entry.get("date"))
-        # A "no_prints" entry is not for sale, so it names no licence page.
-        prints_page = None if entry.get("no_prints") else PRINTS_PAGE
+        # A "no_prints" entry is not for sale, so it never points at the Prints
+        # page. It links the terms in "license_url" (or its own page) and its
+        # own page, where the footnote credits the data.
+        own_page = f"{DOMAIN}/share/{entry.get('slug')}.html"
+        no_prints = entry.get("no_prints")
+        license_url = (entry.get("license_url") or own_page) if no_prints else PRINTS_PAGE
+        acquire_url = own_page if no_prints else PRINTS_PAGE
+        data_credit = entry.get("data_credit")
+        credit_text = "Bhapinder Singh" + (f" (data: {data_credit})" if data_credit else "")
+        copyright_notice = ("© Bhapinder Singh" if not data_credit else
+                            f"Processing © Bhapinder Singh. Data: {data_credit}")
         for file, alt, is_primary in gallery_images(entry):
             if file in seen_files:
                 continue
@@ -98,10 +107,10 @@ def build_gallery_graph(items):
                 "name": entry.get("title") if is_primary else (alt or entry.get("title")),
                 "description": entry.get("desc"),
                 "creator": {"@id": PERSON_ID},
-                "creditText": "Bhapinder Singh",
-                "copyrightNotice": "© Bhapinder Singh",
-                "license": prints_page,
-                "acquireLicensePage": prints_page,
+                "creditText": credit_text,
+                "copyrightNotice": copyright_notice,
+                "license": license_url,
+                "acquireLicensePage": acquire_url,
             }
             if alt:
                 node["caption"] = alt
