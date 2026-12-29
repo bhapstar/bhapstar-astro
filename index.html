@@ -587,7 +587,7 @@
               gear: {
                 page: 'gear.html', all: 'All gear',
                 types: [
-                  ['telescope', 'Telescopes', 'var(--accent2)'], ['smart-telescope', 'Smart telescopes', 'var(--accent)'],
+                  ['telescope', 'Telescopes/Lenses', 'var(--accent2)'], ['smart-telescope', 'Smart telescopes', 'var(--accent)'],
                   ['mount', 'Mounts', 'var(--accent3)'], ['camera', 'Cameras', 'var(--accent4)'],
                   ['filters', 'Filters', 'var(--accent5)'], ['accessories', 'Accessories', 'var(--accent2)']
                 ],
@@ -666,7 +666,7 @@
                     return '<a class="stat' + (t[0] === 'all' ? ' stat--total' : '') + '" href="' + esc(t[4]) + '"' +
                       ' aria-label="' + esc(t[1]) + ': ' + t[3] + '" style="--c:' + t[2] + ';--i:' + i + '">' +
                       '<span class="num" data-count="' + t[3] + '" aria-hidden="true">0</span>' +
-                      '<span class="label" aria-hidden="true">' + esc(t[1]) + '</span></a>';
+                      '<span class="label" aria-hidden="true">' + esc(t[1]).replace('/', '/<wbr>') + '</span></a>';
                   }).join('');
                   var fit = fitter(grid, tiles.length);
                   fit();

@@ -501,7 +501,7 @@
      top (phones). An item without a type counts as Accessories, as
      render() already assumed. */
   const CATEGORY_ORDER = [
-    ['telescope',       'Telescopes',       'var(--accent2)'],
+    ['telescope',       'Telescopes/Lenses', 'var(--accent2)'],
     ['smart-telescope', 'Smart telescopes', 'var(--accent)'],
     ['mount',           'Mounts',           'var(--accent3)'],
     ['camera',          'Cameras',          'var(--accent4)'],
@@ -559,7 +559,7 @@
       `<button type="button" class="stat${k === 'all' ? ' stat--total' : ''}" data-filter="${esc(k)}"` +
       ` aria-pressed="${k === activeType}" aria-label="${esc(label)}: ${n}" style="--c:${c};--i:${i}">` +
       `<span class="num" data-count="${n}" aria-hidden="true">0</span>` +
-      `<span class="label" aria-hidden="true">${esc(label)}</span></button>`).join('');
+      `<span class="label" aria-hidden="true">${esc(label).replace("/", "/<wbr>")}</span></button>`).join('');
 
     // Columns: one row, two even rows, or rows of three (two on the
     // narrowest phones, if a label would not fit in a third of the width)
