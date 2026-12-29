@@ -8312,6 +8312,14 @@ html[data-theme="light"] .cell.revealed .n8 { color: #9d174d; }
 
     .share-wrap{ max-width: 900px; margin: 0 auto; }
 
+    /* The main picture on gallery and gear pages sits one layer below the rest
+       of the page, so its shadow falls behind the nearby text. Both picture
+       boxes are positioned, so without this they paint on top and dim the
+       text the shadow reaches. isolate keeps the -1 inside the wrapper. */
+    .share-wrap, .gear-page{ isolation: isolate; }
+    .share-figure, .gear-carousel{ position: relative; z-index: -1; }
+    .share-figure figcaption{ position: relative; z-index: 3; }
+
     /* ── Overlay chrome dials ──
        Everything that floats on top of a picture reads from these: the hint
        pill, the picture pager, and the lightbox buttons. One place to turn if
