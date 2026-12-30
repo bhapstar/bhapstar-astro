@@ -1250,9 +1250,11 @@ input::placeholder, textarea::placeholder{ color: rgba(200,195,235,0.32); }
 }
 .page-about .about-panel p{ margin: 0 0 16px; line-height: 1.80; font-size: 15px; color: rgba(255,255,255,0.82); }
 
-.about-header{ display: flex; justify-content: center; margin-bottom: 1.8rem; }
+/* Photo and intro at the top of the homepage About tile: stacked on phones,
+   side by side from 768px */
+.about-header{ display: grid; justify-items: center; gap: 16px; margin-bottom: 18px; }
 .about-photo{
-  width: 130px; height: 130px; object-fit: cover;
+  width: 120px; height: 120px; object-fit: cover;
   border-radius: 18px;
   border: 1px solid rgba(167,139,250,0.20);
   box-shadow: 0 8px 32px rgba(0,0,0,0.48), 0 0 0 1px rgba(167,139,250,0.10),
@@ -1267,7 +1269,8 @@ input::placeholder, textarea::placeholder{ color: rgba(200,195,235,0.32); }
 }
 
 @media (min-width: 768px){
-  .about-header{ float: left; margin: 0 1.8rem 0.8rem 0; }
+  .about-header{ grid-template-columns: 150px 1fr; align-items: start; gap: 26px; }
+  .about-photo{ width: 150px; height: 150px; }
 }
 
 .astro-divider{ margin-top: 30px; text-align: center; opacity: 0.60; clear: both; }
@@ -1675,11 +1678,11 @@ details.faq-item p{
 /* ==========================================================================
    HOMEPAGE TILES — single source of truth
    --------------------------------------------------------------------------
-   Every tile inside the about panel on index.html: About this site (which
-   also holds By the numbers), Newsletter, About Me, Latest from
+   Every tile inside the about panel on index.html: About (which
+   also holds By the numbers), Newsletter, Latest from
    Instagram, Latest articles, Support my work, Contact & Updates. Box
    geometry, accent hairline, hover glow and heading position are all set
-   here and nowhere else. Change a value once and all seven tiles move
+   here and nowhere else. Change a value once and all six tiles move
    together. Do not add tile rules to index.html.
    ========================================================================== */
 
@@ -1695,7 +1698,6 @@ details.faq-item p{
 .index-about-section .newsletter-panel,
 .index-about-section .latest-articles-panel,
 .index-about-section .instagram-panel,
-.index-about-section .about-me-panel,
 .index-about-section .support-panel--about,
 .index-about-section .contact-panel{
   margin: 28px 0;
@@ -1714,7 +1716,6 @@ details.faq-item p{
 .index-about-section .newsletter-panel::before,
 .index-about-section .latest-articles-panel::before,
 .index-about-section .instagram-panel::before,
-.index-about-section .about-me-panel::before,
 .index-about-section .support-panel--about::before,
 .index-about-section .contact-panel::before{
   content: ""; position: absolute; top: 0; left: 16px; right: 16px; height: 1.5px;
@@ -1732,7 +1733,6 @@ details.faq-item p{
   .index-about-section .newsletter-panel,
   .index-about-section .latest-articles-panel,
   .index-about-section .instagram-panel,
-  .index-about-section .about-me-panel,
   .index-about-section .support-panel--about,
   .index-about-section .contact-panel{
     transition: box-shadow .32s ease, border-color .32s ease, transform .32s ease;
@@ -1741,7 +1741,6 @@ details.faq-item p{
   .index-about-section .newsletter-panel:hover,
   .index-about-section .latest-articles-panel:hover,
   .index-about-section .instagram-panel:hover,
-  .index-about-section .about-me-panel:hover,
   .index-about-section .support-panel--about:hover,
   .index-about-section .contact-panel:hover{
     border-color: rgba(167,139,250,0.32);
@@ -1750,10 +1749,9 @@ details.faq-item p{
   }
 }
 
-.about-me-panel p:last-child,
 .about-site-panel p:last-child{ margin-bottom: 0; }
 /* The site-wide a[href*="prints"] rule makes every prints link a flex box,
-   which drops the "print" link in About this site onto its own line. Force
+   which drops the "print" link in the About tile onto its own line. Force
    it back to inline, as quiz.html and the print simulator do. Keep the
    !important: the site rule carries one too. */
 .about-site-panel p a[href*="prints"]{ display: inline !important; }
@@ -2675,7 +2673,7 @@ a[href="prints.html"], a[href*="prints"] {
 .stats-panel{ scroll-margin-top:18px; }
 
 /* Homepage: the gallery, gear and articles tiles together, smaller, each a
-   link into its page, as the second half of the About this site tile
+   link into its page, as the second half of the About tile
    (index.html). A line separates them from the text above. The tile lifts
    on hover like its neighbours (HOMEPAGE TILES) and the small tiles light
    up, as everywhere. */
