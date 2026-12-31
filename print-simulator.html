@@ -236,12 +236,17 @@
   ].map(photoRoom);
 
   /* ── State ── */
+  /* What the simulator opens on. The image must match a gallery title in
+     site-data.json; if it is ever renamed, the first picture is used. */
+  const DEFAULT_IMAGE = 'Eastern Veil Nebula (NGC 6992)';
+  const DEFAULT_SIZE  = 'Canvas L';
+
   const state = {
     mode:       'single',   // single | wall
     imageLabel: '',
     imageUrl:   '',
     aspect:     0,          // natural width / natural height, 0 until loaded
-    size:       'A3',
+    size:       DEFAULT_SIZE,
     framed:     'No',
     orient:     'auto',     // auto | landscape | portrait
     room:       'living',
@@ -852,7 +857,9 @@
     const wanted = (q.get('image') || '').trim();
     const opening = (wanted && FULL_MAP[wanted])
       ? wanted
-      : (PICKER_ENTRIES.find(e => !e.isHeader)?.label || '');
+      : (FULL_MAP[DEFAULT_IMAGE]
+          ? DEFAULT_IMAGE
+          : (PICKER_ENTRIES.find(e => !e.isHeader)?.label || ''));
 
     if (opening) {
       selectImage(opening);
