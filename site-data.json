@@ -1040,7 +1040,7 @@
     "slug": "star-trails-videos",
     "date": "01-01-2025",
     "intro": "Time-lapse videos of the night sky, where hours of the Earth turning are squeezed into a few seconds so you can watch the stars wheel across the sky.",
-    "body": "A time-lapse is a video made from a long run of photos, taken one after another over minutes or hours and played back at normal video speed. Movement far too slow to notice by eye, like the stars crossing the sky, becomes something you can watch happen.\n\nThe stars are not really moving. The Earth is turning underneath them, once a day, and the camera turns with it. Near the celestial pole the stars circle tightly, and further from the pole they sweep in long arcs across the frame.\n\nThese were made with two setups: a phone, the Samsung Galaxy S23 Ultra, and a Sony A7 III camera with a Samyang 14mm wide-angle lens.\n\nIn some of the videos you might notice long, straight streaks. These are planes or satellites that were caught in a single photo. Each photo is a long exposure, which means the camera gathers light for a while before the picture is finished. Planes and satellites move fast enough in that time to show up as a straight line across the picture instead of a dot.\n\nThe star trail stills in the gallery show the same motion all at once, with each star's whole path drawn as a single line.",
+    "body": "A time-lapse is a video made from a long run of photos, taken one after another over minutes or hours and played back at normal video speed. Movement far too slow to notice by eye, like the stars crossing the sky, becomes something you can watch happen.\n\nThe stars are not really moving. The Earth is turning underneath them, once a day, and the camera turns with it. Near the celestial pole the stars circle tightly, and further from the pole they sweep in long arcs across the frame.\n\nThese were made with two setups: a Sony A7 III camera with a Samyang 14mm wide-angle lens, and a phone, the Samsung Galaxy S23 Ultra.\n\nIn some of the videos you might notice long, straight streaks. These are planes or satellites that were caught in a single photo. Each photo is a long exposure, which means the camera gathers light for a while before the picture is finished. Planes and satellites move fast enough in that time to show up as a straight line across the picture instead of a dot.\n\nThe star trail stills in the gallery show the same motion all at once, with each star's whole path drawn as a single line.",
     "body_links": [
       {
         "text": "Sony A7 III",
@@ -1054,7 +1054,7 @@
     "section": "gallery",
     "specs": {
       "telescope": "Samyang 14mm f/2.8",
-      "camera": "Samsung Galaxy S23 Ultra and Sony A7 III",
+      "camera": "Sony A7 III and Samsung Galaxy S23 Ultra",
       "filter": "None",
       "integration": "Various",
       "location": "Al Qudra, UAE"
