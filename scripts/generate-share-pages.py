@@ -384,6 +384,24 @@ def gear_href(slug):
     return f"/{GEAR_DIR}/{slug}.html"
 
 
+def gear_value_html(key, value):
+    """Spec value with its gear link, or None if nothing in it has a gear page.
+    A value naming two items ("Samsung Galaxy S23 Ultra and Sony A7 III") links
+    each item on its own, so a name with no gear page stays plain text. When
+    every item shares one gear page, the whole value is a single link."""
+    if key not in LINKABLE_SPEC_KEYS:
+        return None
+    parts = str(value).split(" and ")
+    hrefs = [gear_href(gear_slug_for(key, part)) for part in parts]
+    if not any(hrefs):
+        return None
+    if len(set(hrefs)) == 1:
+        return f'<a href="{a(hrefs[0])}">{t(value)}</a>'
+    return " and ".join(
+        f'<a href="{a(href)}">{t(part)}</a>' if href else t(part)
+        for part, href in zip(parts, hrefs))
+
+
 # Page-specific styles. Everything else comes from /styles.css so these pages
 # always match the site theme. Kept as a plain constant (not an f-string) so
 # the CSS braces don't need escaping.
@@ -1159,10 +1177,10 @@ def build_page(entry, prev_link, next_link, all_photos=None,
         tile_list = []
         for key, lbl, val, icon in rows:
             val_html = t(val)
-            href = gear_href(gear_slug_for(key, val))
+            gear_html = gear_value_html(key, val)
             map_href = location_href(key, val)
-            if href:
-                val_html = f'<a href="{a(href)}">{val_html}</a>'
+            if gear_html:
+                val_html = gear_html
             elif map_href:
                 val_html = (f'<a href="{a(map_href)}" target="_blank" rel="noopener" '
                             f'title="Open {a(val)} in Google Maps">{val_html}</a>')
